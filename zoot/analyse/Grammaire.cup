@@ -1,0 +1,84 @@
+package zoot.analyse;
+
+import java.util.*;
+import zoot.arbre.*;
+import zoot.tds.*;
+import zoot.arbre.expressions.*;
+import zoot.arbre.instructions.*;
+import zoot.exceptions.AnalyseSyntaxiqueException;
+
+import java_cup.runtime.*;
+
+action code {: :};
+
+parser code {:
+    public void report_error(String message, Object info) {
+        StringBuffer m = new StringBuffer();
+        if (info instanceof java_cup.runtime.Symbol) {
+            java_cup.runtime.Symbol s = ((java_cup.runtime.Symbol) info);
+                m.append(s.value);
+                m.append(s.sym);
+            if (s.left >= 0) {
+                m.append("\tline : " + (s.left + 1));
+                if (s.right >= 0)
+                    m.append(" column : " + (s.right+1));
+            }
+        }
+        throw new AnalyseSyntaxiqueException("Syntax error: " + m);
+    }
+
+    public void report_fatal_error(String message, Object info) {
+          report_error(message, info);
+    }
+:};
+
+/* ------------Declaration of Terminals and Non Terminals Section----------- */
+
+/* Terminals (tokens returned by the scanner).  */
+
+terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE;
+terminal String CSTENTIERE, CSTCHAINE;
+
+/* Non terminals used in the grammar section.  */
+
+non terminal ArbreAbstrait PROG;
+non terminal BlocDInstructions LINST;
+non terminal BlocDInstructions LINSTv; // peut être vide
+non terminal Instruction INST;
+non terminal Expression EXP;
+
+/* ----------------------------Grammar Section-------------------- */
+
+start with PROG;
+
+PROG    ::=     DEBUT  LINSTv:li  FIN
+                {: RESULT = new Programme(li); :}
+                ;
+
+LINSTv  ::=     LINST:li {: RESULT = li; :}
+        |
+                {: RESULT = new BlocDInstructions(-1); :}
+                ;
+
+LINST   ::=     LINST:li  INST:i
+                {: li.ajouter(i);
+                   RESULT = li; :}
+        |
+                INST:i
+                {: BlocDInstructions b = new BlocDInstructions(ileft + 1);
+                   b.ajouter(i);
+                   RESULT = b; :}
+                ;
+
+INST    ::=     ECRIRE EXP:e POINTVIRGULE
+                {: RESULT = new Ecrire(e, eleft + 1); :}
+        |
+                ECRIRE CSTCHAINE:cc POINTVIRGULE
+                {: ConstanteChaine c = new ConstanteChaine(cc, ccleft + 1);
+                   TableDeSymboles.getInstance().ajouterCsteChaine(c);
+                   RESULT = new Ecrire(c, ccleft); :}
+                ;
+
+EXP     ::=     CSTENTIERE:c
+                {: RESULT = new ConstanteEntiere(c, cleft + 1); :}
+                ;

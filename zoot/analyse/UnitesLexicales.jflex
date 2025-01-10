@@ -1,0 +1,82 @@
+package zoot.analyse;
+
+import java_cup.runtime.*;
+import zoot.exceptions.AnalyseLexicaleException;
+
+%%
+
+%class AnalyseurLexical
+%public
+
+%line
+%column
+
+%type Symbol
+%eofval{
+        return symbole(CodesLexicaux.EOF);
+%eofval}
+
+%cup
+
+%{
+    private StringBuilder chaine = new StringBuilder();
+
+    private Symbol symbole(int type) {
+        return new Symbol(type, yyline, yycolumn);
+    }
+
+    private Symbol symbole(int type, Object value) {
+        return new Symbol(type, yyline, yycolumn, value);
+    }
+%}
+
+csteE = [0-9]+
+finDeLigne = \r|\n|\r\n
+espace = {finDeLigne} | [ \t\f]
+
+%state CSTCHAINE
+
+%%
+
+/* String literal */
+
+<YYINITIAL> {
+  \"                  { yybegin(CSTCHAINE); chaine.setLength(0); }
+}
+
+<CSTCHAINE> {
+  \"                  { yybegin(YYINITIAL); return symbole(CodesLexicaux.CSTCHAINE, chaine.toString()); }
+
+  [^\r\n\"\\]+        { chaine.append( yytext() ); }
+  "\\b"               { chaine.append( '\b' ); }
+  "\\t"               { chaine.append( '\t' ); }
+  "\\n"               { chaine.append( '\n' ); }
+  "\\f"               { chaine.append( '\f' ); }
+  "\\r"               { chaine.append( '\r' ); }
+  "\\\""              { chaine.append( '\"' ); }
+  "\\'"               { chaine.append( '\'' ); }
+  "\\\\"              { chaine.append( '\\' ); }
+
+  \\.                 { throw new AnalyseLexicaleException(yyline, yycolumn, "Illegal escape sequence \""+yytext()+"\""); }
+  {finDeLigne}        { throw new AnalyseLexicaleException(yyline, yycolumn, "Unterminated string at end of line"); }
+}
+
+"//".*                { /* DO NOTHING */ }
+
+/* Keywords */
+
+"debut"               { return symbole(CodesLexicaux.DEBUT); }
+"fin"                 { return symbole(CodesLexicaux.FIN); }
+"ecrire"              { return symbole(CodesLexicaux.ECRIRE); }
+
+/* Special symbols */
+
+";"                   { return symbole(CodesLexicaux.POINTVIRGULE); }
+
+/* Other tokens */
+
+{csteE}               { return symbole(CodesLexicaux.CSTENTIERE, yytext()); }
+{espace}              { }
+
+.                     { throw new AnalyseLexicaleException(yyline, yycolumn, yytext()); }
+
