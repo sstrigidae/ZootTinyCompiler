@@ -7,14 +7,14 @@ public class TableDeSymboles {
     static final TableDeSymboles instance = new TableDeSymboles(); // singleton pattern
     protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<ConstanteChaine>();
 
-    TableDeSymboles() {
+    private TableDeSymboles() {
     }
 
     public static TableDeSymboles getInstance() {
         return instance;
     }
 
-    public void ajouterCsteChaine(ConstanteChaine c) {
+    public void ajouter(ConstanteChaine c) {
         cstChaine.add(c);
     }
 

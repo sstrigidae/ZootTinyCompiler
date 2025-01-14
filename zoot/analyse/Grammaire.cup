@@ -75,7 +75,7 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
         |
                 ECRIRE CSTCHAINE:cc POINTVIRGULE
                 {: ConstanteChaine c = new ConstanteChaine(cc, ccleft + 1);
-                   TableDeSymboles.getInstance().ajouterCsteChaine(c);
+                   TableDeSymboles.getInstance().ajouter(c);
                    RESULT = new Ecrire(c, ccleft); :}
                 ;
 
