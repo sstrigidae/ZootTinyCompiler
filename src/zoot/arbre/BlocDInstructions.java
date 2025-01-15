@@ -21,6 +21,10 @@ public class BlocDInstructions extends ArbreAbstrait {
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMips non définie");
+        StringBuilder sb = new StringBuilder();
+        for (Instruction i : instructions) {
+            sb.append(i.toMIPS()).append("\n");
+        }
+        return sb.toString();
     }
 }

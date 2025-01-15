@@ -7,8 +7,7 @@ public class TableDeSymboles {
     static final TableDeSymboles instance = new TableDeSymboles(); // singleton pattern
     protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<ConstanteChaine>();
 
-    private TableDeSymboles() {
-    }
+    private TableDeSymboles() {}
 
     public static TableDeSymboles getInstance() {
         return instance;
@@ -19,7 +18,7 @@ public class TableDeSymboles {
     }
 
     public String toMIPSSegmentData() { // appelez cette fonctions pendant la génération du segment .data dans Programme.toMIPS()
-        StringBuilder sb = new StringBuilder("");
+        StringBuilder sb = new StringBuilder();
         for (ConstanteChaine c : cstChaine)
             sb.append(c.toMIPSSegmentData());
         return sb.toString();
