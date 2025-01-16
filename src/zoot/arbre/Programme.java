@@ -25,15 +25,10 @@ public class Programme extends ArbreAbstrait {
         sb.append(".text\n");
         sb.append("main : \n");
         sb.append("""
-                    # initialiser s7 avec sp (initialisation de la base des variables)
+                    # Initialiser s7 avec sp (initialisation de la base des variables)
                     move $s7,$sp
                 """);
-        //TODO uncomment after finishing instructions.toMIPS()
-        //sb.append(instructions.toMIPS());
-        sb.append("""
-                end :
-                    li $v0, 0
-                    syscall""");
+        sb.append(instructions.toMIPS());
         return sb.toString();
     }
 }

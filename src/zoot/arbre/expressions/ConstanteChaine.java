@@ -13,8 +13,19 @@ public class ConstanteChaine extends Constante {
     @Override
     public String toMIPS() {
         return String.format("""
-                la $v0, %s
-                """, etiquetteMIPS);
+                    # Constante Chaîne %s
+                    la $v0, %s
+                """, etiquetteMIPS, etiquetteMIPS);
+    }
+
+    @Override
+    public String outputMips(){
+        return ("""
+                        # Afficher chaîne
+                        move $a0, $v0
+                        li $v0, 4
+                        syscall
+                    """);
     }
 
     public String toMIPSSegmentData() { // appelez cette fonction à la génération du segment .data (dans .toMIPS() de la classe Programme)

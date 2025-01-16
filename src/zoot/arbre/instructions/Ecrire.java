@@ -17,6 +17,6 @@ public class Ecrire extends Instruction {
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMips non définie");
+        return exp.toMIPS() + exp.outputMips();
     }
 }

@@ -7,6 +7,19 @@ public class ConstanteEntiere extends Constante {
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMips non définie");
+        return String.format("""
+                    # Constante Entière %s
+                    li $v0, %s
+                """, this.cste, this.cste);
+    }
+
+    @Override
+    public String outputMips(){
+        return ("""
+                        # Afficher entier
+                        move $a0, $v0
+                        li $v0, 1
+                        syscall
+                    """);
     }
 }
