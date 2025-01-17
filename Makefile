@@ -11,7 +11,7 @@ JFLEX=ext/jflex-1.6.1.jar
 CUP=ext/java-cup-11a.jar
 MARS=ext/Mars4_5.jar
 BUILDDIR=build
-SOURCEDIR=.
+SOURCEDIR=src
 TESTDIR=tests
 TARGET=zoot0
 
