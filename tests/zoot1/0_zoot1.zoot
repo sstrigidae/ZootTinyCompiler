@@ -1,0 +1,6 @@
+variables
+    entier x
+    booleen y
+debut
+    x = 1;
+fin

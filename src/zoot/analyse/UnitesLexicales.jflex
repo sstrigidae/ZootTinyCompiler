@@ -33,6 +33,7 @@ import zoot.exceptions.AnalyseLexicaleException;
 csteE = [0-9]+
 finDeLigne = \r|\n|\r\n
 espace = {finDeLigne} | [ \t\f]
+identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 
 %state CSTCHAINE
 
@@ -68,15 +69,22 @@ espace = {finDeLigne} | [ \t\f]
 "debut"               { return symbole(CodesLexicaux.DEBUT); }
 "fin"                 { return symbole(CodesLexicaux.FIN); }
 "ecrire"              { return symbole(CodesLexicaux.ECRIRE); }
+"variables"           { return symbole(CodesLexicaux.VARIABLES); }
+"entier"              { return symbole(CodesLexicaux.ENTIER); }
+"booleen"             { return symbole(CodesLexicaux.BOOLEEN); }
+"vrai"                { return symbole(CodesLexicaux.VRAI); }
+"faux"                { return symbole(CodesLexicaux.FAUX); }
 
 /* Special symbols */
 
 ";"                   { return symbole(CodesLexicaux.POINTVIRGULE); }
+"="                   { return symbole(CodesLexicaux.ASSIGN); }
 
 /* Other tokens */
 
 {csteE}               { return symbole(CodesLexicaux.CSTENTIERE, yytext()); }
 {espace}              { }
+{identifiant}         { return symbole(CodesLexicaux.IDENTIFIANT, yytext()); }
 
 .                     { throw new AnalyseLexicaleException(yyline, yycolumn, yytext()); }
 

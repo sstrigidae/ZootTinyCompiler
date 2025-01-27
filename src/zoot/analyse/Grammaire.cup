@@ -3,6 +3,7 @@ package zoot.analyse;
 import java.util.*;
 import zoot.arbre.*;
 import zoot.tds.*;
+import zoot.tds.symboles.*;
 import zoot.arbre.expressions.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
@@ -36,11 +37,16 @@ parser code {:
 
 /* Terminals (tokens returned by the scanner).  */
 
-terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE;
-terminal String CSTENTIERE, CSTCHAINE;
+terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX;
+terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 
 /* Non terminals used in the grammar section.  */
 
+non terminal                VARS;
+non terminal                LVAR;
+non terminal                VAR;
+non terminal Instruction AFFECT;
+non terminal Integer TYPE;
 non terminal ArbreAbstrait PROG;
 non terminal BlocDInstructions LINST;
 non terminal BlocDInstructions LINSTv; // peut être vide
@@ -51,8 +57,27 @@ non terminal Expression EXP;
 
 start with PROG;
 
-PROG    ::=     DEBUT  LINSTv:li  FIN
+PROG    ::=     VARS DEBUT  LINSTv:li  FIN
                 {: RESULT = new Programme(li); :}
+                ;
+
+VARS    ::=     VARIABLES LVAR
+        |      /* empty */
+                ;
+
+LVAR    ::=     LVAR VAR
+                | VAR
+                ;
+
+VAR     ::=     TYPE:type IDENTIFIANT:var
+                {:Symbole symbole = new Symbole(var, type);
+                  TableDeSymboles.getInstance().ajouter(var, symbole); :}
+                ;
+
+TYPE    ::=     ENTIER
+                {: RESULT = CodesLexicaux.ENTIER; :}
+                | BOOLEEN
+                {: RESULT = CodesLexicaux.BOOLEEN; :}
                 ;
 
 LINSTv  ::=     LINST:li {: RESULT = li; :}
@@ -77,8 +102,24 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
                 {: ConstanteChaine c = new ConstanteChaine(cc, ccleft + 1);
                    TableDeSymboles.getInstance().ajouter(c);
                    RESULT = new Ecrire(c, ccleft); :}
+        |
+                AFFECT:a
+                {: RESULT = a; :}
+                ;
+
+AFFECT  ::=     IDENTIFIANT:idf ASSIGN EXP:e POINTVIRGULE
+                {: RESULT = new Affectation(idf, e, idfleft + 1); :}
                 ;
 
 EXP     ::=     CSTENTIERE:c
                 {: RESULT = new ConstanteEntiere(c, cleft + 1); :}
+         |
+                VRAI:v
+                {: RESULT = new Booleen(true, vleft + 1); :}
+         |
+                FAUX:f
+                {: RESULT = new Booleen(false, fleft + 1); :}
+         |
+                IDENTIFIANT:idf
+                {: RESULT = new Variable(idf, idfleft + 1); :}
                 ;
