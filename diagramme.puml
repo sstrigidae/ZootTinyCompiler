@@ -1,0 +1,103 @@
+@startuml
+skinparam class {
+BackgroundColor AliceBlue
+ArrowColor DarkTurquoise
+BorderColor Turquoise
+}
+
+skinparam stereotypeCBackgroundColor DarkTurquoise
+skinparam stereotypeIBackgroundColor Magenta
+skinparam stereotypeABackgroundColor Yellow
+
+hide stereotype
+hide empty member
+
+abstract class AnalyseException
+
+AnalyseException -up-|> RuntimeException
+
+AnalyseLexicaleException -up-|> AnalyseException
+AnalyseSyntaxiqueException -up-|> AnalyseException
+
+abstract class ArbreAbstrait {
+   -int noLigne
+   # ArbreAbstrait(int n)
+   +void verifier()
+   +String toMIPS()
+}
+
+class Programme {
+   +Programme(BlocDInstructions b)
+   +void verifier()
+   +String toMIPS()
+}
+Programme -up-|> ArbreAbstrait
+Programme -right-"1" BlocDInstructions : "        "
+
+class BlocDInstructions {
+   +BlocDInstructions(int n)
+   +void verifier()
+   +String toMIPS()
+}
+
+BlocDInstructions -up-|> ArbreAbstrait
+
+
+abstract class Instruction {
+   # Instruction(int n)
+}
+Instruction -up-|> ArbreAbstrait
+
+class Ecrire {
+   +Ecrire(int n)
+   +void verifier()
+   +String toMIPS()
+}
+
+Ecrire  -up-|> Instruction
+
+abstract class Expression {
+   # Expression(int n)
+   abstract String outputMips();
+}
+
+Expression  -up-|> ArbreAbstrait
+Ecrire - "1" Expression
+
+abstract class Constante {
+   -String cste
+   # Constante(String texte, int n)
+   +void verifier()
+   + abstract String outputMips()
+}
+
+Constante  -up-|> Expression
+
+class ConstanteEntiere {
+   +ConstanteEntiere(String texte, int n)
+   +String toMIPS()
+}
+
+ConstanteEntiere  -up-|> Constante
+
+class ConstanteChaine {
+   +ConstanteChaine(String texte, int n)
+   +String toMIPS()
+   +String toMIPSSegmentData()
+}
+
+ConstanteChaine  -up-|> Constante
+
+class TableDesSymboles {
+-TableDesSymboles()
+{static} +TableDesSymboles getInstance()
++void ajouter(ConstanteChaine c)
++String toMIPSSegmentData()
+}
+TableDesSymboles --"1" TableDesSymboles : static
+TableDesSymboles --"*" ConstanteChaine
+class FabriqueDEtiquettes {
+{static} -int compteur
+{static} +String nouvelleEtiquette()
+}
+@enduml
