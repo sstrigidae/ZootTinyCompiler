@@ -18,9 +18,9 @@ public class Affectation extends Instruction{
 
     @Override
     public void verifier() {
-        Symbole symbole = TableDeSymboles.getInstance().identifier(id);
-        decalage = TableDeSymboles.getInstance().getDecalage(id);
-        if (symbole.getTypeSymbole() != exp.getType()) throw new AnalyseSemantiqueException("La valeur d'expression ne corresponde pas à la valeud de la variable " + id);
+        Symbole symbole = TableDeSymboles.getInstance().identifier(id, getNoLigne());
+        decalage = TableDeSymboles.getInstance().getDecalage(id, getNoLigne());
+        if (symbole.getTypeSymbole() != exp.getType()) throw new AnalyseSemantiqueException("Type de l'expression ne corresponde pas à type de la variable " + id, getNoLigne());
     }
 
     @Override

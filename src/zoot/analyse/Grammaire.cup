@@ -7,6 +7,8 @@ import zoot.tds.symboles.*;
 import zoot.arbre.expressions.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
+import zoot.exceptions.AnalyseSemantiqueException;
+
 
 import java_cup.runtime.*;
 
@@ -70,8 +72,14 @@ LVAR    ::=     LVAR VAR
                 ;
 
 VAR     ::=     TYPE:type IDENTIFIANT:var
-                {:Symbole symbole = new Symbole(var, type);
-                  TableDeSymboles.getInstance().ajouter(var, symbole); :}
+                {:  Symbole symbole = new Symbole(var, type);
+                    try {
+                        TableDeSymboles.getInstance().ajouter(var, symbole, varleft + 1);
+                    } catch (AnalyseSemantiqueException e) {
+                            System.out.println(e.getMessage());
+                            System.exit(1);
+                        }
+                   :}
                 ;
 
 TYPE    ::=     ENTIER

@@ -4,6 +4,7 @@ import zoot.analyse.AnalyseurLexical;
 import zoot.analyse.AnalyseurSyntaxique;
 import zoot.arbre.ArbreAbstrait;
 import zoot.exceptions.AnalyseException;
+import zoot.exceptions.AnalyseSemantiqueException;
 
 import java.io.*;
 import java.util.logging.Level;
@@ -15,7 +16,13 @@ public class Zoot {
             AnalyseurSyntaxique analyseur = new AnalyseurSyntaxique(new AnalyseurLexical(new FileReader(nomFichier)));
             ArbreAbstrait arbre = (ArbreAbstrait)analyseur.parse().value;
 
-            arbre.verifier(); // analyse sémantique (à partir de zoot1)
+            try {
+                arbre.verifier(); // analyse sémantique (à partir de zoot1)
+            } catch (AnalyseSemantiqueException e) {
+                System.out.println(e.getMessage());
+                System.exit(1);
+            }
+
             System.out.println("COMPILATION OK");
 
             String nomSortie = nomFichier.replaceAll("[.]zoot", ".mips");

@@ -23,21 +23,21 @@ public class TableDeSymboles {
         cstChaine.add(c);
     }
 
-    public void ajouter(String s, Symbole symbole) {
+    public void ajouter(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
         if (variables.containsKey(s))
-            throw new AnalyseSemantiqueException("Double déclaration de la variable " + s);
+            throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         variables.put(s, symbole);
         tailleZoneVariables += symbole.getTaille();
     }
 
-    public Symbole identifier(String id) {
+    public Symbole identifier(String id, int nbLigne) throws AnalyseSemantiqueException {
         if (variables.containsKey(id)) {
             return variables.get(id);
         }
-        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré");
+        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
     }
 
-    public int getDecalage(String id) {
+    public int getDecalage(String id, int nbLigne) throws AnalyseSemantiqueException {
         int place = 0;
         for (String s : variables.keySet()) {
             if (s.equals(id)) {
@@ -45,7 +45,7 @@ public class TableDeSymboles {
             }
             place += variables.get(s).getTaille();
         }
-        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré");
+        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
     }
 
     public String toMIPSSegmentData() { // appelez cette fonctions pendant la génération du segment .data dans Programme.toMIPS()

@@ -16,7 +16,7 @@ public class Variable extends Expression {
 
     @Override
     public void verifier() {
-        TableDeSymboles.getInstance().identifier(id);
+        TableDeSymboles.getInstance().identifier(id, getNoLigne());
     }
 
     @Override
@@ -31,6 +31,6 @@ public class Variable extends Expression {
 
     @Override
     public int getType() {
-        return TableDeSymboles.getInstance().identifier(id).getTypeSymbole();
+        return TableDeSymboles.getInstance().identifier(id, getNoLigne()).getTypeSymbole();
     }
 }

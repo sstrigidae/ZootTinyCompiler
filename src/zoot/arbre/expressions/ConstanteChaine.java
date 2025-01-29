@@ -2,7 +2,6 @@ package zoot.arbre.expressions;
 
 import zoot.FabriqueDEtiquettes;
 import zoot.analyse.CodesLexicaux;
-import zoot.tds.TableDeSymboles;
 
 public class ConstanteChaine extends Constante {
     protected String etiquetteMIPS;

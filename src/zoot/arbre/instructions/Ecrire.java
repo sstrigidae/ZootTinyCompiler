@@ -17,7 +17,7 @@ public class Ecrire extends Instruction {
         if (exp.getType() != CodesLexicaux.BOOLEEN
                 && exp.getType() != CodesLexicaux.ENTIER
                 && exp.getType() != CodesLexicaux.CSTCHAINE) {
-            throw new AnalyseSemantiqueException("Ce type n'est pas supporté par la fonctionn Ecrire");
+            throw new AnalyseSemantiqueException("Ce type n'est pas supporté par la fonctionn Ecrire", getNoLigne());
         }
     }
 
