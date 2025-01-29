@@ -12,7 +12,7 @@ public class Programme extends ArbreAbstrait {
 
     @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
+        instructions.verifier();
     }
 
     @Override

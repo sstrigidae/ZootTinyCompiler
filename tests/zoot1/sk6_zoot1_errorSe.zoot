@@ -1,0 +1,8 @@
+variables
+    entier x
+debut
+    x = 10;
+    y = 20; // Erreur sémantique : la variable 'y' n'a pas été déclarée
+    ecrire x;
+    ecrire y;
+fin

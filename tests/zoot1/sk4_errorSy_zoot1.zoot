@@ -1,0 +1,10 @@
+variables
+    entier x
+    booleen y
+debut
+    x = 42 // Erreur syntaxique : point-virgule manquant après l'affectation
+    y = vrai;
+    ecrire x;
+    ecrire y;
+fin
+

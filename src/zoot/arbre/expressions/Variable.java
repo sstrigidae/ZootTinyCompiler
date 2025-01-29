@@ -1,5 +1,7 @@
 package zoot.arbre.expressions;
 
+import zoot.tds.TableDeSymboles;
+
 public class Variable extends Expression {
     private final String id;
 
@@ -14,7 +16,7 @@ public class Variable extends Expression {
 
     @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
+        TableDeSymboles.getInstance().identifier(id);
     }
 
     @Override
@@ -25,5 +27,10 @@ public class Variable extends Expression {
     @Override
     public String outputMips() {
         throw new UnsupportedOperationException("fonction outputMips non définie");
+    }
+
+    @Override
+    public int getType() {
+        return TableDeSymboles.getInstance().identifier(id).getTypeSymbole();
     }
 }
