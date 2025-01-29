@@ -1,5 +1,7 @@
 package zoot.arbre.expressions;
 
+import zoot.analyse.CodesLexicaux;
+
 public class ConstanteEntiere extends Constante {
     public ConstanteEntiere(String texte, int n) {
         super(texte, n);
@@ -21,5 +23,10 @@ public class ConstanteEntiere extends Constante {
                         li $v0, 1
                         syscall
                     """);
+    }
+
+    @Override
+    public int getType() {
+        return CodesLexicaux.ENTIER;
     }
 }

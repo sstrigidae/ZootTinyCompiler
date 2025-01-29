@@ -1,0 +1,7 @@
+variables
+    entier x
+    entier x // Erreur : double déclaration de la variable x
+debut
+    x = 10;
+    ecrire x;
+fin

@@ -1,0 +1,10 @@
+variables
+    entier x
+    booleen y
+debut
+    x = 42;
+    y = vrai;
+    ecrire x;
+    ecrire y;
+fin
+

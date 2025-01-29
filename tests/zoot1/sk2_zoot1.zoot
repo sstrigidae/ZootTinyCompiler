@@ -1,0 +1,12 @@
+variables
+    entier a
+    booleen b
+debut
+    a = 10;
+    b = faux;
+    ecrire a;
+    a = 25;
+    ecrire a;
+    ecrire b;
+fin
+

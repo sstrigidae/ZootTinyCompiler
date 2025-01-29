@@ -1,5 +1,7 @@
 package zoot.arbre.expressions;
 
+import zoot.analyse.CodesLexicaux;
+
 public class Booleen extends Expression {
     private final boolean valeur;
 
@@ -18,8 +20,13 @@ public class Booleen extends Expression {
     }
 
     @Override
+    public int getType() {
+        return CodesLexicaux.BOOLEEN;
+    }
+
+    @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
+
     }
 
     @Override
