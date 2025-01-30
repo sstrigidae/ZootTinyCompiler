@@ -23,6 +23,6 @@ public class Affectation extends Instruction{
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMIPS non définie");
+        return exp.toMIPS() + String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
     }
 }
