@@ -14,10 +14,6 @@ public class Booleen extends Expression {
         return valeur;
     }
 
-    @Override
-    public String outputMips() {
-        return "";
-    }
 
     @Override
     public int getType() {
@@ -30,6 +26,16 @@ public class Booleen extends Expression {
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMIPS non définie");
+        String valeurStr = valeur ? "vrai" : "faux";
+        int valeur = getValeur() ? 1 : 0;
+        return String.format("""
+                    # Constante Booléenne %s
+                    li $v0, %s
+                """, valeurStr, valeur);
+    }
+
+    @Override
+    public String outputMips() {
+        return "";
     }
 }
