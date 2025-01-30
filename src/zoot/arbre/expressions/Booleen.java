@@ -26,7 +26,6 @@ public class Booleen extends Expression {
 
     @Override
     public void verifier() {
-
     }
 
     @Override

@@ -16,6 +16,4 @@ public abstract class Constante extends Expression {
     public String toString() {
         return cste;
     }
-
-    public abstract String outputMips();
 }

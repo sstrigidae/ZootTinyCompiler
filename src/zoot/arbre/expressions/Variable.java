@@ -4,10 +4,13 @@ import zoot.tds.TableDeSymboles;
 
 public class Variable extends Expression {
     private final String id;
+    private int decalage;
+    private final int type;
 
     public Variable(String idf, int n) {
         super(n);
         id = idf;
+        type = TableDeSymboles.getInstance().identifier(id, getNoLigne()).getTypeSymbole();
     }
 
     public String getId() {
@@ -16,12 +19,15 @@ public class Variable extends Expression {
 
     @Override
     public void verifier() {
-        TableDeSymboles.getInstance().identifier(id, getNoLigne());
+        decalage = TableDeSymboles.getInstance().getDecalage(id, getNoLigne());
     }
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMIPS non définie");
+        return String.format("""
+                # Variable %s
+                lw $v0, -%d($s7)
+            """, this.id, this.decalage);
     }
 
     @Override
@@ -31,6 +37,6 @@ public class Variable extends Expression {
 
     @Override
     public int getType() {
-        return TableDeSymboles.getInstance().identifier(id, getNoLigne()).getTypeSymbole();
+        return type;
     }
 }

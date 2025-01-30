@@ -24,10 +24,16 @@ public class Programme extends ArbreAbstrait {
         }
         sb.append(".text\n");
         sb.append("main : \n");
-        sb.append("""
-                    # Initialiser s7 avec sp (initialisation de la base des variables)
-                    move $s7,$sp
+        if (TableDeSymboles.getInstance().getTailleZoneVariables() != 0) {
+            sb.append("""
+                \t# Initialiser s7 avec sp (initialisation de la base des variables)
+                \tmove $s7,$sp \n \n
                 """);
+            sb.append("\t# reservation de l'espace pour")
+                    .append(TableDeSymboles.getInstance().getTailleZoneVariables()/4)
+                    .append(" variables \n \n");
+            sb.append("\taddi $sp, $sp, -").append(TableDeSymboles.getInstance().getTailleZoneVariables()).append("\n \n");
+        }
         sb.append(instructions.toMIPS());
         return sb.toString();
     }
