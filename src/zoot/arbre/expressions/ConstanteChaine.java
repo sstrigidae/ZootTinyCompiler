@@ -20,13 +20,8 @@ public class ConstanteChaine extends Constante {
     }
 
     @Override
-    public String outputMips(){
-        return ("""
-                        # Afficher chaîne
-                        move $a0, $v0
-                        li $v0, 4
-                        syscall
-                    """);
+    public int getCodeAffichageMips() {
+        return 4;
     }
 
     @Override

@@ -16,4 +16,16 @@ public abstract class Constante extends Expression {
     public String toString() {
         return cste;
     }
+
+    public abstract int getCodeAffichageMips();
+
+    @Override
+    public String outputMips(){
+        return String.format("""
+                        # Afficher une constante
+                        move $a0, $v0
+                        li $v0, %d
+                        syscall
+                    """, getCodeAffichageMips());
+    }
 }

@@ -16,13 +16,8 @@ public class ConstanteEntiere extends Constante {
     }
 
     @Override
-    public String outputMips(){
-        return ("""
-                        # Afficher entier
-                        move $a0, $v0
-                        li $v0, 1
-                        syscall
-                    """);
+    public int getCodeAffichageMips() {
+        return 1;
     }
 
     @Override
