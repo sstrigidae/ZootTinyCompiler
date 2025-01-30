@@ -23,6 +23,8 @@ public class Affectation extends Instruction{
 
     @Override
     public String toMIPS() {
-        return exp.toMIPS() + String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
+        return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
+                exp.toMIPS() +
+                String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
     }
 }
