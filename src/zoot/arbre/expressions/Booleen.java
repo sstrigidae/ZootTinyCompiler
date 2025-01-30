@@ -1,5 +1,7 @@
 package zoot.arbre.expressions;
 
+import zoot.analyse.CodesLexicaux;
+
 public class Booleen extends Expression {
     private final boolean valeur;
 
@@ -12,18 +14,28 @@ public class Booleen extends Expression {
         return valeur;
     }
 
+
     @Override
-    public String outputMips() {
-        return "";
+    public int getType() {
+        return CodesLexicaux.BOOLEEN;
     }
 
     @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
     }
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMIPS non définie");
+        String valeurStr = valeur ? "vrai" : "faux";
+        int valeur = getValeur() ? 1 : 0;
+        return String.format("""
+                    # Constante Booléenne %s
+                    li $v0, %s
+                """, valeurStr, valeur);
+    }
+
+    @Override
+    public String outputMips() {
+        return "";
     }
 }

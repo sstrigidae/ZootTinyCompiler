@@ -1,6 +1,7 @@
 package zoot.arbre.expressions;
 
 import zoot.FabriqueDEtiquettes;
+import zoot.analyse.CodesLexicaux;
 
 public class ConstanteChaine extends Constante {
     protected String etiquetteMIPS;
@@ -19,13 +20,13 @@ public class ConstanteChaine extends Constante {
     }
 
     @Override
-    public String outputMips(){
-        return ("""
-                        # Afficher chaîne
-                        move $a0, $v0
-                        li $v0, 4
-                        syscall
-                    """);
+    public int getCodeAffichageMips() {
+        return 4;
+    }
+
+    @Override
+    public int getType() {
+        return CodesLexicaux.CSTCHAINE;
     }
 
     public String toMIPSSegmentData() { // appelez cette fonction à la génération du segment .data (dans .toMIPS() de la classe Programme)

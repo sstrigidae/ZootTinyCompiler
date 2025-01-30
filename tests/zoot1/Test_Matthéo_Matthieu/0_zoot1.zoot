@@ -1,0 +1,13 @@
+variables
+    booleen y
+    entier x
+debut
+    x = 10;
+    y = vrai;
+
+    ecrire x;
+    ecrire y;
+
+    ecrire vrai;
+    ecrire "Bonjour Monde !";
+fin

@@ -1,0 +1,7 @@
+variables
+    entier x
+    entier x // Erreur double déclaration
+debut
+    x = 10;
+    y = true;
+fin

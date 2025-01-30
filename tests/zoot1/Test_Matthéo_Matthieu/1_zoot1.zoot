@@ -1,0 +1,10 @@
+variables
+    entier y
+    entier x
+debut
+    x = 10;
+    y = x;
+
+    ecrire x;
+    ecrire y;
+fin

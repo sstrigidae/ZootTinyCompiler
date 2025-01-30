@@ -1,5 +1,7 @@
 package zoot.arbre.expressions;
 
+import zoot.analyse.CodesLexicaux;
+
 public class ConstanteEntiere extends Constante {
     public ConstanteEntiere(String texte, int n) {
         super(texte, n);
@@ -14,12 +16,12 @@ public class ConstanteEntiere extends Constante {
     }
 
     @Override
-    public String outputMips(){
-        return ("""
-                        # Afficher entier
-                        move $a0, $v0
-                        li $v0, 1
-                        syscall
-                    """);
+    public int getCodeAffichageMips() {
+        return 1;
+    }
+
+    @Override
+    public int getType() {
+        return CodesLexicaux.ENTIER;
     }
 }

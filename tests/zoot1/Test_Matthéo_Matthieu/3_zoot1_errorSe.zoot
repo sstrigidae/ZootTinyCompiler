@@ -1,0 +1,7 @@
+variables
+    booleen y
+    entier x
+debut
+    x = 10;
+    y = x; // Affectation de bouleen à entier
+fin

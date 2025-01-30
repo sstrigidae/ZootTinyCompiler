@@ -3,16 +3,15 @@ package zoot.tds;
 import zoot.arbre.expressions.ConstanteChaine;
 import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.symboles.Symbole;
-import zoot.tds.symboles.Type;
 
 import java.util.ArrayList;
-import java.util.Dictionary;
 import java.util.HashMap;
 
 public class TableDeSymboles {
     static final TableDeSymboles instance = new TableDeSymboles(); // singleton pattern
-    protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<ConstanteChaine>();
+    protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<>();
     protected HashMap<String, Symbole> variables = new HashMap<>();
+    private int tailleZoneVariables = 0;
 
     private TableDeSymboles() {}
 
@@ -24,10 +23,29 @@ public class TableDeSymboles {
         cstChaine.add(c);
     }
 
-    public void ajouter(String s, Symbole symbole) {
+    public void ajouter(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
         if (variables.containsKey(s))
-            throw new AnalyseSemantiqueException("Variable " + s + " déjà déclarée");
+            throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         variables.put(s, symbole);
+        tailleZoneVariables += symbole.getTaille();
+    }
+
+    public Symbole identifier(String id, int nbLigne) throws AnalyseSemantiqueException {
+        if (variables.containsKey(id)) {
+            return variables.get(id);
+        }
+        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
+    }
+
+    public int getDecalage(String id, int nbLigne) throws AnalyseSemantiqueException {
+        int place = 0;
+        for (String s : variables.keySet()) {
+            if (s.equals(id)) {
+                return place;
+            }
+            place += variables.get(s).getTaille();
+        }
+        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
     }
 
     public String toMIPSSegmentData() { // appelez cette fonctions pendant la génération du segment .data dans Programme.toMIPS()
@@ -35,6 +53,10 @@ public class TableDeSymboles {
         for (ConstanteChaine c : cstChaine)
             sb.append(c.toMIPSSegmentData());
         return sb.toString();
+    }
+
+    public int getTailleZoneVariables() {
+        return tailleZoneVariables;
     }
 }
 

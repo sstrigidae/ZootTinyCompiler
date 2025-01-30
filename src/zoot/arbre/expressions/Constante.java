@@ -10,7 +10,6 @@ public abstract class Constante extends Expression {
 
     @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
     }
 
     @Override
@@ -18,5 +17,15 @@ public abstract class Constante extends Expression {
         return cste;
     }
 
-    public abstract String outputMips();
+    public abstract int getCodeAffichageMips();
+
+    @Override
+    public String outputMips(){
+        return String.format("""
+                        # Afficher une constante
+                        move $a0, $v0
+                        li $v0, %d
+                        syscall
+                    """, getCodeAffichageMips());
+    }
 }

@@ -1,11 +1,13 @@
 package zoot.arbre.instructions;
 
 import zoot.arbre.expressions.Expression;
+import zoot.exceptions.AnalyseSemantiqueException;
+import zoot.tds.TableDeSymboles;
+import zoot.tds.symboles.Symbole;
 
 public class Affectation extends Instruction{
     protected Expression exp;
-    private String id;
-    private int decalage;
+    private final String id;
 
     public Affectation(String idf, Expression e, int n) {
         super(n);
@@ -15,11 +17,14 @@ public class Affectation extends Instruction{
 
     @Override
     public void verifier() {
-        throw new UnsupportedOperationException("fonction verifier non définie");
+        Symbole symbole = TableDeSymboles.getInstance().identifier(id, getNoLigne());
+        if (symbole.getTypeSymbole() != exp.getType()) throw new AnalyseSemantiqueException("Type de l'expression ne corresponde pas à type de la variable " + id, getNoLigne());
     }
 
     @Override
     public String toMIPS() {
-        throw new UnsupportedOperationException("fonction toMIPS non définie");
+        return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
+                exp.toMIPS() +
+                String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
     }
 }

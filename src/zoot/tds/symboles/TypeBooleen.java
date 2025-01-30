@@ -5,7 +5,7 @@ import zoot.analyse.CodesLexicaux;
 public class TypeBooleen implements Type{
     @Override
     public int getTaille() {
-        return 1;
+        return 4;
     }
 
     @Override
