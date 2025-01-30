@@ -12,92 +12,182 @@ skinparam stereotypeABackgroundColor Yellow
 hide stereotype
 hide empty member
 
-abstract class AnalyseException
+package "zoot" {
+    package "exceptions" {
+        abstract class AnalyseException
+        AnalyseException -up-|> RuntimeException
 
-AnalyseException -up-|> RuntimeException
+        AnalyseLexicaleException -up-|> AnalyseException
+        AnalyseSyntaxiqueException -up-|> AnalyseException
 
-AnalyseLexicaleException -up-|> AnalyseException
-AnalyseSyntaxiqueException -up-|> AnalyseException
+        class AnalyseSemantiqueException {
+            +AnalyseSemantiqueException(String message, int line)
+        }
 
-abstract class ArbreAbstrait {
-   -int noLigne
-   # ArbreAbstrait(int n)
-   +void verifier()
-   +String toMIPS()
-}
+        AnalyseSemantiqueException -up-|> AnalyseException
+    }
+    package "arbre"{
+        abstract class ArbreAbstrait {
+           -int noLigne
+           # ArbreAbstrait(int n)
+           +void verifier()
+           +String toMIPS()
+        }
 
-class Programme {
-   +Programme(BlocDInstructions b)
-   +void verifier()
-   +String toMIPS()
-}
-Programme -up-|> ArbreAbstrait
-Programme -right-"1" BlocDInstructions : "        "
+        class Programme {
+           +Programme(BlocDInstructions b)
+           +void verifier()
+           +String toMIPS()
+        }
+        Programme -up-|> ArbreAbstrait
+        Programme -right-"1" BlocDInstructions : "        "
 
-class BlocDInstructions {
-   +BlocDInstructions(int n)
-   +void verifier()
-   +String toMIPS()
-}
+        class BlocDInstructions {
+           +BlocDInstructions(int n)
+           +void verifier()
+           +String toMIPS()
+        }
 
-BlocDInstructions -up-|> ArbreAbstrait
+        BlocDInstructions -up-|> ArbreAbstrait
 
+        package "instructions" {
+            abstract class Instruction {
+               # Instruction(int n)
+            }
+            Instruction -up-|> ArbreAbstrait
 
-abstract class Instruction {
-   # Instruction(int n)
-}
-Instruction -up-|> ArbreAbstrait
+            class Ecrire {
+               +Ecrire(int n)
+               +void verifier()
+               +String toMIPS()
+            }
 
-class Ecrire {
-   +Ecrire(int n)
-   +void verifier()
-   +String toMIPS()
-}
+            Ecrire  -up-|> Instruction
 
-Ecrire  -up-|> Instruction
+            class Affectation {
+                #Expression exp
+                -String id
+                +Affectation(String idf, Expression e, int n)
+                +void verifier()
+                +String toMIPS()
+            }
 
-abstract class Expression {
-   # Expression(int n)
-   abstract String outputMips();
-}
+            Affectation  -up-|> Instruction
+        }
 
-Expression  -up-|> ArbreAbstrait
-Ecrire - "1" Expression
+        package "expressions" {
+            abstract class Expression {
+               # Expression(int n)
+               abstract String outputMips();
+               abstract int getType();
+            }
 
-abstract class Constante {
-   -String cste
-   # Constante(String texte, int n)
-   +void verifier()
-   + abstract String outputMips()
-}
+            Expression  -up-|> ArbreAbstrait
+            Ecrire - "1" Expression
 
-Constante  -up-|> Expression
+            abstract class Constante {
+               -String cste
+               #Constante(String texte, int n)
+               +void verifier()
+               +abstract String outputMips()
+               +abstract int getCodeAffichageMips()
+            }
 
-class ConstanteEntiere {
-   +ConstanteEntiere(String texte, int n)
-   +String toMIPS()
-}
+            Constante  -up-|> Expression
 
-ConstanteEntiere  -up-|> Constante
+            class ConstanteEntiere {
+               +ConstanteEntiere(String texte, int n)
+               +int getType()
+               +String toMIPS()
+               +int getCodeAffichageMips()
+            }
 
-class ConstanteChaine {
-   +ConstanteChaine(String texte, int n)
-   +String toMIPS()
-   +String toMIPSSegmentData()
-}
+            ConstanteEntiere  -up-|> Constante
 
-ConstanteChaine  -up-|> Constante
+            class ConstanteChaine {
+               +ConstanteChaine(String texte, int n)
+               +int getType()
+               +String toMIPS()
+               +String toMIPSSegmentData()
+               +int getCodeAffichageMips()
+            }
 
-class TableDesSymboles {
--TableDesSymboles()
-{static} +TableDesSymboles getInstance()
-+void ajouter(ConstanteChaine c)
-+String toMIPSSegmentData()
-}
-TableDesSymboles --"1" TableDesSymboles : static
-TableDesSymboles --"*" ConstanteChaine
-class FabriqueDEtiquettes {
-{static} -int compteur
-{static} +String nouvelleEtiquette()
+            ConstanteChaine  -up-|> Constante
+
+            class Variable {
+                -String id
+                -int decalage
+                -int type
+                +Variable(String idf, int n)
+                +String getId()
+                +void verifier(
+                +String toMIPS()
+                +String outputMips()
+                +int getType()
+            }
+
+            Variable  -up-|> Expression
+
+            class Booleen {
+                -boolean valeur
+                +Boolean(boolean valeur, int n)
+                +boolean getValeur()
+                +void verifier(
+                +String toMIPS()
+                +String outputMips()
+                +int getType()
+            }
+
+            Booleen  -up-|> Expression
+        }
+    }
+
+    package "tds" {
+        class TableDesSymboles {
+            -TableDesSymboles()
+            {static} +TableDesSymboles getInstance()
+            +void ajouter(ConstanteChaine c, Symbole symbole, int nbLigne))
+            +Symbole identifier(String id, int nbLigne)
+            +int getDecalage(String id, int nbLigne)
+            +String toMIPSSegmentData()
+            +int getTailleZoneVariables()
+        }
+
+        TableDesSymboles --"1" TableDesSymboles : static
+
+        package "symboles" {
+            class Symbole{
+                -String id
+                -Type type
+                +Symbole(String id, int type)
+                +String getId()
+                +Type getType()
+                +int getTaille()
+                +int getTypeSymbole()
+            }
+
+            interface Type {
+                int getTaille()
+                int getType()
+                boolean concord(Type t)
+            }
+
+            class TypeBooleen implements Type{
+                +int getTaille()
+                +int getType()
+                +boolean concord(Type t)
+            }
+
+            class TypeEntier implements Type{
+                +int getTaille()
+                +int getType()
+                +boolean concord(Type t)
+            }
+        }
+    }
+    class FabriqueDEtiquettes {
+        {static} -int compteur
+        {static} +String nouvelleEtiquette()
+    }
 }
 @enduml
