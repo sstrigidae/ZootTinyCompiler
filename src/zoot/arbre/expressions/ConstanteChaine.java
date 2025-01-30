@@ -14,8 +14,8 @@ public class ConstanteChaine extends Constante {
     @Override
     public String toMIPS() {
         return String.format("""
-                    # Constante Chaîne %s
-                    la $v0, %s
+                        # Constante Chaîne %s
+                        la $v0, %s
                 """, etiquetteMIPS, etiquetteMIPS);
     }
 

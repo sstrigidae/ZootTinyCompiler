@@ -25,7 +25,6 @@ public class BlocDInstructions extends ArbreAbstrait {
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();
         for (Instruction i : instructions) {
-            System.out.println(i.getNoLigne());
             sb.append(i.toMIPS()).append("\n");
         }
         return sb.toString();

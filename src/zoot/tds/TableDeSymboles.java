@@ -1,5 +1,6 @@
 package zoot.tds;
 
+import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.ConstanteChaine;
 import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.symboles.Symbole;
@@ -12,6 +13,7 @@ public class TableDeSymboles {
     protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<>();
     protected HashMap<String, Symbole> variables = new HashMap<>();
     private int tailleZoneVariables = 0;
+    private boolean existeBooleen = false;
 
     private TableDeSymboles() {}
 
@@ -28,6 +30,8 @@ public class TableDeSymboles {
             throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         variables.put(s, symbole);
         tailleZoneVariables += symbole.getTaille();
+        if (symbole.getTypeSymbole() == CodesLexicaux.BOOLEEN)
+            existeBooleen = true;
     }
 
     public Symbole identifier(String id, int nbLigne) throws AnalyseSemantiqueException {
@@ -57,6 +61,10 @@ public class TableDeSymboles {
 
     public int getTailleZoneVariables() {
         return tailleZoneVariables;
+    }
+
+    public boolean existeBooleen() {
+        return existeBooleen;
     }
 }
 

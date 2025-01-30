@@ -1,10 +1,12 @@
 package zoot.arbre.expressions;
 
+import zoot.FabriqueDEtiquettes;
+import zoot.analyse.CodesLexicaux;
+import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.TableDeSymboles;
 
 public class Variable extends Expression {
     private final String id;
-    private int decalage;
     private final int type;
 
     public Variable(String idf, int n) {
@@ -19,20 +21,44 @@ public class Variable extends Expression {
 
     @Override
     public void verifier() {
-        decalage = TableDeSymboles.getInstance().getDecalage(id, getNoLigne());
+        TableDeSymboles.getInstance().identifier(id, getNoLigne());
     }
 
     @Override
     public String toMIPS() {
         return String.format("""
-                # Variable %s
-                lw $v0, -%d($s7)
-            """, this.id, this.decalage);
+                    # Variable %s
+                    lw $v0, -%d($s7)
+            """, this.id, TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
     }
 
     @Override
     public String outputMips() {
-        throw new UnsupportedOperationException("fonction outputMips non définie");
+        switch (type) {
+            case CodesLexicaux.ENTIER -> {
+                return """
+                            # Affichage de l'entier
+                            move $a0, $v0
+                            li $v0, 1
+                            syscall
+                    """;
+            }
+            case CodesLexicaux.BOOLEEN -> {
+                int etiquette = FabriqueDEtiquettes.nouvelleEtiquetteAppelBooleen();
+                return String.format("""
+                            # Affichage du booleen
+                            beqz $v0, faux%d
+                            la $a0, booleenVrai
+                            j finEcritureBooleen%d
+                    faux%d:
+                            la $a0, booleenFaux
+                    finEcritureBooleen%d:
+                            li $v0, 4
+                            syscall
+                    """, etiquette, etiquette, etiquette, etiquette);
+            }
+            default -> throw new AnalyseSemantiqueException("Type de variable inconnu", getNoLigne());
+        }
     }
 
     @Override

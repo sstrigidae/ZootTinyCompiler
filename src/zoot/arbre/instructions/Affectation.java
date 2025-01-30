@@ -25,6 +25,7 @@ public class Affectation extends Instruction{
     public String toMIPS() {
         return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
                 exp.toMIPS() +
+                "\t#Sauvegerde de la valeur dans la variable\n" +
                 String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
     }
 }

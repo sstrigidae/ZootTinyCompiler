@@ -10,8 +10,8 @@ public class ConstanteEntiere extends Constante {
     @Override
     public String toMIPS() {
         return String.format("""
-                    # Constante Entière %s
-                    li $v0, %s
+                        # Constante Entière %s
+                        li $v0, %s
                 """, this.cste, this.cste);
     }
 

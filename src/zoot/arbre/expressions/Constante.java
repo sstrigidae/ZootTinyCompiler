@@ -22,10 +22,10 @@ public abstract class Constante extends Expression {
     @Override
     public String outputMips(){
         return String.format("""
-                        # Afficher une constante
-                        move $a0, $v0
-                        li $v0, %d
-                        syscall
+                            # Afficher une constante
+                            move $a0, $v0
+                            li $v0, %d
+                            syscall
                     """, getCodeAffichageMips());
     }
 }

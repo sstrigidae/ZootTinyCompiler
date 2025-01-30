@@ -18,20 +18,26 @@ public class Programme extends ArbreAbstrait {
     @Override
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();
-        if (!TableDeSymboles.getInstance().toMIPSSegmentData().isEmpty()) {
+        TableDeSymboles tds = TableDeSymboles.getInstance();
+        if (!tds.toMIPSSegmentData().isEmpty() || tds.existeBooleen()) {
             sb.append(".data\n");
-            sb.append(TableDeSymboles.getInstance().toMIPSSegmentData());
         }
+        if (tds.existeBooleen()) {
+            sb.append("booleenVrai : .asciiz \"vrai\"\n");
+            sb.append("booleenFaux : .asciiz \"faux\"\n");
+        }
+        sb.append(TableDeSymboles.getInstance().toMIPSSegmentData());
+
         sb.append(".text\n");
         sb.append("main : \n");
         if (TableDeSymboles.getInstance().getTailleZoneVariables() != 0) {
             sb.append("""
-                \t# Initialiser s7 avec sp (initialisation de la base des variables)
-                \tmove $s7,$sp \n \n
+                        # Initialiser s7 avec sp (initialisation de la base des variables)
+                        move $s7,$sp \n
                 """);
-            sb.append("\t# reservation de l'espace pour")
+            sb.append("\t# reservation de l'espace pour ")
                     .append(TableDeSymboles.getInstance().getTailleZoneVariables()/4)
-                    .append(" variables \n \n");
+                    .append(" variables \n");
             sb.append("\taddi $sp, $sp, -").append(TableDeSymboles.getInstance().getTailleZoneVariables()).append("\n \n");
         }
         sb.append(instructions.toMIPS());

@@ -1,5 +1,6 @@
 package zoot.arbre.expressions;
 
+import zoot.FabriqueDEtiquettes;
 import zoot.analyse.CodesLexicaux;
 
 public class Booleen extends Expression {
@@ -29,13 +30,29 @@ public class Booleen extends Expression {
         String valeurStr = valeur ? "vrai" : "faux";
         int valeur = getValeur() ? 1 : 0;
         return String.format("""
-                    # Constante Booléenne %s
-                    li $v0, %s
+                        # Constante Booléenne %s
+                        li $v0, %s
                 """, valeurStr, valeur);
     }
 
     @Override
     public String outputMips() {
-        return "";
+        int etiquette = FabriqueDEtiquettes.nouvelleEtiquetteAppelBooleen();
+        return String.format("""
+                        # Affichage du booleen
+                        beqz $v0, faux%d
+                        la $a0, booleenVrai
+                j finEcritureBooleen%d
+                        faux%d:
+                        la $a0, booleenFaux
+                finEcritureBooleen%d:
+                        li $v0, 4
+                        syscall
+                """, etiquette, etiquette, etiquette, etiquette);
+    }
+
+    @Override
+    public String toString() {
+        return valeur ? "vrai" : "faux";
     }
 }
