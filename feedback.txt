@@ -1,2 +1,5 @@
 9/9 tests succeeded
 zoot0: 20/20
+
+22/22 tests succeeded
+zoot1: 20/20
