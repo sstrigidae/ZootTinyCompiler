@@ -1,0 +1,9 @@
+variables
+entier x 
+debut
+x = 10;
+si x > 10 alors
+    ecrire x;
+sinon
+finsi
+fin

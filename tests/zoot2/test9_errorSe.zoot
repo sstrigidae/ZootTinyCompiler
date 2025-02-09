@@ -1,0 +1,8 @@
+variables
+    booleen x
+debut
+    x = vrai;
+    si x > 5 alors // Erreur ici :  vrai > 5 n'a aucun sens
+        ecrire x;
+    finsi
+fin

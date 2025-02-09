@@ -1,0 +1,8 @@
+variables
+    entier i
+debut
+    i = 0;
+    repeter
+        i = i + 1;
+    jusqua vrai finrepeter // Erreur sémantique : condition toujours vraie, boucle infinie
+fin

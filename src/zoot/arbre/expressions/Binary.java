@@ -8,11 +8,10 @@ public abstract class Binary extends Expression {
     protected Expression exp2;
     protected Type type;
 
-    protected Binary(Expression expression1, Expression expression2, Type type, int n) {
+    protected Binary(Expression expression1, Expression expression2, int n) {
         super(n);
         this.exp1 = expression1;
         this.exp2 = expression2;
-        this.type = type;
     }
 
     @Override
@@ -33,10 +32,9 @@ public abstract class Binary extends Expression {
         exp1.verifier();
         exp2.verifier();
 
-        if(type == Type.ARITHMETIC) {
-            if (exp1.getType() != CodesLexicaux.ENTIER || exp2.getType() != CodesLexicaux.ENTIER) {
-                throw new AnalyseSemantiqueException("Operands must be integers for arithmetic operations", getNoLigne()
-                );
+        if (type == Type.ARITHMETIC) {
+            if (exp1.type != Type.ARITHMETIC || exp2.type != Type.ARITHMETIC){
+                throw new AnalyseSemantiqueException("error", this.getNoLigne()); // todo error message
             }
         }
     }

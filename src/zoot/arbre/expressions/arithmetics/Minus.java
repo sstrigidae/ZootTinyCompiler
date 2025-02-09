@@ -1,11 +1,10 @@
 package zoot.arbre.expressions.arithmetics;
 
 import zoot.arbre.expressions.Expression;
-import zoot.arbre.expressions.Type;
 
 public class Minus extends Arithmetic {
-    public Minus(Expression expression1, Expression expression2, Type type, int n) {
-        super(expression1, expression2, type, n);
+    public Minus(Expression expression1, Expression expression2, int n) {
+        super(expression1, expression2, n);
     }
 
     @Override

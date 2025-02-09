@@ -1,0 +1,48 @@
+variables
+    entier a
+    entier b
+    entier c
+    booleen x
+    booleen y
+    booleen z
+debut
+    // Affectations initiales
+    a = 10;
+    b = 3;
+    x = vrai;
+    y = faux;
+
+    // Opérateurs arithmétiques
+    c = a + b; // Addition : 10 + 3 = 13
+    ecrire c;
+    c = a - b; // Soustraction : 10 - 3 = 7
+    ecrire c;
+    c = a * b; // Multiplication : 10 * 3 = 30
+    ecrire c;
+    c = a / b; // Division entière : 10 / 3 = 3
+    ecrire c;
+    c = a % b; // Modulo : 10 % 3 = 1
+    ecrire c;
+
+    // Opérateurs relationnels
+    z = a < b; // Faux
+    ecrire z;
+    z = a <= b; // Faux
+    ecrire z;
+    z = a > b; // Vrai
+    ecrire z;
+    z = a >= b; // Vrai
+    ecrire z;
+    z = a == b; // Faux
+    ecrire z;
+    z = a != b; // Vrai
+    ecrire z;
+
+    // Opérateurs logiques
+    z = x et y; // Faux
+    ecrire z;
+    z = x ou y; // Vrai
+    ecrire z;
+    z = non x; // Faux
+    ecrire z;
+fin

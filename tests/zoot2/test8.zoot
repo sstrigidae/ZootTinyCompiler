@@ -1,0 +1,23 @@
+variables
+    entier i
+    entier j
+    entier somme
+debut
+    somme = 0;
+    i = 1;
+
+    // Boucle externe : i de 1 à 3
+    repeter
+        j = 1;
+
+        // Boucle interne : j de 1 à 2
+        repeter
+            somme = somme + i * j;
+            j = j + 1;
+        jusqua j > 2 finrepeter
+
+    i = i + 1;
+    jusqua i > 3 finrepeter
+
+    ecrire somme; // Résultat attendu : 18
+fin

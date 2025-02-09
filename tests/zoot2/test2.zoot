@@ -1,0 +1,10 @@
+variables
+    entier a
+    entier b
+    booleen condition
+debut
+    a = 42;
+    b = 50;
+    condition = a > b; // Faux car 42 n'est pas > 50
+    ecrire condition;
+fin

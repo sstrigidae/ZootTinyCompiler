@@ -1,11 +1,10 @@
 package zoot.arbre.expressions.arithmetics;
 
 import zoot.arbre.expressions.Expression;
-import zoot.arbre.expressions.Type;
 
 public class Divide extends Arithmetic {
-    public Divide(Expression expression1, Expression expression2, Type type, int n) {
-        super(expression1, expression2, type, n);
+    public Divide(Expression expression1, Expression expression2, int n) {
+        super(expression1, expression2, n);
     }
 
     @Override

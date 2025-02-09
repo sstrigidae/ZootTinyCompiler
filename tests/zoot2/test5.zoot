@@ -1,0 +1,15 @@
+variables
+    entier x
+    entier y
+    booleen z
+debut
+    x = 10;
+    y = 20;
+    z = x < y; // Comparaison booléenne
+    ecrire z; // Affiche vrai
+    si z alors
+        ecrire x;
+        x = x + 5; // Modification de x
+    finsi
+    ecrire x; // Affiche 15
+fin
