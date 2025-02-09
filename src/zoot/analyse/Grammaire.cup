@@ -55,6 +55,12 @@ non terminal BlocDInstructions LINSTv; // peut être vide
 non terminal Instruction INST;
 non terminal Expression EXP;
 
+/* -------------------Declaration of Precedency Section------------------- */
+
+// (*, /) >> (+, -)
+precedence left PLUS, MINUS;
+precedence left MULTIPLY, DIVIDE;
+
 /* ----------------------------Grammar Section-------------------- */
 
 start with PROG;
@@ -131,15 +137,15 @@ EXP     ::=     CSTENTIERE:c
                 IDENTIFIANT:idf
                 {: RESULT = new Variable(idf, idfleft + 1); :}
          |
-//                EXP:e1 PLUS EXP:e2
-//                {: RESULT = new Plus(e1, e2, e1left + 1); :}
-//         |
-//                EXP:e1 MINUS EXP:e2
-//                {: RESULT = new Minus(e1, e2, e1left + 1); :}
-//         |
-//                EXP:e1 MULTIPLY EXP:e2
-//                {: RESULT = new Multiply(e1, e2, e1left + 1); :}
-//         |
-//                EXP:e1 DIVIDE EXP:e2
-//                {: RESULT = new Divide(e1, e2, e1left + 1); :}
+                EXP:e1 PLUS EXP:e2
+                {: RESULT = new Plus(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 MINUS EXP:e2
+                {: RESULT = new Minus(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 MULTIPLY EXP:e2
+                {: RESULT = new Multiply(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 DIVIDE EXP:e2
+                {: RESULT = new Divide(e1, e2, e1left + 1); :}
          ;
