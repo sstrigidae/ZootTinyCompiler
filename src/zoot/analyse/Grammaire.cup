@@ -39,7 +39,7 @@ parser code {:
 
 /* Terminals (tokens returned by the scanner).  */
 
-terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX;
+terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX, PLUS, MINUS, MULTIPLY, DIVIDE;
 terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 
 /* Non terminals used in the grammar section.  */
@@ -130,4 +130,16 @@ EXP     ::=     CSTENTIERE:c
          |
                 IDENTIFIANT:idf
                 {: RESULT = new Variable(idf, idfleft + 1); :}
-                ;
+         |
+                EXP:e1 PLUS EXP:e2
+                {: RESULT = new Plus(e1, e2, Type.ARITHMETIC, e1left + 1); :}
+         |
+                EXP:e1 MINUS EXP:e2
+                {: RESULT = new Minus(e1, e2, Type.ARITHMETIC, e1left + 1); :}
+         |
+                EXP:e1 MULTIPLY EXP:e2
+                {: RESULT = new Multiply(e1, e2, Type.ARITHMETIC, e1left + 1); :}
+         |
+                EXP:e1 DIVIDE EXP:e2
+                {: RESULT = new Divide(e1, e2, Type.ARITHMETIC, e1left + 1); :}
+         ;

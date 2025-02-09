@@ -139,6 +139,70 @@ package "zoot" {
             }
 
             Booleen  -up-|> Expression
+
+            abstract class Binary {
+                # Expression exp1
+                # Expression exp2
+                # Operators op
+                + Binary(int n)
+                + String outputMips()
+                + int getType()
+                + verifier()
+                + toMIPS()
+            }
+
+            Binary -up-|> Expression
+
+            package "arithmetics" {
+                abstract class Arithmetic {
+
+                }
+
+                Arithmetic -up-|> Binary
+
+                class Divide {
+
+                }
+
+                Divide -up-|> Arithmetic
+
+                class Minus {
+
+                }
+
+                Minus -up-|> Arithmetic
+
+                class Multiply {
+
+                }
+
+                Multiply -up-|> Arithmetic
+
+                class Plus {
+
+                }
+
+                Plus -up-|> Arithmetic
+            }
+
+            enum Type {
+                ARITHMETIC,
+                LOGIC,
+            }
+
+            enum Operators{
+                PLUS,
+                MINUS,
+                MULTIPLY,
+                DIVIDE,
+                GREATER,
+                LESS,
+                EQUAL,
+                NOTEQUAL,
+                AND,
+                OR,
+                NOT,
+            }
         }
     }
 
