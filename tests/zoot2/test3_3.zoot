@@ -1,0 +1,6 @@
+variables
+    entier compteur
+debut
+    compteur = 2 + 2 * 2;
+    ecrire compteur;
+fin

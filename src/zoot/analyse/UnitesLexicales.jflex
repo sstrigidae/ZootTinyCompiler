@@ -83,6 +83,10 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "-"                   { return symbole(CodesLexicaux.MINUS); }
 "*"                   { return symbole(CodesLexicaux.MULTIPLY); }
 "/"                   { return symbole(CodesLexicaux.DIVIDE); }
+"<"                   { return symbole(CodesLexicaux.LESS); }
+">"                   { return symbole(CodesLexicaux.MORE); }
+"=="                   { return symbole(CodesLexicaux.EQUAL); }
+"!="                   { return symbole(CodesLexicaux.DIFFERENT); }
 
 /* Other tokens */
 

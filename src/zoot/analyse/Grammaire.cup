@@ -6,6 +6,7 @@ import zoot.tds.symboles.*;
 import zoot.arbre.*;
 import zoot.arbre.expressions.*;
 import zoot.arbre.expressions.arithmetics.*;
+import zoot.arbre.expressions.comparison.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
 import zoot.exceptions.AnalyseSemantiqueException;
@@ -40,7 +41,9 @@ parser code {:
 
 /* Terminals (tokens returned by the scanner).  */
 
-terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX, PLUS, MINUS, MULTIPLY, DIVIDE;
+terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX;
+terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE;
+terminal Symbol LESS, MORE, EQUAL, DIFFERENT;
 terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 
 /* Non terminals used in the grammar section.  */
@@ -61,6 +64,8 @@ non terminal Expression EXP;
 // (*, /) >> (+, -)
 precedence left PLUS, MINUS;
 precedence left MULTIPLY, DIVIDE;
+precedence left LESS, MORE;
+precedence left EQUAL, DIFFERENT;
 
 /* ----------------------------Grammar Section-------------------- */
 
@@ -149,4 +154,16 @@ EXP     ::=     CSTENTIERE:c
          |
                 EXP:e1 DIVIDE EXP:e2
                 {: RESULT = new Divide(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 LESS EXP:e2
+                {: RESULT = new Less(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 MORE EXP:e2
+                {: RESULT = new More(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 EQUAL EXP:e2
+                {: RESULT = new Equal(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 DIFFERENT EXP:e2
+                {: RESULT = new Different(e1, e2, e1left + 1); :}
          ;

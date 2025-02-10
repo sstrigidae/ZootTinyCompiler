@@ -6,6 +6,6 @@ debut
     x = 10;
     y = 20 - 10;
     z = x < y; // Comparaison booléenne
-    ecrire z; // Affiche vrai
+    ecrire z; // Affiche faux
     ecrire y;
 fin

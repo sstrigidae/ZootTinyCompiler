@@ -1,0 +1,50 @@
+.data
+booleenVrai : .asciiz "vrai"
+booleenFaux : .asciiz "faux"
+.text
+main : 
+        # Initialiser s7 avec sp (initialisation de la base des variables)
+        move $s7,$sp 
+
+	# reservation de l'espace pour 3 variables 
+	addi $sp, $sp, -12
+ 
+	# Affectation a = 42
+        # Constante Entière 42
+        li $v0, 42
+	#Sauvegerde de la valeur dans la variable
+	sw $v0, -0($s7)
+
+	# Affectation b = 50
+        # Constante Entière 50
+        li $v0, 50
+	#Sauvegerde de la valeur dans la variable
+	sw $v0, -4($s7)
+
+	# Affectation condition = zoot.arbre.expressions.comparison.More@7cd84586
+        # Variable a
+        lw $v0, -0($s7)
+    # More
+    sw $v0, ($sp)
+    add $sp, $sp, -4
+        # Variable b
+        lw $v0, -4($s7)
+    lw $t1, 4($sp)
+    add $sp, $sp, 4
+    sgt $v0, $t1, $v0
+	#Sauvegerde de la valeur dans la variable
+	sw $v0, -8($s7)
+
+        # Variable condition
+        lw $v0, -8($s7)
+        # Affichage du booleen
+        beqz $v0, faux0
+        la $a0, booleenVrai
+        j finEcritureBooleen0
+faux0:
+        la $a0, booleenFaux
+finEcritureBooleen0:
+        li $v0, 4
+        syscall
+
+
