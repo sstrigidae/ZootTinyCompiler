@@ -17,7 +17,7 @@ public abstract class Arithmetic extends Binary {
             throw new AnalyseSemantiqueException("Les deux opérandes ne sont pas des entiers", getNoLigne());
         } else if (exp1.getType() != CodesLexicaux.ENTIER) {
             throw new AnalyseSemantiqueException("Le premier opérande n'est pas un entier", getNoLigne());
-        } else if (exp1.getType() != CodesLexicaux.ENTIER) {
+        } else if (exp2.getType() != CodesLexicaux.ENTIER) {
             throw new AnalyseSemantiqueException("Le deuxième opérande n'est pas un entier", getNoLigne());
         }
     }

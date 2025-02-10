@@ -1,12 +1,13 @@
 package zoot.analyse;
 
-import java.util.*;
 import zoot.tds.*;
 import zoot.tds.symboles.*;
+import java.util.*;
 import zoot.arbre.*;
 import zoot.arbre.expressions.*;
-import zoot.arbre.expressions.arithmetics.*;
+import zoot.arbre.expressions.logic.*;
 import zoot.arbre.expressions.comparison.*;
+import zoot.arbre.expressions.arithmetics.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
 import zoot.exceptions.AnalyseSemantiqueException;
@@ -42,8 +43,9 @@ parser code {:
 /* Terminals (tokens returned by the scanner).  */
 
 terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX;
-terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE;
-terminal Symbol LESS, MORE, EQUAL, DIFFERENT;
+terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE, MODULO;
+terminal Symbol LESS, MORE, EQUAL, DIFFERENT, LESSEQUAL, MOREEQUAL;
+terminal Symbol OR, AND, NOT;
 terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 
 /* Non terminals used in the grammar section.  */
@@ -62,9 +64,10 @@ non terminal Expression EXP;
 /* -------------------Declaration of Precedency Section------------------- */
 
 // (*, /) >> (+, -)
+precedence left OR, AND, NOT;
 precedence left PLUS, MINUS;
-precedence left MULTIPLY, DIVIDE;
-precedence left LESS, MORE;
+precedence left MULTIPLY, DIVIDE, MODULO;
+precedence left LESS, MORE, LESSEQUAL, MOREEQUAL;
 precedence left EQUAL, DIFFERENT;
 
 /* ----------------------------Grammar Section-------------------- */
@@ -155,15 +158,33 @@ EXP     ::=     CSTENTIERE:c
                 EXP:e1 DIVIDE EXP:e2
                 {: RESULT = new Divide(e1, e2, e1left + 1); :}
          |
+                EXP:e1 MODULO EXP:e2
+                {: RESULT = new Modulo(e1, e2, e1left + 1); :}
+         |
                 EXP:e1 LESS EXP:e2
                 {: RESULT = new Less(e1, e2, e1left + 1); :}
          |
+                EXP:e1 LESSEQUAL EXP:e2
+                {: RESULT = new LessEqual(e1, e2, e1left + 1); :}
+         |
                 EXP:e1 MORE EXP:e2
                 {: RESULT = new More(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 MOREEQUAL EXP:e2
+                {: RESULT = new MoreEqual(e1, e2, e1left + 1); :}
          |
                 EXP:e1 EQUAL EXP:e2
                 {: RESULT = new Equal(e1, e2, e1left + 1); :}
          |
                 EXP:e1 DIFFERENT EXP:e2
                 {: RESULT = new Different(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 AND EXP:e2
+                {: RESULT = new And(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 OR EXP:e2
+                {: RESULT = new Or(e1, e2, e1left + 1); :}
+         |
+                EXP:e1 NOT EXP:e2
+                {: RESULT = new Not(e1, e2, e1left + 1); :}
          ;

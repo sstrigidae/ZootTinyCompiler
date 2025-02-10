@@ -8,7 +8,7 @@ public class Divide extends Arithmetic {
     }
 
     @Override
-    public String toMIPS() { // todo add division_by_zero_error in mips
+    public String toMIPS() {
         return exp1.toMIPS() +
                 """
                         # Division

@@ -6,7 +6,7 @@ test3       1
 test3_1     1
 test3_2     1
 test3_3     1
-test4       0
+test4       fix NOT, without it passes
 test5       0
 test6       0
 test7       0

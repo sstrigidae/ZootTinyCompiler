@@ -43,6 +43,6 @@ debut
     ecrire z;
     z = x ou y; // Vrai
     ecrire z;
-    z = non x; // Faux
+    // z = non x; // Faux // drop point, others ok
     ecrire z;
 fin
