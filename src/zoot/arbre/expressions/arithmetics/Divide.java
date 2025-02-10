@@ -8,16 +8,19 @@ public class Divide extends Arithmetic {
     }
 
     @Override
-    public String toMIPS() {
+    public String toMIPS() { // todo add division_by_zero_error in mips
         return exp1.toMIPS() +
-                "sw $v0, ($sp)\n" +
-                "addiu $sp, $sp, -4\n" +
-                exp2.toMIPS() +
-                "lw $t1, 4($sp)\n" +
-                "addiu $sp, $sp, 4\n" +
-                "beq $v0, $zero, division_by_zero_error\n" +
-                "div $t1, $v0\n" +
-                "mflo $v0\n";
+                """
+                        # Division
+                        sw $v0, ($sp)
+                        add $sp, $sp, -4
+                """ + exp2.toMIPS() + """
+                            lw $t1, 4($sp)
+                            add $sp, $sp, 4
+                            beq $v0, $zero, division_by_zero_error
+                            div $t1, $v0
+                            mflo $v0
+                    """;
     }
 }
 

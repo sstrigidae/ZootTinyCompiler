@@ -1,0 +1,10 @@
+variables
+    entier somme
+    entier compteur
+debut
+    somme = 0;
+    compteur = somme + 14;
+    compteur = compteur - 2;
+    compteur = compteur / 4;
+    ecrire compteur;
+fin

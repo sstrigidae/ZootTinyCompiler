@@ -1,10 +1,11 @@
 package zoot.analyse;
 
 import java.util.*;
-import zoot.arbre.*;
 import zoot.tds.*;
 import zoot.tds.symboles.*;
+import zoot.arbre.*;
 import zoot.arbre.expressions.*;
+import zoot.arbre.expressions.arithmetics.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
 import zoot.exceptions.AnalyseSemantiqueException;

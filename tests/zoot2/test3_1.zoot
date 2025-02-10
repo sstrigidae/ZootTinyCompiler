@@ -1,0 +1,10 @@
+variables
+    entier somme
+    entier compteur
+debut
+    somme = 0;
+    compteur = somme + 5;
+    somme = 12;
+    compteur = compteur + somme;
+    ecrire compteur;
+fin

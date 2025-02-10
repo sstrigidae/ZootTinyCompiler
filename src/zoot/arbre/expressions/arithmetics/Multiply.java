@@ -10,12 +10,15 @@ public class Multiply extends Arithmetic {
     @Override
     public String toMIPS() {
         return exp1.toMIPS() +
-                "sw $v0, ($sp)\n" +
-                "addiu $sp, $sp, -4\n" +
-                exp2.toMIPS() +
-                "lw $t1, 4($sp)\n" +
-                "addiu $sp, $sp, 4\n" +
-                "mul $v0, $t1, $v0\n";
+                """
+                        # Multiplication
+                        sw $v0, ($sp)
+                        add $sp, $sp, -4
+                """ + exp2.toMIPS() + """
+                            lw $t1, 4($sp)
+                            add $sp, $sp, 4
+                            mul $v0, $t1, $v0
+                    """;
     }
 }
 

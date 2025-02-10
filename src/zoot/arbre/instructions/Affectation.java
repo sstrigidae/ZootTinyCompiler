@@ -18,7 +18,11 @@ public class Affectation extends Instruction{
     @Override
     public void verifier() {
         Symbole symbole = TableDeSymboles.getInstance().identifier(id, getNoLigne());
-        if (symbole.getTypeSymbole() != exp.getType()) throw new AnalyseSemantiqueException("Type de l'expression ne corresponde pas à type de la variable " + id, getNoLigne());
+        if (symbole.getTypeSymbole() != exp.getType()) {
+            System.out.println(symbole.getTypeSymbole());
+            System.out.println(exp.getType());
+            throw new AnalyseSemantiqueException("Type de l'expression ne corresponde pas à type de la variable " + id, getNoLigne());
+        }
     }
 
     @Override
