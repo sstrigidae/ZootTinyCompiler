@@ -185,6 +185,6 @@ EXP     ::=     CSTENTIERE:c
                 EXP:e1 OR EXP:e2
                 {: RESULT = new Or(e1, e2, e1left + 1); :}
          |
-                EXP:e1 NOT EXP:e2
-                {: RESULT = new Not(e1, e2, e1left + 1); :}
+                NOT EXP:e1
+                {: RESULT = new Not(e1, e1left + 1); :}
          ;

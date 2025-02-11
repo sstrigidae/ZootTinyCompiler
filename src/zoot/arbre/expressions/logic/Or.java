@@ -9,7 +9,7 @@ public class Or extends Logic {
 
     @Override
     public String toMIPS() {
-        return exp1.toMIPS() +  // Evaluate first expression
+        return exp1.toMIPS() +
                 """
                         # Or
                         sw $v0, ($sp)

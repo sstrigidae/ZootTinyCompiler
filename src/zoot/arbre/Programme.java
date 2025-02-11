@@ -21,6 +21,7 @@ public class Programme extends ArbreAbstrait {
         TableDeSymboles tds = TableDeSymboles.getInstance();
         if (!tds.toMIPSSegmentData().isEmpty() || tds.existeBooleen()) {
             sb.append(".data\n");
+            sb.append(("div_by_zero_msg: .asciiz \"Erreur: Division par zéro\"\n")); // todo add if statement
         }
         if (tds.existeBooleen()) {
             sb.append("booleenVrai : .asciiz \"vrai\"\n");
@@ -41,6 +42,18 @@ public class Programme extends ArbreAbstrait {
             sb.append("\taddi $sp, $sp, -").append(TableDeSymboles.getInstance().getTailleZoneVariables()).append("\n \n");
         }
         sb.append(instructions.toMIPS());
+        // todo add if statement
+            sb.append("""
+                        li $v0, 10  # Exit the program immediately
+                        syscall
+                division_by_zero_error:
+                        li $v0, 4
+                        la $a0, div_by_zero_msg \s
+                        syscall
+                
+                        li $v0, 10
+                        syscall
+                """);
         return sb.toString();
     }
 }

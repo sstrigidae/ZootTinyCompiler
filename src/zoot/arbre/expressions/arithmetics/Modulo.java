@@ -14,11 +14,11 @@ public class Modulo extends Arithmetic{
                         sw $v0, ($sp)
                         add $sp, $sp, -4
                 """ + exp2.toMIPS() + """
-                        lw $t1, 4($sp)
-                        add $sp, $sp, 4
-                        beq $v0, $zero, division_by_zero_error
-                        div $t1, $v0
-                        mfhi $v0
+                            lw $t1, 4($sp)
+                            add $sp, $sp, 4
+                            beq $v0, $zero, division_by_zero_error
+                            div $t1, $v0
+                            mfhi $v0
                     """;
     }
 }
