@@ -1,0 +1,14 @@
+variables
+    entier a
+    entier b
+    entier c
+    entier d
+debut
+    // Affectations initiales
+    a = 10;
+    b = 3;
+    c = 1;
+
+    d = a / 0;
+    ecrire d;
+fin
