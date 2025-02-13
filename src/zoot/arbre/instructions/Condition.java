@@ -11,18 +11,14 @@ public class Condition extends Instruction {
     private BlocDInstructions ifInst;
     private BlocDInstructions elseInst;
 
-    private boolean bool;
-
     public Condition(Expression exp, BlocDInstructions ifInstructions,  int n) {
         super(n);
-        this.bool = false;
         this.expression = exp;
         this.ifInst = ifInstructions;
     }
 
     public Condition(Expression exp, BlocDInstructions ifInstructions, BlocDInstructions elseInstructions,  int n) {
         super(n);
-        this.bool = false;
         this.expression = exp;
         this.ifInst = ifInstructions;
         this.elseInst = elseInstructions;

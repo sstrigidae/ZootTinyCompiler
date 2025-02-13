@@ -73,6 +73,28 @@ package "zoot" {
             }
 
             Affectation  -up-|> Instruction
+
+            class Condition {
+                - Expression exp
+                - BlocDInstructions ifInst
+                - BlocDInstructions elseInst
+                + Condition(Expression exp, BlocDInstructions ifInst,  int n)
+                + Condition(Expression exp, BlocDInstructions ifInst, BlocDInstructions elseInst,  int n)
+                + void verifier()
+                + String toMIPS()
+            }
+
+            Condition  -up-|> Instruction
+
+            class Loop {
+                - BlocDInstructions instructions
+                - Expression condition
+                + Loop(BlocDInstructions inst, Expression cond, int ligne)
+                + void verifier()
+                + String toMIPS()
+            }
+
+            Loop  -up-|> Instruction
         }
 
         package "expressions" {
@@ -153,55 +175,139 @@ package "zoot" {
 
             Binary -up-|> Expression
 
+            abstract class Unary {
+                - Expression exp;
+                + Unary(Expression exp, int n)
+                + String outputMips()
+                + int getType()
+                + void verifier()
+                + abstract String toMIPS()
+            }
+
+            Unary -up-|> Expression
+
             package "arithmetics" {
                 abstract class Arithmetic {
-
+                    # Arithmetic(Expression exp1, Expression exp2, int n)
+                    + void verifier()
+                    + int getType()
+                    + abstract String toMIPS();
                 }
 
                 Arithmetic -up-|> Binary
 
                 class Divide {
-
+                    + Divide(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
                 }
 
                 Divide -up-|> Arithmetic
 
                 class Minus {
-
+                    + Minus(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
                 }
 
                 Minus -up-|> Arithmetic
 
                 class Multiply {
-
+                    + Multiply(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
                 }
 
                 Multiply -up-|> Arithmetic
 
                 class Plus {
-
+                    + Plus(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
                 }
 
                 Plus -up-|> Arithmetic
             }
 
-            enum Type {
-                ARITHMETIC,
-                LOGIC,
+            package "comparison" {
+                abstract class Comparison {
+                    # Comparison(Expression exp1, Expression exp2, int n)
+                    + void verifier()
+                    + int getType()
+                    + abstract String toMIPS();
+                }
+
+                Comparison -up-|> Binary
+
+                class Different {
+                    + Different(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                Different -up-|> Comparison
+
+                class Equal {
+                    + Equal(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                Equal -up-|> Comparison
+
+                class Less {
+                    + Less(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                Less -up-|> Comparison
+
+                class LessEqual {
+                    + LessEqual(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                LessEqual -up-|> Comparison
+
+                class More {
+                    + More(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                More -up-|> Comparison
+
+                class MoreEqual {
+                    + MoreEqual(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                MoreEqual -up-|> Comparison
             }
 
-            enum Operators{
-                PLUS,
-                MINUS,
-                MULTIPLY,
-                DIVIDE,
-                GREATER,
-                LESS,
-                EQUAL,
-                NOTEQUAL,
-                AND,
-                OR,
-                NOT,
+            package "logic" {
+                abstract class Logic {
+                    # Logic(Expression exp1, Expression exp2, int n)
+                    + void verifier()
+                    + int getType()
+                    + abstract String toMIPS();
+                }
+
+                Logic -up-|> Binary
+
+                class And {
+                    + And(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                And -up-|> Logic
+
+                class Or {
+                    + Or(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                Or -up-|> Logic
+
+                class Not {
+                    + Not(Expression exp1, Expression exp2, int n)
+                    + String toMIPS()
+                }
+
+                Not -up-|> Unary
             }
         }
     }
