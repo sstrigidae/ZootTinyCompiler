@@ -29,4 +29,8 @@ public class BlocDInstructions extends ArbreAbstrait {
         }
         return sb.toString();
     }
+
+    public boolean isEmpty() {
+        return instructions == null || instructions.isEmpty();
+    }
 }

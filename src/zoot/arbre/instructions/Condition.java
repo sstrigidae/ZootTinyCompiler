@@ -33,12 +33,17 @@ public class Condition extends Instruction {
         expression.verifier();
         ifInst.verifier();
         if (elseInst != null) {
+            if (elseInst.isEmpty()) {
+                throw new AnalyseSemantiqueException("Erreur sémantique : Le bloc 'else' est vide.", getNoLigne());
+            }
             elseInst.verifier();
         }
+
         if (expression.getType() != CodesLexicaux.BOOLEEN) {
             throw new AnalyseSemantiqueException("L'expression conditionnelle n'est pas booléenne", getNoLigne());
         }
     }
+
 
     @Override
     public String toMIPS() {
