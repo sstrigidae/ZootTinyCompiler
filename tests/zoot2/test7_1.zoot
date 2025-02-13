@@ -1,0 +1,19 @@
+variables
+    entier x
+    entier y
+debut
+    x = 10;
+    y = 20;
+
+    si x > y alors
+        x = x + 5;
+        y = y - 2;
+        ecrire x;
+        ecrire y;
+    sinon
+        ecrire "test !";
+        ecrire "\n";
+    finsi
+
+    ecrire "Fin du test";
+fin

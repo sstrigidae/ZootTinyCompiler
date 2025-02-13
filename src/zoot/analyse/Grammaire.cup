@@ -194,4 +194,8 @@ EXP     ::=     CSTENTIERE:c
 
 COND    ::=     IF EXP:e1 THEN LINSTv:instructions ENDIF
                 {: RESULT = new Condition(e1, instructions, e1left + 1); :}
+        |       IF EXP:e1 THEN LINSTv:instructions ELSE LINSTv:else_instructions ENDIF
+                {: RESULT = new Condition(e1, instructions, else_instructions, e1left + 1); :}
         ;
+
+

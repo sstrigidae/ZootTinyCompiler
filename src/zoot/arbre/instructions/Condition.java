@@ -8,20 +8,33 @@ import zoot.exceptions.AnalyseSemantiqueException;
 public class Condition extends Instruction {
 
     private Expression expression;
-    private BlocDInstructions cond;
+    private BlocDInstructions ifInst;
+    private BlocDInstructions elseInst;
+
     private boolean bool;
 
-    public Condition(Expression exp, BlocDInstructions instructions,  int n) {
+    public Condition(Expression exp, BlocDInstructions ifInstructions,  int n) {
         super(n);
         this.bool = false;
         this.expression = exp;
-        this.cond = instructions;
+        this.ifInst = ifInstructions;
+    }
+
+    public Condition(Expression exp, BlocDInstructions ifInstructions, BlocDInstructions elseInstructions,  int n) {
+        super(n);
+        this.bool = false;
+        this.expression = exp;
+        this.ifInst = ifInstructions;
+        this.elseInst = elseInstructions;
     }
 
     @Override
     public void verifier() {
         expression.verifier();
-        cond.verifier();
+        ifInst.verifier();
+        if (elseInst != null) {
+            elseInst.verifier();
+        }
         if (expression.getType() != CodesLexicaux.BOOLEEN) {
             throw new AnalyseSemantiqueException("L'expression conditionnelle n'est pas booléenne", getNoLigne());
         }
@@ -29,11 +42,24 @@ public class Condition extends Instruction {
 
     @Override
     public String toMIPS() {
-        String labelEnd = "endif_" + this.hashCode(); // Unique label for endif
-        return expression.toMIPS() + """  
-                \t\tbeq $v0, $zero, """ + labelEnd + "\n" +
-                cond.toMIPS() + """  
-        """ + labelEnd + ":\n";
+        String labelElse = (elseInst != null) ? "else_" + this.hashCode() : null;
+        String labelEnd = "endif_" + this.hashCode();
+        StringBuilder mips = new StringBuilder();
+        mips.append(expression.toMIPS());
+        mips.append("beq $v0, $zero, ");
+        if (elseInst != null) {
+            mips.append(labelElse).append("\n");
+        } else {
+            mips.append(labelEnd).append("\n");
+        }
+        mips.append(ifInst.toMIPS());
+        if (elseInst != null) {
+            mips.append("\t\tj ").append(labelEnd).append("\n");
+            mips.append(labelElse).append(":\n");
+            mips.append(elseInst.toMIPS());
+        }
+        mips.append(labelEnd).append(":\n");
+        return mips.toString();
     }
 
 }
