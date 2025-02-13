@@ -100,6 +100,9 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "alors"               { return symbole(CodesLexicaux.THEN); }
 "sinon"               { return symbole(CodesLexicaux.ELSE); }
 "finsi"               { return symbole(CodesLexicaux.ENDIF); }
+"repeter"             { return symbole(CodesLexicaux.REPEAT); }
+"jusqua"              { return symbole(CodesLexicaux.TO); }
+"finrepeter"          { return symbole(CodesLexicaux.ENDREPEAT); }
 
 /* Other tokens */
 

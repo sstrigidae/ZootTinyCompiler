@@ -54,7 +54,7 @@ public class Condition extends Instruction {
         }
         mips.append(ifInst.toMIPS());
         if (elseInst != null) {
-            mips.append("\t\tj ").append(labelEnd).append("\n");
+            mips.append("j ").append(labelEnd).append("\n");
             mips.append(labelElse).append(":\n");
             mips.append(elseInst.toMIPS());
         }
