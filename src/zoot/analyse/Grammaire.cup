@@ -11,8 +11,6 @@ import zoot.arbre.expressions.arithmetics.*;
 import zoot.arbre.instructions.*;
 import zoot.exceptions.AnalyseSyntaxiqueException;
 import zoot.exceptions.AnalyseSemantiqueException;
-
-
 import java_cup.runtime.*;
 
 action code {: :};
@@ -46,6 +44,7 @@ terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOO
 terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE, MODULO;
 terminal Symbol LESS, MORE, EQUAL, DIFFERENT, LESSEQUAL, MOREEQUAL;
 terminal Symbol OR, AND, NOT;
+terminal Symbol IF, THEN, ELSE, ENDIF;
 terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 
 /* Non terminals used in the grammar section.  */
@@ -60,6 +59,7 @@ non terminal BlocDInstructions LINST;
 non terminal BlocDInstructions LINSTv; // peut être vide
 non terminal Instruction INST;
 non terminal Expression EXP;
+non terminal Instruction COND;
 
 /* -------------------Declaration of Precedency Section------------------- */
 
@@ -128,7 +128,10 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
         |
                 AFFECT:a
                 {: RESULT = a; :}
-                ;
+        |
+                COND:c
+                {: RESULT = c; :}
+        ;
 
 AFFECT  ::=     IDENTIFIANT:idf ASSIGN EXP:e POINTVIRGULE
                 {: RESULT = new Affectation(idf, e, idfleft + 1); :}
@@ -187,4 +190,8 @@ EXP     ::=     CSTENTIERE:c
          |
                 NOT EXP:e1
                 {: RESULT = new Not(e1, e1left + 1); :}
-         ;
+                ;
+
+COND    ::=     IF EXP:e1 THEN LINSTv:instructions ENDIF
+                {: RESULT = new Condition(e1, instructions, e1left + 1); :}
+        ;

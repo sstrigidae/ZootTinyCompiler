@@ -94,6 +94,13 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "non"                 { return symbole(CodesLexicaux.NOT); }
 "ou"                  { return symbole(CodesLexicaux.OR); }
 
+/* Conditions */
+
+"si"                  { return symbole(CodesLexicaux.IF); }
+"alors"               { return symbole(CodesLexicaux.THEN); }
+"sinon"               { return symbole(CodesLexicaux.ELSE); }
+"finsi"               { return symbole(CodesLexicaux.ENDIF); }
+
 /* Other tokens */
 
 {csteE}               { return symbole(CodesLexicaux.CSTENTIERE, yytext()); }
