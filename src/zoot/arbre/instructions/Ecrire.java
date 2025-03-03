@@ -25,9 +25,4 @@ public class Ecrire extends Instruction {
     public String toMIPS() {
         return exp.toMIPS() + exp.outputMips();
     }
-
-    @Override
-    public String getTypeInstruction() {
-        return "Ecrire";
-    }
 }

@@ -46,9 +46,4 @@ public class Loop extends Instruction {
         mips.append(labelLoopEnd).append(":\n");
         return mips.toString();
     }
-
-    @Override
-    public String getTypeInstruction() {
-        return "Loop";
-    }
 }

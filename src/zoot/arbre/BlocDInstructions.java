@@ -24,16 +24,6 @@ public class BlocDInstructions extends ArbreAbstrait {
         }
     }
 
-    public void verifierRetour(int type) {
-        for (Instruction i : instructions) {
-            if (i.getTypeInstruction().equals("Retourner")) {
-                ((Retourner)i).verifierType(type);
-                return;
-            }
-        }
-        throw new AnalyseSemantiqueException("Une fonction sans retour", noLigne);
-    }
-
     @Override
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();

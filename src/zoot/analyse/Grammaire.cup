@@ -41,7 +41,7 @@ parser code {:
 /* Terminals (tokens returned by the scanner).  */
 
 terminal Symbol DEBUT, FIN, POINTVIRGULE, PARENTHESEOUVRANTE, PARENTHESEFERMANTE, VARIABLES, FONCTIONS;
-terminal Symbol ECRIRE, ASSIGN;
+terminal Symbol ECRIRE, ASSIGN, RETOURNE;
 terminal Symbol ENTIER, BOOLEEN;
 terminal Symbol VRAI, FAUX;
 terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE, MODULO;
@@ -148,6 +148,9 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
                 {: ConstanteChaine c = new ConstanteChaine(cc, ccleft + 1);
                    TableDeSymboles.getInstance().ajouter(c);
                    RESULT = new Ecrire(c, ccleft); :}
+        |
+                RETOURNE EXP:e POINTVIRGULE
+                {: RESULT = new Retourner(e, eleft + 1); :}
         |
                 AFFECT:a
                 {: RESULT = a; :}

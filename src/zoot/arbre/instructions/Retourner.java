@@ -12,12 +12,6 @@ public class Retourner extends Instruction {
         exp = e;
     }
 
-    public void verifierType(int type) throws AnalyseSemantiqueException {
-        if (exp.getType() != type) {
-            throw new AnalyseSemantiqueException("Le type de retour est differente de type de Fonction", noLigne);
-        }
-    }
-
     @Override
     public void verifier() {
         if (exp.getType() != CodesLexicaux.BOOLEEN
@@ -30,10 +24,5 @@ public class Retourner extends Instruction {
     @Override
     public String toMIPS() {
         return "";
-    }
-
-    @Override
-    public String getTypeInstruction() {
-        return "Retourner";
     }
 }

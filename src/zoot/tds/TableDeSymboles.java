@@ -1,6 +1,5 @@
 package zoot.tds;
 
-import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.ConstanteChaine;
 import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.symboles.Symbole;

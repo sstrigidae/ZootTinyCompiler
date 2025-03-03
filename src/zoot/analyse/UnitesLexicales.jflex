@@ -74,6 +74,7 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "booleen"             { return symbole(CodesLexicaux.BOOLEEN); }
 "vrai"                { return symbole(CodesLexicaux.VRAI); }
 "faux"                { return symbole(CodesLexicaux.FAUX); }
+"retourne"            { return symbole(CodesLexicaux.RETOURNE); }
 
 /* Special symbols */
 
