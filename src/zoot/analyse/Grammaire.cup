@@ -112,7 +112,7 @@ LVAR    ::=     LVAR VAR
 VAR     ::=     TYPE:type IDENTIFIANT:idf
                 {:  Symbole symbole = new Symbole(idf, type);
                     try {
-                        TableDeSymboles.getInstance().ajouter(idf, symbole, varleft + 1);
+                        TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
                     } catch (AnalyseSemantiqueException e) {
                             System.out.println(e.getMessage());
                             System.exit(1);
