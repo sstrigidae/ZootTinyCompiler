@@ -3,7 +3,6 @@ package zoot.arbre.instructions;
 import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.Expression;
 import zoot.exceptions.AnalyseSemantiqueException;
-import zoot.tds.symboles.Type;
 
 public class Retourner extends Instruction {
     protected Expression exp;
