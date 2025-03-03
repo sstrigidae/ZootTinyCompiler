@@ -6,4 +6,5 @@ public abstract class Instruction extends ArbreAbstrait {
     protected Instruction(int n) {
         super(n);
     }
+    abstract public String getTypeInstruction();
 }

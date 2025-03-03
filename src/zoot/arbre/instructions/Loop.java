@@ -47,4 +47,8 @@ public class Loop extends Instruction {
         return mips.toString();
     }
 
+    @Override
+    public String getTypeInstruction() {
+        return "Loop";
+    }
 }

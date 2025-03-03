@@ -63,4 +63,8 @@ public class Condition extends Instruction {
         return mips.toString();
     }
 
+    @Override
+    public String getTypeInstruction() {
+        return "Condition";
+    }
 }

@@ -1,6 +1,9 @@
 package zoot.arbre;
 
 import zoot.arbre.instructions.Instruction;
+import zoot.arbre.instructions.Retourner;
+import zoot.exceptions.AnalyseSemantiqueException;
+
 import java.util.ArrayList;
 
 public class BlocDInstructions extends ArbreAbstrait {
@@ -19,6 +22,16 @@ public class BlocDInstructions extends ArbreAbstrait {
         for (Instruction i : instructions) {
             i.verifier();
         }
+    }
+
+    public void verifierRetour(int type) {
+        for (Instruction i : instructions) {
+            if (i.getTypeInstruction().equals("Retourner")) {
+                ((Retourner)i).verifierType(type);
+                return;
+            }
+        }
+        throw new AnalyseSemantiqueException("Une fonction sans retour", noLigne);
     }
 
     @Override

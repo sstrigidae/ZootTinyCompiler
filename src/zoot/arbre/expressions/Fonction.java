@@ -23,6 +23,7 @@ public class Fonction extends Expression {
     public void verifier() {
         TableDeSymboles.getInstance().identifierFonction(id, getNoLigne());
         blocDInstructions.verifier();
+        blocDInstructions.verifierRetour(type);
     }
 
     @Override
