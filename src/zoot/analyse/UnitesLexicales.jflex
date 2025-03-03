@@ -93,6 +93,8 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "et"                  { return symbole(CodesLexicaux.AND); }
 "non"                 { return symbole(CodesLexicaux.NOT); }
 "ou"                  { return symbole(CodesLexicaux.OR); }
+"("                   { return symbole(CodesLexicaux.PARENTHESEOUVRANTE); }
+")"                   { return symbole(CodesLexicaux.PARENTHESEFERMANTE); }
 
 /* Conditions */
 

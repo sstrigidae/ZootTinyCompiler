@@ -12,6 +12,7 @@ public class TableDeSymboles {
     static final TableDeSymboles instance = new TableDeSymboles(); // singleton pattern
     protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<>();
     protected HashMap<String, Symbole> variables = new HashMap<>();
+    protected HashMap<String, Symbole> fonctions = new HashMap<>();
     private int tailleZoneVariables = 0;
     private boolean existeBooleen = false;
 

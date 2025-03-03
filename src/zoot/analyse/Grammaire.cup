@@ -40,7 +40,10 @@ parser code {:
 
 /* Terminals (tokens returned by the scanner).  */
 
-terminal Symbol DEBUT, FIN, POINTVIRGULE, ECRIRE, VARIABLES, ASSIGN, ENTIER, BOOLEEN, VRAI, FAUX;
+terminal Symbol DEBUT, FIN, POINTVIRGULE, PARENTHESEOUVRANTE, PARENTHESEFERMANTE, VARIABLES, FONCTIONS;
+terminal Symbol ECRIRE, ASSIGN;
+terminal Symbol ENTIER, BOOLEEN;
+terminal Symbol VRAI, FAUX;
 terminal Symbol PLUS, MINUS, MULTIPLY, DIVIDE, MODULO;
 terminal Symbol LESS, MORE, EQUAL, DIFFERENT, LESSEQUAL, MOREEQUAL;
 terminal Symbol OR, AND, NOT;
@@ -53,6 +56,10 @@ terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 non terminal                VARS;
 non terminal                LVAR;
 non terminal                VAR;
+non terminal                FONCS;
+non terminal                LFONC;
+non terminal                FONCTION;
+non terminal                PARAMETRES;
 non terminal Instruction AFFECT;
 non terminal Integer TYPE;
 non terminal ArbreAbstrait PROG;
@@ -75,8 +82,23 @@ precedence left EQUAL, DIFFERENT;
 
 start with PROG;
 
-PROG    ::=     VARS DEBUT  LINSTv:li  FIN
+PROG    ::=     VARS FONCS DEBUT  LINSTv:li  FIN
                 {: RESULT = new Programme(li); :}
+                ;
+
+FONCS   ::=     FONCTIONS LFONC
+        |       /* empty */
+                ;
+
+LFONC   ::=     LFONC FONCTION
+                | FONCTION
+                ;
+
+FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
+                {:  :}
+                ;
+
+PARAMETRES ::=  PARENTHESEOUVRANTE PARENTHESEFERMANTE
                 ;
 
 VARS    ::=     VARIABLES LVAR
@@ -87,10 +109,10 @@ LVAR    ::=     LVAR VAR
                 | VAR
                 ;
 
-VAR     ::=     TYPE:type IDENTIFIANT:var
-                {:  Symbole symbole = new Symbole(var, type);
+VAR     ::=     TYPE:type IDENTIFIANT:idf
+                {:  Symbole symbole = new Symbole(idf, type);
                     try {
-                        TableDeSymboles.getInstance().ajouter(var, symbole, varleft + 1);
+                        TableDeSymboles.getInstance().ajouter(idf, symbole, varleft + 1);
                     } catch (AnalyseSemantiqueException e) {
                             System.out.println(e.getMessage());
                             System.exit(1);
