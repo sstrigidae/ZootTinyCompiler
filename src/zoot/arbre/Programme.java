@@ -18,15 +18,12 @@ public class Programme extends ArbreAbstrait {
     @Override
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();
-        TableDeSymboles tds = TableDeSymboles.getInstance();
         sb.append(".data\n");
         sb.append("div_by_zero_msg: .asciiz \"Erreur: Division par zéro\"\n");
         sb.append("inf_loop:        .asciiz \"Erreur sémantique : condition toujours vraie, boucle infinie\"\n");
+        sb.append("booleenVrai : .asciiz \"vrai\"\n");
+        sb.append("booleenFaux : .asciiz \"faux\"\n");
 
-        if (tds.existeBooleen()) {
-            sb.append("booleenVrai : .asciiz \"vrai\"\n");
-            sb.append("booleenFaux : .asciiz \"faux\"\n");
-        }
         sb.append(TableDeSymboles.getInstance().toMIPSSegmentData());
 
         sb.append(".text\n");
@@ -42,17 +39,17 @@ public class Programme extends ArbreAbstrait {
             sb.append("\taddi $sp, $sp, -").append(TableDeSymboles.getInstance().getTailleZoneVariables()).append("\n \n");
         }
         sb.append(instructions.toMIPS());
-            sb.append("""
-                        li $v0, 10
-                        syscall
-                        # Fin d'algo
-                division_by_zero_error:
-                        li $v0, 4
-                        la $a0, div_by_zero_msg \s
-                        syscall
-                        li $v0, 10
-                        syscall
-                """);
+        sb.append("""
+                    li $v0, 10
+                    syscall
+                    # Fin d'algo
+            division_by_zero_error:
+                    li $v0, 4
+                    la $a0, div_by_zero_msg \s
+                    syscall
+                    li $v0, 10
+                    syscall
+            """);
         return sb.toString();
     }
 }

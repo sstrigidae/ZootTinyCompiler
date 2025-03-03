@@ -30,7 +30,7 @@ public class Loop extends Instruction {
         String labelLoopEnd = "loop_end_" + this.hashCode();
         StringBuilder mips = new StringBuilder();
         if (condition != null && condition.toString().equals("vrai")) {
-            mips.append("\t# WARNING: Infinite loop detected (condition is always true - jusqa vrai)\n");
+            mips.append("\t# WARNING: Infinite loop detected (condition is always true - jusqu'à vrai)\n");
             mips.append("\tli $v0, 4\n");
             mips.append("\tla $a0, inf_loop\n");
             mips.append("\tsyscall\n");

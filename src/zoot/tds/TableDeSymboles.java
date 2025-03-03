@@ -14,7 +14,6 @@ public class TableDeSymboles {
     protected HashMap<String, Symbole> variables = new HashMap<>();
     protected HashMap<String, Symbole> fonctions = new HashMap<>();
     private int tailleZoneVariables = 0;
-    private boolean existeBooleen = false;
 
     private TableDeSymboles() {}
 
@@ -31,8 +30,6 @@ public class TableDeSymboles {
             throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         variables.put(s, symbole);
         tailleZoneVariables += symbole.getTaille();
-        if (symbole.getTypeSymbole() == CodesLexicaux.BOOLEEN)
-            existeBooleen = true;
     }
 
     public Symbole identifier(String id, int nbLigne) throws AnalyseSemantiqueException {
@@ -40,6 +37,21 @@ public class TableDeSymboles {
             return variables.get(id);
         }
         throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
+    }
+
+    public void ajouterFonction(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
+        if (variables.containsKey(s))
+            throw new AnalyseSemantiqueException("Il existe déjà une variable avec le nom " + s, nbLigne);
+        if (fonctions.containsKey(s))
+            throw new AnalyseSemantiqueException("Double déclaration de la fonction " + s, nbLigne);
+        fonctions.put(s, symbole);
+    }
+
+    public Symbole identifierFonction(String id, int nbLigne) throws AnalyseSemantiqueException {
+        if (fonctions.containsKey(id)) {
+            return fonctions.get(id);
+        }
+        throw new AnalyseSemantiqueException("La fonction " + id + " n'a pas été declaré", nbLigne);
     }
 
     public int getDecalage(String id, int nbLigne) throws AnalyseSemantiqueException {
@@ -62,10 +74,6 @@ public class TableDeSymboles {
 
     public int getTailleZoneVariables() {
         return tailleZoneVariables;
-    }
-
-    public boolean existeBooleen() {
-        return existeBooleen;
     }
 }
 
