@@ -192,7 +192,22 @@ EXP     ::=     CSTENTIERE:c
                 {: RESULT = new Booleen(false, fleft + 1); :}
          |
                 IDENTIFIANT:idf
-                {: RESULT = new Variable(idf, idfleft + 1); :}
+                {: try {
+                       RESULT = new Variable(idf, idfleft + 1);
+                   } catch (AnalyseSemantiqueException e) {
+                       System.out.println(e.getMessage());
+                       System.exit(1);
+                   }
+                 :}
+         |
+                IDENTIFIANT:idf PARENTHESEOUVRANTE PARENTHESEFERMANTE
+                {:  try {
+                        RESULT = new AppelFonction(idf, idfleft + 1);
+                    } catch (AnalyseSemantiqueException e) {
+                        System.out.println(e.getMessage());
+                        System.exit(1);
+                    }
+                :}
          |
                 EXP:e1 PLUS EXP:e2
                 {: RESULT = new Plus(e1, e2, e1left + 1); :}
