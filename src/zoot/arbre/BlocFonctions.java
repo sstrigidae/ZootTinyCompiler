@@ -1,7 +1,5 @@
 package zoot.arbre;
 
-import zoot.arbre.instructions.Instruction;
-
 import java.util.ArrayList;
 
 public class BlocFonctions extends ArbreAbstrait {
@@ -25,6 +23,7 @@ public class BlocFonctions extends ArbreAbstrait {
     @Override
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();
+        sb.append("fonctions:\n");
         for (Fonction i : fonctions) {
             sb.append(i.toMIPS()).append("\n");
         }

@@ -1,7 +1,5 @@
 package zoot.arbre;
 
-import zoot.exceptions.AnalyseSemantiqueException;
-import zoot.tds.TableDeSymboles;
 
 public class Fonction extends ArbreAbstrait {
     protected BlocDInstructions instructions;
@@ -25,6 +23,7 @@ public class Fonction extends ArbreAbstrait {
 
     @Override
     public String toMIPS() {
-        return instructions.toMIPS();
+        return  id+":\n"+
+                instructions.toMIPS();
     }
 }

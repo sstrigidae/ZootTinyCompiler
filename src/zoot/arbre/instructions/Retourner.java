@@ -29,6 +29,8 @@ public class Retourner extends Instruction {
 
     @Override
     public String toMIPS() {
-        return "";
+        return "\t#Retourner\n" +
+                exp.toMIPS() +
+                "\tjr $ra\n";
     }
 }

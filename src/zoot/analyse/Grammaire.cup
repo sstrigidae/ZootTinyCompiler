@@ -133,7 +133,6 @@ FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
                         tds.setInFunction(true);
                         tds.ajouterFonction(idf, symbole, idfleft + 1);
                         RESULT = new Fonction(idf, li, typeleft + 1);
-                        System.out.println("I AM HERE!");
                         tds.setInFunction(false);
                         tds.setHasReturn(false);
                     } catch (AnalyseSemantiqueException e) {

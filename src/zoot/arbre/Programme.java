@@ -53,6 +53,7 @@ public class Programme extends ArbreAbstrait {
                     li $v0, 10
                     syscall
             """);
+        sb.append(fonctions.toMIPS());
         return sb.toString();
     }
 }
