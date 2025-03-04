@@ -1,0 +1,19 @@
+variables
+    entier total
+    entier i
+fonctions
+    entier somme()
+    debut
+        total = 0;
+        i = 1;
+        repeter
+            total = total + i;
+            i = i + 1;
+        jusqua i == 6
+        finrepeter
+        retourne total;
+    fin
+
+debut
+    ecrire somme();
+fin

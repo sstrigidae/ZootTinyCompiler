@@ -1,0 +1,14 @@
+fonctions
+    entier additionner()
+    debut
+        retourne 10 + 20;
+    fin
+
+    entier multiplier()
+    debut
+        retourne additionner() * 2;
+    fin
+
+debut
+    ecrire multiplier();
+fin

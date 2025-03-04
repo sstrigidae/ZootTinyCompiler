@@ -1,0 +1,8 @@
+fonctions
+    entier maFonction()
+    debut
+        retourne 42;
+    fin
+debut
+    ecrire maFonction();
+fin

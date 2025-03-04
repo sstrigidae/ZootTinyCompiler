@@ -1,0 +1,16 @@
+variables
+    entier n
+fonctions
+    booleen estPair()
+    debut
+        n = 4;
+        retourne (n % 2) == 0;
+    fin
+
+debut
+    si estPair() alors
+        ecrire "C'est pair!";
+    sinon
+        ecrire "C'est impair!";
+    finsi
+fin

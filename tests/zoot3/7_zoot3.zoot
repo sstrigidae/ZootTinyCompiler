@@ -1,0 +1,19 @@
+fonctions
+    entier ajouter()
+    debut
+        retourne 5 + 5;
+    fin
+
+    entier soustraire()
+    debut
+        retourne ajouter() - 3;
+    fin
+
+    entier resultatFinal()
+    debut
+        retourne soustraire() * 2;
+    fin
+
+debut
+    ecrire resultatFinal();
+fin

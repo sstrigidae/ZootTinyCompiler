@@ -1,0 +1,32 @@
+.data
+div_by_zero_msg: .asciiz "Erreur: Division par zéro"
+inf_loop:        .asciiz "Erreur sémantique : condition toujours vraie, boucle infinie"
+booleenVrai : .asciiz "vrai"
+booleenFaux : .asciiz "faux"
+.text
+main : 
+        # Fonction maFonction
+        jal maFonction
+        # Affichage de l'entier
+        move $a0, $v0
+        li $v0, 1
+        syscall
+
+        li $v0, 10
+        syscall
+        # Fin d'algo
+division_by_zero_error:
+        li $v0, 4
+        la $a0, div_by_zero_msg  
+        syscall
+        li $v0, 10
+        syscall
+fonctions:
+maFonction:
+	#Retourner
+        # Constante Entière 42
+        li $v0, 42
+	jr $ra
+
+
+

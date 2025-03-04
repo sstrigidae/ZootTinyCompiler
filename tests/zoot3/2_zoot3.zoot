@@ -1,0 +1,13 @@
+fonctions
+    entier calculer()
+    debut
+        si 10 > 5 alors
+            retourne 10 + 5;
+        sinon
+            retourne 0;
+        finsi
+    fin
+
+debut
+    ecrire calculer();
+fin
