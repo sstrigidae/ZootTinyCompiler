@@ -13,9 +13,9 @@ public class Fonction extends ArbreAbstrait {
         id = idf;
 
         // if hasReturn() is false at the moment of creation of a function, an error is triggered
-        if (!TableDeSymboles.getInstance().hasReturn()) {
-            throw new AnalyseSemantiqueException("La fonction " + idf + " n'a pas d'instruction retour", n);
-        }
+//        if (!TableDeSymboles.getInstance().hasReturn()) {
+//            throw new AnalyseSemantiqueException("La fonction " + idf + " n'a pas d'instruction retour", n);
+//        }
     }
 
     @Override

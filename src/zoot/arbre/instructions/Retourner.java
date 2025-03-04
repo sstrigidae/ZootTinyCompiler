@@ -3,7 +3,6 @@ package zoot.arbre.instructions;
 import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.Expression;
 import zoot.exceptions.AnalyseSemantiqueException;
-import zoot.tds.TableDeSymboles;
 
 public class Retourner extends Instruction {
     protected Expression exp;
@@ -12,11 +11,11 @@ public class Retourner extends Instruction {
         super(n);
         exp = e;
 
-        TableDeSymboles tds = TableDeSymboles.getInstance();
-        if (!tds.isInFunction()) {
-            throw new AnalyseSemantiqueException("Appel à l'instruction retourner en dehors du corps de la fonction", n);
-        }
-        tds.setHasReturn(true);
+//        TableDeSymboles tds = TableDeSymboles.getInstance();
+//        if (!tds.isInFunction()) {
+//            throw new AnalyseSemantiqueException("Appel à l'instruction retourner en dehors du corps de la fonction", n);
+//        }
+//        tds.setHasReturn(true);
     }
 
     @Override
