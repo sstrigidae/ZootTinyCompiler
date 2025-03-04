@@ -1,8 +1,13 @@
+variables
+    entier x
+
 fonctions
     entier maFonction()
     debut
         retourne 42;
     fin
 debut
-    ecrire maFonction();
+    x = 1 + maFonction();
+    retourne 12;
+    ecrire x;
 fin

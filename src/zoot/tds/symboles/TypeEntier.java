@@ -18,4 +18,9 @@ public class TypeEntier implements Type {
     public boolean concord(Type t) {
         return t.getType() == CodesLexicaux.ENTIER;
     }
+
+    @Override
+    public String toString() {
+        return "entier";
+    }
 }

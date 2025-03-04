@@ -17,4 +17,9 @@ public class TypeBooleen implements Type{
     public boolean concord(Type t) {
         return t.getType() == CodesLexicaux.BOOLEEN;
     }
+
+    @Override
+    public String toString() {
+        return "booleen";
+    }
 }

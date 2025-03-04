@@ -83,7 +83,13 @@ precedence left EQUAL, DIFFERENT;
 start with PROG;
 
 PROG    ::=     VARS LFONCv:lf DEBUT  LINSTv:li  FIN
-                {: RESULT = new Programme(lf, li); :}
+                {: try {
+                        RESULT = new Programme(lf, li);
+                    } catch (AnalyseSemantiqueException e) {
+                        System.out.println(e.getMessage());
+                        System.exit(1);
+                    }
+                :}
                 ;
 
 VARS    ::=     VARIABLES LVAR
@@ -130,11 +136,10 @@ FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
                 {:  Symbole symbole = new Symbole(idf, type);
                     try {
                         TableDeSymboles tds = TableDeSymboles.getInstance();
-                        tds.setInFunction(true);
                         tds.ajouterFonction(idf, symbole, idfleft + 1);
                         RESULT = new Fonction(idf, li, typeleft + 1);
-                        tds.setInFunction(false);
-                        tds.setHasReturn(false);
+                        tds.setFreeReturn(0);
+                        tds.setTypeFreeReturn(0);
                     } catch (AnalyseSemantiqueException e) {
                         System.out.println(e.getMessage());
                         System.exit(1);
@@ -169,7 +174,11 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
                    RESULT = new Ecrire(c, ccleft); :}
         |
                 RETOURNE EXP:e POINTVIRGULE
-                {: RESULT = new Retourner(e, eleft + 1); :}
+                {:  RESULT = new Retourner(e, eleft + 1);
+                    TableDeSymboles tds = TableDeSymboles.getInstance();
+                    tds.setFreeReturn(eleft + 1);
+                    tds.setTypeFreeReturn(e.getType());
+                     :}
         |
                 AFFECT:a
                 {: RESULT = a; :}

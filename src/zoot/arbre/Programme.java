@@ -1,5 +1,6 @@
 package zoot.arbre;
 
+import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.TableDeSymboles;
 
 public class Programme extends ArbreAbstrait {
@@ -10,6 +11,11 @@ public class Programme extends ArbreAbstrait {
         super(-1);
         instructions = li;
         fonctions = lf;
+
+        TableDeSymboles tds = TableDeSymboles.getInstance();
+        if (tds.getFreeReturn() != 0) {
+            throw new AnalyseSemantiqueException("Il existe un retour libre", tds.getFreeReturn());
+        }
     }
 
     @Override

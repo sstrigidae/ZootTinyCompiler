@@ -1,6 +1,10 @@
 package zoot.arbre;
 
 
+import zoot.exceptions.AnalyseSemantiqueException;
+import zoot.tds.TableDeSymboles;
+import zoot.tds.symboles.Symbole;
+
 public class Fonction extends ArbreAbstrait {
     protected BlocDInstructions instructions;
     private final String id;
@@ -10,10 +14,17 @@ public class Fonction extends ArbreAbstrait {
         instructions = li;
         id = idf;
 
-        // if hasReturn() is false at the moment of creation of a function, an error is triggered
-//        if (!TableDeSymboles.getInstance().hasReturn()) {
-//            throw new AnalyseSemantiqueException("La fonction " + idf + " n'a pas d'instruction retour", n);
-//        }
+        TableDeSymboles tds = TableDeSymboles.getInstance();
+        if (tds.getFreeReturn() == 0) {
+            throw new AnalyseSemantiqueException("La fonction " + idf + " n'a pas d'instruction retour", n);
+        }
+        // Comparison of declared and returned types
+        Symbole fonction = tds.identifierFonction(idf, n);
+        int typeRetourne = tds.getTypeFreeReturn();
+        int typeFonction = fonction.getTypeSymbole();
+        if (typeRetourne != typeFonction) {
+            throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + idf + " est différent de type retourné", tds.getFreeReturn());
+        }
     }
 
     @Override
