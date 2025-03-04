@@ -4,15 +4,18 @@ import zoot.tds.TableDeSymboles;
 
 public class Programme extends ArbreAbstrait {
     protected BlocDInstructions instructions;
+    protected BlocFonctions fonctions;
 
-    public Programme(BlocDInstructions li) {
+    public Programme(BlocFonctions lf, BlocDInstructions li) {
         super(-1);
         instructions = li;
+        fonctions = lf;
     }
 
     @Override
     public void verifier() {
         instructions.verifier();
+        fonctions.verifier();
     }
 
     @Override

@@ -13,6 +13,8 @@ public class TableDeSymboles {
     protected HashMap<String, Symbole> variables = new HashMap<>();
     protected HashMap<String, Symbole> fonctions = new HashMap<>();
     private int tailleZoneVariables = 0;
+    private boolean hasReturn = false;
+    private boolean isInFunction = false;
 
     private TableDeSymboles() {}
 
@@ -73,6 +75,22 @@ public class TableDeSymboles {
 
     public int getTailleZoneVariables() {
         return tailleZoneVariables;
+    }
+
+    public boolean hasReturn() {
+        return hasReturn;
+    }
+
+    public void setHasReturn(boolean hasReturn) {
+        this.hasReturn = hasReturn;
+    }
+
+    public boolean isInFunction() {
+        return isInFunction;
+    }
+
+    public void setInFunction(boolean inFunction) {
+        isInFunction = inFunction;
     }
 }
 

@@ -1,8 +1,6 @@
 package zoot.arbre;
 
 import zoot.arbre.instructions.Instruction;
-import zoot.arbre.instructions.Retourner;
-import zoot.exceptions.AnalyseSemantiqueException;
 
 import java.util.ArrayList;
 

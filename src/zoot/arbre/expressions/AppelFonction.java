@@ -3,14 +3,12 @@ package zoot.arbre.expressions;
 import zoot.arbre.BlocDInstructions;
 import zoot.tds.TableDeSymboles;
 
-public class Fonction extends Expression {
-    private final BlocDInstructions blocDInstructions;
+public class AppelFonction extends Expression {
     private final String id;
     private final int type;
 
-    public Fonction(String idf, BlocDInstructions bdi, int n) {
+    public AppelFonction(String idf, BlocDInstructions bdi, int n) {
         super(n);
-        blocDInstructions = bdi;
         id = idf;
         type = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne()).getTypeSymbole();
     }
@@ -22,7 +20,6 @@ public class Fonction extends Expression {
     @Override
     public void verifier() {
         TableDeSymboles.getInstance().identifierFonction(id, getNoLigne());
-        blocDInstructions.verifier();
     }
 
     @Override

@@ -56,13 +56,13 @@ terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 non terminal                VARS;
 non terminal                LVAR;
 non terminal                VAR;
-non terminal                FONCS;
-non terminal                LFONC;
-non terminal                FONCTION;
 non terminal                PARAMETRES;
 non terminal Instruction AFFECT;
 non terminal Integer TYPE;
 non terminal ArbreAbstrait PROG;
+non terminal BlocFonctions LFONCv; // peut être vide
+non terminal BlocFonctions LFONC;
+non terminal Fonction FONCTION;
 non terminal BlocDInstructions LINST;
 non terminal BlocDInstructions LINSTv; // peut être vide
 non terminal Instruction INST;
@@ -82,23 +82,8 @@ precedence left EQUAL, DIFFERENT;
 
 start with PROG;
 
-PROG    ::=     VARS FONCS DEBUT  LINSTv:li  FIN
-                {: RESULT = new Programme(li); :}
-                ;
-
-FONCS   ::=     FONCTIONS LFONC
-        |       /* empty */
-                ;
-
-LFONC   ::=     LFONC FONCTION
-                | FONCTION
-                ;
-
-FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
-                {:  :}
-                ;
-
-PARAMETRES ::=  PARENTHESEOUVRANTE PARENTHESEFERMANTE
+PROG    ::=     VARS LFONCv:lf DEBUT  LINSTv:li  FIN
+                {: RESULT = new Programme(lf, li); :}
                 ;
 
 VARS    ::=     VARIABLES LVAR
@@ -124,6 +109,41 @@ TYPE    ::=     ENTIER
                 {: RESULT = CodesLexicaux.ENTIER; :}
                 | BOOLEEN
                 {: RESULT = CodesLexicaux.BOOLEEN; :}
+                ;
+
+LFONCv   ::=    FONCTIONS LFONC:lf {: RESULT = lf; :}
+        |
+                {: RESULT = new BlocFonctions(-1); :}
+                ;
+
+LFONC   ::=     LFONC:lf  FONCTION:f
+                {: lf.ajouter(f);
+                   RESULT = lf; :}
+        |
+                FONCTION:f
+                {: BlocFonctions b = new BlocFonctions(fleft + 1);
+                   b.ajouter(f);
+                   RESULT = b; :}
+                ;
+
+FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
+                {:  Symbole symbole = new Symbole(idf, type);
+                    try {
+                        TableDeSymboles tds = TableDeSymboles.getInstance();
+                        tds.setInFunction(true);
+                        tds.ajouterFonction(idf, symbole, idfleft + 1);
+                        RESULT = new Fonction(idf, li, typeleft + 1);
+                        System.out.println("I AM HERE!");
+                        tds.setInFunction(false);
+                        tds.setHasReturn(false);
+                    } catch (AnalyseSemantiqueException e) {
+                        System.out.println(e.getMessage());
+                        System.exit(1);
+                    }
+                 :}
+                ;
+
+PARAMETRES ::=  PARENTHESEOUVRANTE PARENTHESEFERMANTE
                 ;
 
 LINSTv  ::=     LINST:li {: RESULT = li; :}
