@@ -67,8 +67,6 @@ package "zoot" {
         Fonction -right-"1" BlocDInstructions : "        "
 
         class BlocFonctions {
-            - ArrayList<Fonction> fonctions
-
             + BlocFonctions(int n)
             + void ajouter(Fonction i)
             + void verifier()
