@@ -83,13 +83,7 @@ precedence left EQUAL, DIFFERENT;
 start with PROG;
 
 PROG    ::=     VARS LFONCv:lf DEBUT  LINSTv:li  FIN
-                {: try {
-                        RESULT = new Programme(lf, li);
-                    } catch (AnalyseSemantiqueException e) {
-                        System.out.println(e.getMessage());
-                        System.exit(1);
-                    }
-                :}
+                {: RESULT = new Programme(lf, li); :}
                 ;
 
 VARS    ::=     VARIABLES LVAR
@@ -138,8 +132,6 @@ FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
                         TableDeSymboles tds = TableDeSymboles.getInstance();
                         tds.ajouterFonction(idf, symbole, idfleft + 1);
                         RESULT = new Fonction(idf, li, typeleft + 1);
-                        tds.setFreeReturn(0);
-                        tds.setTypeFreeReturn(0);
                     } catch (AnalyseSemantiqueException e) {
                         System.out.println(e.getMessage());
                         System.exit(1);
@@ -174,11 +166,7 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
                    RESULT = new Ecrire(c, ccleft); :}
         |
                 RETOURNE EXP:e POINTVIRGULE
-                {:  RESULT = new Retourner(e, eleft + 1);
-                    TableDeSymboles tds = TableDeSymboles.getInstance();
-                    tds.setFreeReturn(eleft + 1);
-                    tds.setTypeFreeReturn(e.getType());
-                     :}
+                {:  RESULT = new Retourner(e, eleft + 1); :}
         |
                 AFFECT:a
                 {: RESULT = a; :}
@@ -201,22 +189,10 @@ EXP     ::=     CSTENTIERE:c
                 {: RESULT = new Booleen(false, fleft + 1); :}
          |
                 IDENTIFIANT:idf
-                {: try {
-                       RESULT = new Variable(idf, idfleft + 1);
-                   } catch (AnalyseSemantiqueException e) {
-                       System.out.println(e.getMessage());
-                       System.exit(1);
-                   }
-                 :}
+                {: RESULT = new Variable(idf, idfleft + 1); :}
          |
                 IDENTIFIANT:idf PARENTHESEOUVRANTE PARENTHESEFERMANTE
-                {:  try {
-                        RESULT = new AppelFonction(idf, idfleft + 1);
-                    } catch (AnalyseSemantiqueException e) {
-                        System.out.println(e.getMessage());
-                        System.exit(1);
-                    }
-                :}
+                {: RESULT = new AppelFonction(idf, idfleft + 1); :}
          |
                 EXP:e1 PLUS EXP:e2
                 {: RESULT = new Plus(e1, e2, e1left + 1); :}

@@ -15,8 +15,8 @@ public class BlocFonctions extends ArbreAbstrait {
 
     @Override
     public void verifier() {
-        for (Fonction i : fonctions) {
-            i.verifier();
+        for (Fonction f : fonctions) {
+            f.verifier();
         }
     }
 

@@ -14,6 +14,7 @@ public class Ecrire extends Instruction {
 
     @Override
     public void verifier() {
+        exp.verifier();
         if (exp.getType() != CodesLexicaux.BOOLEEN
                 && exp.getType() != CodesLexicaux.ENTIER
                 && exp.getType() != CodesLexicaux.CSTCHAINE) {
@@ -24,5 +25,10 @@ public class Ecrire extends Instruction {
     @Override
     public String toMIPS() {
         return exp.toMIPS() + exp.outputMips();
+    }
+
+    @Override
+    public String getTypeInstruction() {
+        return "ecrire";
     }
 }

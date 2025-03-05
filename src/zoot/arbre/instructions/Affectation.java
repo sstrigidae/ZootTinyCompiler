@@ -17,10 +17,9 @@ public class Affectation extends Instruction{
 
     @Override
     public void verifier() {
+        exp.verifier();
         Symbole symbole = TableDeSymboles.getInstance().identifier(id, getNoLigne());
         if (symbole.getTypeSymbole() != exp.getType()) {
-            System.out.println(symbole.getTypeSymbole());
-            System.out.println(exp.getType());
             throw new AnalyseSemantiqueException("Type de l'expression ne corresponde pas à type de la variable " + id, getNoLigne());
         }
     }
@@ -31,5 +30,10 @@ public class Affectation extends Instruction{
                 exp.toMIPS() +
                 "\t#Sauvegerde de la valeur dans la variable\n" +
                 String.format("\tsw $v0, -%d($s7)\n", TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
+    }
+
+    @Override
+    public String getTypeInstruction() {
+        return "affectation";
     }
 }

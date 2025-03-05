@@ -6,8 +6,8 @@ import zoot.arbre.expressions.Expression;
 import zoot.exceptions.AnalyseSemantiqueException;
 
 public class Loop extends Instruction {
-    private BlocDInstructions instructions;
-    private Expression condition;
+    private final BlocDInstructions instructions;
+    private final Expression condition;
 
     public Loop(BlocDInstructions instructions, Expression condition, int ligne) {
         super(ligne);
@@ -45,5 +45,18 @@ public class Loop extends Instruction {
         mips.append("j ").append(labelLoopStart).append("\n");
         mips.append(labelLoopEnd).append(":\n");
         return mips.toString();
+    }
+
+    @Override
+    public String getTypeInstruction() {
+        return "loop";
+    }
+
+    public int getReturnInstructionLine() {
+        return instructions.getReturnInstructionLine();
+    }
+
+    public int getReturnInstructionType() {
+        return instructions.getReturnInstructionType();
     }
 }

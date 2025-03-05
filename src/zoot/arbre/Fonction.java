@@ -13,22 +13,19 @@ public class Fonction extends ArbreAbstrait {
         super(n);
         instructions = li;
         id = idf;
-
-        TableDeSymboles tds = TableDeSymboles.getInstance();
-        if (tds.getFreeReturn() == 0) {
-            throw new AnalyseSemantiqueException("La fonction " + idf + " n'a pas d'instruction retour", n);
-        }
-        // Comparison of declared and returned types
-        Symbole fonction = tds.identifierFonction(idf, n);
-        int typeRetourne = tds.getTypeFreeReturn();
-        int typeFonction = fonction.getTypeSymbole();
-        if (typeRetourne != typeFonction) {
-            throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + idf + " est différent de type retourné", tds.getFreeReturn());
-        }
     }
 
     @Override
     public void verifier() {
+        if (instructions.getReturnInstructionLine() < 0) {
+            throw new AnalyseSemantiqueException("La fonction " + id + " n'a pas d'instruction retour", noLigne);
+        }
+
+        Symbole fonction = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne());
+        int typeFonction = fonction.getTypeSymbole();
+        if (instructions.getReturnInstructionType() != typeFonction) {
+            throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + id + " est différent du type retourné", instructions.getReturnInstructionLine());
+        }
         instructions.verifier();
     }
 

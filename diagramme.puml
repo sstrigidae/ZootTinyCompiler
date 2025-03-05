@@ -45,33 +45,63 @@ package "zoot" {
 
         class BlocDInstructions {
            +BlocDInstructions(int n)
-           +void verifier()
-           +void verifierRetour(int type)
-           +String toMIPS()
+           + void ajouter(Instruction i)
+           + int getReturnInstructionLine()
+           + int getReturnInstructionType()
+           + void verifier()
+           + String toMIPS()
         }
 
         BlocDInstructions -up-|> ArbreAbstrait
 
+        class Fonction {
+            - String id
+            - BlocDInstructions instructions
+
+            + Fonction(String idf, BlocDInstructions li, int n)
+            + void verifier()
+            + String toMIPS()
+        }
+
+        Fonction -up-|> ArbreAbstrait
+        Fonction -right-"1" BlocDInstructions : "        "
+
+        class BlocFonctions {
+            - ArrayList<Fonction> fonctions
+
+            + BlocFonctions(int n)
+            + void ajouter(Fonction i)
+            + void verifier()
+            + String toMIPS()
+            + boolean isEmpty()
+        }
+        BlocFonctions -up-|> ArbreAbstrait
+        BlocFonctions -right-"*" Fonction : "        "
+
+
         package "instructions" {
             abstract class Instruction {
                # Instruction(int n)
+               +{abstract} String getTypeInstruction()
             }
             Instruction -up-|> ArbreAbstrait
 
             class Ecrire {
-               +Ecrire(int n)
-               +void verifier()
-               +String toMIPS()
+               + Ecrire(int n)
+               + void verifier()
+               + String toMIPS()
+               + String getTypeInstruction()
             }
 
             Ecrire  -up-|> Instruction
 
             class Affectation {
-                #Expression exp
-                -String id
-                +Affectation(String idf, Expression e, int n)
-                +void verifier()
-                +String toMIPS()
+                # Expression exp
+                - String id
+                + Affectation(String idf, Expression e, int n)
+                + void verifier()
+                + String toMIPS()
+                + String getTypeInstruction()
             }
 
             Affectation  -up-|> Instruction
@@ -83,6 +113,7 @@ package "zoot" {
                 + Condition(Expression exp, BlocDInstructions ifInst, BlocDInstructions elseInst,  int n)
                 + void verifier()
                 + String toMIPS()
+                +String getTypeInstruction()
             }
 
             Condition  -up-|> Instruction
@@ -91,6 +122,9 @@ package "zoot" {
                 + Loop(BlocDInstructions inst, Expression cond, int ligne)
                 + void verifier()
                 + String toMIPS()
+                + String getTypeInstruction()
+                + int getReturnInstructionLine()
+                + getReturnInstructionType()
             }
 
             Loop  -up-|> Instruction
@@ -98,10 +132,10 @@ package "zoot" {
 
             class Retourner {
                 + Retourner(Expression e, int n)
-                + void verifierType(int type)
                 + void verifier()
                 + String toMIPS()
                 + String getTypeInstruction()
+                + String getTypeExpression()
             }
             Retourner  -up-|> Instruction
         }
@@ -147,7 +181,6 @@ package "zoot" {
 
             class Variable {
                 -String id
-                -int decalage
                 -int type
                 +Variable(String idf, int n)
                 +String getId()
@@ -195,20 +228,17 @@ package "zoot" {
 
             Unary -up-|> Expression
 
-            class Fonction {
+            class AppelFonction {
                 - String id
                 - int type
 
-                + Fonction(String idf, BlocDInstructions bdi, int n)
+                + AppelFonction(String idf, int n)
                 + String getId()
                 + void verifier()
                 + String toMIPS()
                 + String outputMips()
                 + int getType()
             }
-
-            Fonction --"1" BlocDInstructions : "        "
-            Fonction -up-|> Expression
 
             package "arithmetics" {
                 abstract class Arithmetic {
@@ -339,19 +369,31 @@ package "zoot" {
     Loop --"1" Expression : "        "
     Condition --"1" Expression : "        "
     Retourner --"1" Expression : "        "
+    AppelFonction -up-|> Expression
+
 
     package "tds" {
-        class TableDesSymboles {
-            -TableDesSymboles()
-            {static} +TableDesSymboles getInstance()
-            +void ajouter(ConstanteChaine c, Symbole symbole, int nbLigne))
-            +Symbole identifier(String id, int nbLigne)
-            +int getDecalage(String id, int nbLigne)
-            +String toMIPSSegmentData()
-            +int getTailleZoneVariables()
+        class TableDeSymboles {
+            - static final TableDeSymboles instance
+            - HashMap<String, Symbole> variables
+            - HashMap<String, Symbole> fonctions
+            - int tailleZoneVariables
+
+            - TableDeSymboles()
+            + static TableDeSymboles getInstance()
+            + void ajouter(ConstanteChaine c)
+            + void ajouter(String s, Symbole symbole, int nbLigne)
+            + Symbole identifier(String id, int nbLigne)
+            + void ajouterFonction(String s, Symbole symbole, int nbLigne)
+            + Symbole identifierFonction(String id, int nbLigne)
+            + int getDecalage(String id, int nbLigne)
+            + String toMIPSSegmentData()
+            + int getTailleZoneVariables()
         }
 
-        TableDesSymboles --"1" TableDesSymboles : static
+        TableDeSymboles --"*" ConstanteChaine: "        "
+
+        TableDeSymboles --"1" TableDeSymboles : static
 
         package "symboles" {
             class Symbole{
@@ -387,5 +429,6 @@ package "zoot" {
         {static} -int compteur
         {static} +String nouvelleEtiquette()
     }
+    TableDeSymboles --"*" Symbole: "        "
 }
 @enduml

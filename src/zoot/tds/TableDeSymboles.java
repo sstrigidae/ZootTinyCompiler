@@ -13,8 +13,6 @@ public class TableDeSymboles {
     protected HashMap<String, Symbole> variables = new HashMap<>();
     protected HashMap<String, Symbole> fonctions = new HashMap<>();
     private int tailleZoneVariables = 0;
-    private int freeReturn = 0;  // a variable to know if somewhere exist a free return (int for nbLigne)
-    private int typeFreeReturn = 0;
 
     private TableDeSymboles() {}
 
@@ -75,22 +73,6 @@ public class TableDeSymboles {
 
     public int getTailleZoneVariables() {
         return tailleZoneVariables;
-    }
-
-    public int getFreeReturn() {
-        return freeReturn;
-    }
-
-    public void setFreeReturn(int nbLigne) {
-        this.freeReturn = nbLigne;
-    }
-
-    public int getTypeFreeReturn() {
-        return typeFreeReturn;
-    }
-
-    public void setTypeFreeReturn(int type) {
-        this.typeFreeReturn = type;
     }
 }
 

@@ -62,4 +62,9 @@ public class Condition extends Instruction {
         mips.append(labelEnd).append(":\n");
         return mips.toString();
     }
+
+    @Override
+    public String getTypeInstruction() {
+        return "condition";
+    }
 }

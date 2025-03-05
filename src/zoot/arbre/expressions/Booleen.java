@@ -22,8 +22,7 @@ public class Booleen extends Expression {
     }
 
     @Override
-    public void verifier() {
-    }
+    public void verifier() {}
 
     @Override
     public String toMIPS() {

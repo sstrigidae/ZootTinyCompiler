@@ -7,12 +7,11 @@ import zoot.tds.TableDeSymboles;
 
 public class AppelFonction extends Expression {
     private final String id;
-    private final int type;
+    private int type = -1;
 
     public AppelFonction(String idf, int n) {
         super(n);
         id = idf;
-        type = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne()).getTypeSymbole();
     }
 
     public String getId() {
@@ -34,7 +33,7 @@ public class AppelFonction extends Expression {
 
     @Override
     public String outputMips() {
-        switch (type) {
+        switch (getType()) {
             case CodesLexicaux.ENTIER -> {
                 return """
                             # Affichage de l'entier
@@ -63,6 +62,14 @@ public class AppelFonction extends Expression {
 
     @Override
     public int getType() {
+        try {
+            if (type == -1) {
+                type = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne()).getTypeSymbole();
+            }
+        } catch (AnalyseSemantiqueException e) {
+            System.out.println(e.getMessage());
+            System.exit(1);
+        }
         return type;
     }
 }

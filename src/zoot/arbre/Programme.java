@@ -11,17 +11,15 @@ public class Programme extends ArbreAbstrait {
         super(-1);
         instructions = li;
         fonctions = lf;
-
-        TableDeSymboles tds = TableDeSymboles.getInstance();
-        if (tds.getFreeReturn() != 0) {
-            throw new AnalyseSemantiqueException("Il existe un retour libre", tds.getFreeReturn());
-        }
     }
 
     @Override
     public void verifier() {
-        instructions.verifier();
+        if (instructions.getReturnInstructionLine() > -1) {
+            throw new AnalyseSemantiqueException("Il existe un retour libre", instructions.getReturnInstructionLine());
+        }
         fonctions.verifier();
+        instructions.verifier();
     }
 
     @Override

@@ -10,16 +10,15 @@ public class Retourner extends Instruction {
     public Retourner(Expression e, int n) {
         super(n);
         exp = e;
+    }
 
-//        TableDeSymboles tds = TableDeSymboles.getInstance();
-//        if (!tds.isInFunction()) {
-//            throw new AnalyseSemantiqueException("Appel à l'instruction retourner en dehors du corps de la fonction", n);
-//        }
-//        tds.setHasReturn(true);
+    public int getTypeExpression() {
+        return exp.getType();
     }
 
     @Override
     public void verifier() {
+        exp.verifier();
         if (exp.getType() != CodesLexicaux.BOOLEEN
                 && exp.getType() != CodesLexicaux.ENTIER
                 && exp.getType() != CodesLexicaux.CSTCHAINE) {
@@ -32,5 +31,10 @@ public class Retourner extends Instruction {
         return "\t#Retourner\n" +
                 exp.toMIPS() +
                 "\tjr $ra\n";
+    }
+
+    @Override
+    public String getTypeInstruction() {
+        return "retourner";
     }
 }
