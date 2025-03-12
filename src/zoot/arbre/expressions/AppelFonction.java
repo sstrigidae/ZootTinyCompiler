@@ -28,6 +28,7 @@ public class AppelFonction extends Expression {
         return String.format("""
                     # Appel à %s
                     jal %s
+                    move $t0, $v0
             """, this.id, this.id);
     }
 

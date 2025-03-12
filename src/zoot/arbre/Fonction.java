@@ -31,7 +31,11 @@ public class Fonction extends ArbreAbstrait {
 
     @Override
     public String toMIPS() {
-        return  id+":\n"+
+        return  id+":\n"+ """
+                        addi $sp, $sp, -8
+                        sw $ra, 4($sp)
+                        sw $zero, 0($sp)
+                """ +
                 instructions.toMIPS();
     }
 }

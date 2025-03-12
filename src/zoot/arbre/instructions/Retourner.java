@@ -30,6 +30,8 @@ public class Retourner extends Instruction {
     public String toMIPS() {
         return "\t#Retourner\n" +
                 exp.toMIPS() +
+                "\tlw $ra, 4($sp)\n" +
+                "\taddi $sp, $sp, 8\n" +
                 "\tjr $ra\n";
     }
 

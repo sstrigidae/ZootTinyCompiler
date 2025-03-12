@@ -1,22 +1,9 @@
-variables
-	entier x
-	entier i
-
 fonctions
-	entier maFonction()
-	debut
-	x = 0;
-	i = 1;
-	repeter
-	    x = x + 1;
-	    i = i + 1;
-	    retourne x;
-	jusqua i == 6
-	finrepeter
-    ecrire x;
-		retourne 12;
-	fin
+    entier maFonction()
+    debut
+        retourne 42;
+    fin
+
 debut
-	x = 1 + maFonction();
-	ecrire x;
+    ecrire maFonction();
 fin

@@ -5,8 +5,9 @@ booleenVrai : .asciiz "vrai"
 booleenFaux : .asciiz "faux"
 .text
 main : 
-        # Fonction maFonction
+        # Appel à maFonction
         jal maFonction
+        move $t0, $v0
         # Affichage de l'entier
         move $a0, $v0
         li $v0, 1
@@ -23,9 +24,14 @@ division_by_zero_error:
         syscall
 fonctions:
 maFonction:
+        addi $sp, $sp, -8
+        sw $ra, 4($sp)
+        sw $zero, 0($sp)
 	#Retourner
         # Constante Entière 42
         li $v0, 42
+	lw $ra, 4($sp)
+	addi $sp, $sp, 8
 	jr $ra
 
 
