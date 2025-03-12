@@ -1,0 +1,29 @@
+variables
+    entier a
+    entier b
+    entier temp
+    entier i
+    entier n
+
+fonctions
+    entier fibonacci()
+    debut
+        a = 0;
+        b = 1;
+        i = 2;  // Début de la boucle à 2 car F(0) et F(1) sont déjà définis
+
+        repeter
+            temp = a + b;
+            a = b;
+            b = temp;
+            i = i + 1;
+        jusqua i == n
+        finrepeter
+
+        retourne b;
+    fin
+
+debut
+    n = 10;  // Exemple: on veut le 10ème terme de Fibonacci
+    ecrire fibonacci();
+fin

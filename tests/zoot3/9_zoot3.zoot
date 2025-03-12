@@ -1,0 +1,20 @@
+variables
+    entier tmp1
+    entier resultat
+
+fonctions
+    entier sum_digits() debut
+        si tmp1 == 0 alors
+            retourne resultat;
+        finsi
+        resultat = resultat + (tmp1 % 10);
+        tmp1 = tmp1 / 10;
+        retourne sum_digits();
+    fin
+
+debut
+    tmp1 = 12345;
+    resultat = 0;
+    ecrire sum_digits();
+    ecrire "\n";
+fin

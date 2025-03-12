@@ -1,0 +1,25 @@
+variables
+    entier tmp1
+    entier resultat
+
+fonctions
+    entier product_digits() debut
+        si tmp1 == 0 alors
+            retourne resultat;
+        finsi
+        si tmp1 < 10 alors
+            resultat = resultat * tmp1;
+        sinon
+            resultat = resultat * (tmp1 % 10);
+            tmp1 = tmp1 / 10;
+            retourne product_digits();
+        finsi
+        retourne resultat;
+    fin
+
+debut
+    tmp1 = 234;
+    resultat = 1;
+    ecrire product_digits();
+    ecrire "\n";
+fin

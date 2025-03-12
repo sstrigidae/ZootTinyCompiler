@@ -1,0 +1,28 @@
+variables
+    entier tmp1
+    entier d
+
+fonctions
+    booleen is_prime() debut
+        si tmp1 < 2 alors
+            retourne faux;
+        finsi
+        si d * d > tmp1 alors
+            retourne vrai;
+        finsi
+        si tmp1 % d == 0 alors
+            retourne faux;
+        finsi
+        d = d + 1;
+        retourne is_prime();
+    fin
+
+debut
+    tmp1 = 29;
+    d = 2;
+    si is_prime() alors
+        ecrire "vrai\n";
+    sinon
+        ecrire "faux\n";
+    finsi
+fin

@@ -1,0 +1,19 @@
+variables
+    entier factoriel
+    entier temp
+    entier resTemp
+fonctions
+    entier factorielle()
+    debut
+        si factoriel == 0 alors
+            retourne 1;
+        sinon
+            temp = factoriel;
+            factoriel = factoriel - 1;
+            retourne temp * factorielle();
+        finsi
+    fin
+debut
+    factoriel = 5;
+    ecrire factorielle();
+fin

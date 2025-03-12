@@ -1,0 +1,22 @@
+variables
+    entier tmp1
+    entier tmp2
+    entier tmp3
+
+fonctions
+    entier pgcd() debut
+        si tmp2 == 0 alors
+            retourne tmp1;
+        finsi
+        tmp3 = tmp1 % tmp2;
+        tmp1 = tmp2;
+        tmp2 = tmp3;
+        retourne pgcd();
+    fin
+
+debut
+    tmp1 = 56;
+    tmp2 = 98;
+    ecrire pgcd();
+    ecrire "\n";
+fin

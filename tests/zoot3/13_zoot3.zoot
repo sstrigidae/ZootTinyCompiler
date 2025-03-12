@@ -1,0 +1,44 @@
+variables
+    entier tmp1
+    entier tmp2
+    entier result
+    entier facteur
+
+fonctions
+    entier calculer_facteur()
+    debut
+        facteur = 1;
+        tmp2 = tmp1;
+
+        repeter
+            tmp2 = tmp2 / 10;
+            si tmp2 > 0 alors
+                facteur = facteur * 10;
+            finsi
+        jusqua tmp2 == 0
+        finrepeter
+
+        retourne facteur;
+    fin
+
+    entier reverse_number()
+    debut
+        si tmp1 == 0 alors
+            retourne result;
+        finsi
+
+        tmp2 = tmp1 % 10;
+        result = result + (tmp2 * facteur);
+        facteur = facteur / 10;
+        tmp1 = tmp1 / 10;
+
+        retourne reverse_number();
+    fin
+
+debut
+    tmp1 = 12;
+    result = 0;
+    facteur = calculer_facteur();
+    ecrire reverse_number();
+    ecrire "\n";
+fin

@@ -1,0 +1,24 @@
+variables
+	entier a
+	entier b
+fonctions
+	entier fonc1()
+	debut 
+		retourne 11 ; 
+	fin
+	
+	entier fonc2()
+	debut
+		retourne fonc1() + 23 ;
+	fin
+	
+	entier fonc3()
+	debut
+		retourne 45-178 ; 
+	fin
+debut
+	a = fonc2() ;
+	b = fonc3() ;
+	ecrire a + b;
+	ecrire "\n";
+fin

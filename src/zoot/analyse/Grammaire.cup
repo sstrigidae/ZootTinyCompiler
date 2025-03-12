@@ -194,6 +194,9 @@ EXP     ::=     CSTENTIERE:c
                 IDENTIFIANT:idf PARENTHESEOUVRANTE PARENTHESEFERMANTE
                 {: RESULT = new AppelFonction(idf, idfleft + 1); :}
          |
+                PARENTHESEOUVRANTE EXP:e PARENTHESEFERMANTE
+                {: RESULT = e; :}
+         |
                 EXP:e1 PLUS EXP:e2
                 {: RESULT = new Plus(e1, e2, e1left + 1); :}
          |
@@ -248,6 +251,3 @@ COND    ::=     IF EXP:e1 THEN LINSTv:instructions ENDIF
                 REPEAT LINSTv:inner TO EXP:e1 ENDREPEAT
                 {: RESULT = new Loop(inner, e1, e1left + 1); :}
         ;
-
-
-
