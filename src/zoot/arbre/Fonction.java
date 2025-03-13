@@ -24,7 +24,7 @@ public class Fonction extends ArbreAbstrait {
         Symbole fonction = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne());
         int typeFonction = fonction.getTypeSymbole();
         if (instructions.getReturnInstructionType() != typeFonction) {
-            throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + id + " est différent du type retourné (" + instructions.getReturnInstructionType() + ")", instructions.getReturnInstructionLine());
+            throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + id + " est différent du type retourné", getNoLigne());
         }
         instructions.verifier();
     }
