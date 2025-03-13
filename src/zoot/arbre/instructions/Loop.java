@@ -29,15 +29,6 @@ public class Loop extends Instruction {
         String labelLoopStart = "loop_start_" + this.hashCode();
         String labelLoopEnd = "loop_end_" + this.hashCode();
         StringBuilder mips = new StringBuilder();
-        if (condition != null && condition.toString().equals("vrai")) {
-            mips.append("\t# WARNING: Infinite loop detected (condition is always true - jusqu'à vrai)\n");
-            mips.append("\tli $v0, 4\n");
-            mips.append("\tla $a0, inf_loop\n");
-            mips.append("\tsyscall\n");
-            mips.append("\tli $v0, 10\n");
-            mips.append("\tsyscall\n");
-            return mips.toString();
-        }
         mips.append(labelLoopStart).append(":\n");
         mips.append(instructions.toMIPS());
         mips.append(condition.toMIPS());
