@@ -27,7 +27,6 @@ public class Programme extends ArbreAbstrait {
         StringBuilder sb = new StringBuilder();
         sb.append(".data\n");
         sb.append("div_by_zero_msg: .asciiz \"Erreur: Division par zéro\"\n");
-        sb.append("inf_loop:        .asciiz \"Erreur sémantique : condition toujours vraie, boucle infinie\"\n");
         sb.append("booleenVrai : .asciiz \"vrai\"\n");
         sb.append("booleenFaux : .asciiz \"faux\"\n");
 
