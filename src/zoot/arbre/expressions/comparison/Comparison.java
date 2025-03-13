@@ -1,5 +1,6 @@
 package zoot.arbre.expressions.comparison;
 
+import zoot.FabriqueDEtiquettes;
 import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.Binary;
 import zoot.arbre.expressions.Expression;
@@ -24,5 +25,21 @@ public abstract class Comparison extends Binary {
     @Override
     public int getType(){
         return CodesLexicaux.BOOLEEN;
+    }
+
+    @Override
+    public String outputMips() {
+        int etiquette = FabriqueDEtiquettes.nouvelleEtiquetteAppelBooleen();
+        return String.format("""
+                        # Affichage de l'expression booleen
+                        beqz $v0, faux%d
+                        la $a0, booleenVrai
+                        j finEcritureBooleen%d
+                faux%d:
+                        la $a0, booleenFaux
+                finEcritureBooleen%d:
+                        li $v0, 4
+                        syscall
+                """, etiquette, etiquette, etiquette, etiquette);
     }
 }
