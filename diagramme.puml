@@ -1,4 +1,4 @@
-@startuml
+@startuml zoot
 !pragma layout smetana
 skinparam class {
 BackgroundColor AliceBlue
@@ -16,55 +16,53 @@ hide empty member
 package "zoot" {
     package "exceptions" {
         abstract class AnalyseException
+
         AnalyseException -up-|> RuntimeException
 
         AnalyseLexicaleException -up-|> AnalyseException
         AnalyseSyntaxiqueException -up-|> AnalyseException
 
         class AnalyseSemantiqueException {
-            +AnalyseSemantiqueException(String message, int line)
+            + AnalyseSemantiqueException(String message, int line)
         }
 
         AnalyseSemantiqueException -up-|> AnalyseException
     }
     package "arbre"{
         abstract class ArbreAbstrait {
-           -int noLigne
-           # ArbreAbstrait(int n)
-           +void verifier()
-           +String toMIPS()
+            - int noLigne
+            # ArbreAbstrait(int n)
+            + void verifier()
+            + String toMIPS()
         }
 
         class Programme {
-           +Programme(BlocDInstructions b)
-           +void verifier()
-           +String toMIPS()
+            + Programme(BlocDInstructions b)
+            + void verifier()
+            + String toMIPS()
         }
         Programme -up-|> ArbreAbstrait
-        Programme -right-"1" BlocDInstructions : "        "
+        Programme -right-"1" BlocDInstructions
 
         class BlocDInstructions {
-           +BlocDInstructions(int n)
-           + void ajouter(Instruction i)
-           + int getReturnInstructionLine()
-           + int getReturnInstructionType()
-           + void verifier()
-           + String toMIPS()
+            + BlocDInstructions(int n)
+            + void ajouter(Instruction i)
+            + int getReturnInstructionLine()
+            + int getReturnInstructionType()
+            + void verifier()
+            + String toMIPS()
         }
-
         BlocDInstructions -up-|> ArbreAbstrait
 
         class Fonction {
             - String id
             - BlocDInstructions instructions
-
             + Fonction(String idf, BlocDInstructions li, int n)
             + void verifier()
             + String toMIPS()
         }
-
         Fonction -up-|> ArbreAbstrait
-        Fonction -right-"1" BlocDInstructions : "        "
+        Fonction -right-"1" BlocDInstructions
 
         class BlocFonctions {
             + BlocFonctions(int n)
@@ -74,23 +72,21 @@ package "zoot" {
             + boolean isEmpty()
         }
         BlocFonctions -up-|> ArbreAbstrait
-        BlocFonctions -right-"*" Fonction : "        "
-
+        BlocFonctions -right-"*" Fonction
 
         package "instructions" {
             abstract class Instruction {
-               # Instruction(int n)
-               +{abstract} String getTypeInstruction()
+                # Instruction(int n)
+                + {abstract} String getTypeInstruction()
             }
             Instruction -up-|> ArbreAbstrait
 
             class Ecrire {
-               + Ecrire(int n)
-               + void verifier()
-               + String toMIPS()
-               + String getTypeInstruction()
+                + Ecrire(int n)
+                + void verifier()
+                + String toMIPS()
+                + String getTypeInstruction()
             }
-
             Ecrire  -up-|> Instruction
 
             class Affectation {
@@ -101,7 +97,6 @@ package "zoot" {
                 + String toMIPS()
                 + String getTypeInstruction()
             }
-
             Affectation  -up-|> Instruction
 
             class Condition {
@@ -111,9 +106,10 @@ package "zoot" {
                 + Condition(Expression exp, BlocDInstructions ifInst, BlocDInstructions elseInst,  int n)
                 + void verifier()
                 + String toMIPS()
-                +String getTypeInstruction()
+                + String getTypeInstruction()
+                + int getReturnInstructionLine()
+                + int getReturnInstructionType()
             }
-
             Condition  -up-|> Instruction
 
             class Loop {
@@ -124,9 +120,8 @@ package "zoot" {
                 + int getReturnInstructionLine()
                 + getReturnInstructionType()
             }
-
             Loop  -up-|> Instruction
-            Loop --"1" BlocDInstructions : "        "
+            Loop --"1" BlocDInstructions
 
             class Retourner {
                 + Retourner(Expression e, int n)
@@ -140,66 +135,60 @@ package "zoot" {
 
         package "expressions" {
             abstract class Expression {
-               # Expression(int n)
-               abstract String outputMips();
-               abstract int getType();
+                # Expression(int n)
+                + abstract String outputMips();
+                + abstract int getType();
             }
-
             Expression  -up-|> ArbreAbstrait
             Ecrire - "1" Expression
 
             abstract class Constante {
-               -String cste
-               #Constante(String texte, int n)
-               +void verifier()
-               +abstract String outputMips()
-               +abstract int getCodeAffichageMips()
+                - String cste
+                # Constante(String texte, int n)
+                + void verifier()
+                + abstract String outputMips()
+                + abstract int getCodeAffichageMips()
             }
-
             Constante  -up-|> Expression
 
             class ConstanteEntiere {
-               +ConstanteEntiere(String texte, int n)
-               +int getType()
-               +String toMIPS()
-               +int getCodeAffichageMips()
+                + ConstanteEntiere(String texte, int n)
+                + int getType()
+                + String toMIPS()
+                + int getCodeAffichageMips()
             }
-
             ConstanteEntiere  -up-|> Constante
 
             class ConstanteChaine {
-               +ConstanteChaine(String texte, int n)
-               +int getType()
-               +String toMIPS()
-               +String toMIPSSegmentData()
-               +int getCodeAffichageMips()
+                +ConstanteChaine(String texte, int n)
+                + int getType()
+                + String toMIPS()
+                + String toMIPSSegmentData()
+                + int getCodeAffichageMips()
             }
-
             ConstanteChaine  -up-|> Constante
 
             class Variable {
-                -String id
-                -int type
-                +Variable(String idf, int n)
-                +String getId()
-                +void verifier(
-                +String toMIPS()
-                +String outputMips()
-                +int getType()
+                - String id
+                - int type
+                + Variable(String idf, int n)
+                + String getId()
+                + void verifier(
+                + String toMIPS()
+                + String outputMips()
+                + int getType()
             }
-
             Variable  -up-|> Expression
 
             class Booleen {
-                -boolean valeur
-                +Boolean(boolean valeur, int n)
-                +boolean getValeur()
-                +void verifier(
-                +String toMIPS()
-                +String outputMips()
-                +int getType()
+                - boolean valeur
+                + Boolean(boolean valeur, int n)
+                + boolean getValeur()
+                + void verifier(
+                + String toMIPS()
+                + String outputMips()
+                + int getType()
             }
-
             Booleen  -up-|> Expression
 
             abstract class Binary {
@@ -212,7 +201,6 @@ package "zoot" {
                 + verifier()
                 + toMIPS()
             }
-
             Binary -up-|> Expression
 
             abstract class Unary {
@@ -223,13 +211,11 @@ package "zoot" {
                 + void verifier()
                 + abstract String toMIPS()
             }
-
             Unary -up-|> Expression
 
             class AppelFonction {
                 - String id
                 - int type
-
                 + AppelFonction(String idf, int n)
                 + String getId()
                 + void verifier()
@@ -244,36 +230,32 @@ package "zoot" {
                     + void verifier()
                     + int getType()
                     + abstract String toMIPS();
+                    + String outputMips();
                 }
-
                 Arithmetic -up-|> Binary
 
                 class Divide {
                     + Divide(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Divide -up-|> Arithmetic
 
                 class Minus {
                     + Minus(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Minus -up-|> Arithmetic
 
                 class Multiply {
                     + Multiply(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Multiply -up-|> Arithmetic
 
                 class Plus {
                     + Plus(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Plus -up-|> Arithmetic
             }
 
@@ -283,50 +265,44 @@ package "zoot" {
                     + void verifier()
                     + int getType()
                     + abstract String toMIPS();
+                    + String outputMips()
                 }
-
                 Comparison -up-|> Binary
 
                 class Different {
                     + Different(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Different -up-|> Comparison
 
                 class Equal {
                     + Equal(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Equal -up-|> Comparison
 
                 class Less {
                     + Less(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Less -up-|> Comparison
 
                 class LessEqual {
                     + LessEqual(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 LessEqual -up-|> Comparison
 
                 class More {
                     + More(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 More -up-|> Comparison
 
                 class MoreEqual {
                     + MoreEqual(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 MoreEqual -up-|> Comparison
             }
 
@@ -337,36 +313,32 @@ package "zoot" {
                     + int getType()
                     + abstract String toMIPS();
                 }
-
                 Logic -up-|> Binary
 
                 class And {
                     + And(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 And -up-|> Logic
 
                 class Or {
                     + Or(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Or -up-|> Logic
 
                 class Not {
                     + Not(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
                 }
-
                 Not -up-|> Unary
             }
         }
     }
 
-    Loop --"1" Expression : "        "
-    Condition --"1" Expression : "        "
-    Retourner --"1" Expression : "        "
+    Loop --"1" Expression
+    Condition --"1" Expression
+    Retourner --"1" Expression
     AppelFonction -up-|> Expression
 
 
@@ -376,7 +348,6 @@ package "zoot" {
             - HashMap<String, Symbole> variables
             - HashMap<String, Symbole> fonctions
             - int tailleZoneVariables
-
             - TableDeSymboles()
             + static TableDeSymboles getInstance()
             + void ajouter(ConstanteChaine c)
@@ -388,38 +359,36 @@ package "zoot" {
             + String toMIPSSegmentData()
             + int getTailleZoneVariables()
         }
-
-        TableDeSymboles --"*" ConstanteChaine: "        "
-
+        TableDeSymboles --"*" ConstanteChaine
         TableDeSymboles --"1" TableDeSymboles : static
 
         package "symboles" {
             class Symbole{
-                -String id
-                -Type type
-                +Symbole(String id, int type)
-                +String getId()
-                +Type getType()
-                +int getTaille()
-                +int getTypeSymbole()
+                - String id
+                - Type type
+                + Symbole(String id, int type)
+                + String getId()
+                + Type getType()
+                + int getTaille()
+                + int getTypeSymbole()
             }
 
             interface Type {
-                int getTaille()
-                int getType()
-                boolean concord(Type t)
+                + int getTaille()
+                + int getType()
+                + boolean concord(Type t)
             }
 
             class TypeBooleen implements Type{
-                +int getTaille()
-                +int getType()
-                +boolean concord(Type t)
+                + int getTaille()
+                + int getType()
+                + boolean concord(Type t)
             }
 
             class TypeEntier implements Type{
-                +int getTaille()
-                +int getType()
-                +boolean concord(Type t)
+                + int getTaille()
+                + int getType()
+                + boolean concord(Type t)
             }
         }
     }
@@ -427,6 +396,6 @@ package "zoot" {
         {static} -int compteur
         {static} +String nouvelleEtiquette()
     }
-    TableDeSymboles --"*" Symbole: "        "
+    TableDeSymboles --"*" Symbole
 }
 @enduml
