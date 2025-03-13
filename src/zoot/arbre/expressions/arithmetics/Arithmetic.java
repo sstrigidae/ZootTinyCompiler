@@ -33,10 +33,10 @@ public abstract class Arithmetic extends Binary {
     @Override
     public String outputMips() {
         return """
-                            # Affichage de resultat de l'expression entier
-                            move $a0, $v0
-                            li $v0, 1
-                            syscall
+                    # Affichage de resultat de l'expression entier
+                    move $a0, $v0
+                    li $v0, 1
+                    syscall
             """;
     }
 }
