@@ -12,12 +12,7 @@ public abstract class Comparison extends Binary {
     }
 
     @Override
-    public void verifier()throws AnalyseSemantiqueException {
-        super.verifier();
-        if (exp1.getType() != exp2.getType()) {
-            throw new AnalyseSemantiqueException("Les deux opérandes ne sont pas de même type", getNoLigne());
-        }
-    }
+    public abstract void verifier()throws AnalyseSemantiqueException;
 
     @Override
     public abstract String toMIPS();

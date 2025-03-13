@@ -1,10 +1,18 @@
 package zoot.arbre.expressions.comparison;
 
 import zoot.arbre.expressions.Expression;
+import zoot.exceptions.AnalyseSemantiqueException;
 
 public class Different extends Comparison{
     public Different(Expression expression1, Expression expression2, int n) {
         super(expression1, expression2, n);
+    }
+
+    @Override
+    public void verifier() throws AnalyseSemantiqueException {
+        if (exp1.getType() != exp2.getType()) {
+            throw new AnalyseSemantiqueException("Les deux opérandes ne sont pas de même type", getNoLigne());
+        }
     }
 
     @Override

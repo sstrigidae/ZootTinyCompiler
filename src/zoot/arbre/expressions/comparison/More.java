@@ -1,10 +1,19 @@
 package zoot.arbre.expressions.comparison;
 
+import zoot.analyse.CodesLexicaux;
 import zoot.arbre.expressions.Expression;
+import zoot.exceptions.AnalyseSemantiqueException;
 
 public class More extends Comparison {
     public More(Expression expression1, Expression expression2, int n) {
         super(expression1, expression2, n);
+    }
+
+    @Override
+    public void verifier() throws AnalyseSemantiqueException {
+        if ((exp1.getType() != CodesLexicaux.ENTIER) || (exp2.getType() != CodesLexicaux.ENTIER)) {
+            throw new AnalyseSemantiqueException("Les deux opérandes de comparison ne sont pas entiers", getNoLigne());
+        }
     }
 
     @Override
