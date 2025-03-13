@@ -11,11 +11,6 @@ public abstract class Unary extends Expression {
     }
 
     @Override
-    public String outputMips() {
-        return "";
-    }
-
-    @Override
     public int getType() {
         return CodesLexicaux.BOOLEEN;
     }

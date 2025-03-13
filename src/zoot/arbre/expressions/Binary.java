@@ -12,11 +12,6 @@ public abstract class Binary extends Expression {
     }
 
     @Override
-    public String outputMips() {
-        return "";
-    }
-
-    @Override
     public void verifier() {
         exp1.verifier();
         exp2.verifier();

@@ -312,6 +312,7 @@ package "zoot" {
                     + void verifier()
                     + int getType()
                     + abstract String toMIPS();
+                    + String outputMips()
                 }
                 Logic -up-|> Binary
 
@@ -330,6 +331,7 @@ package "zoot" {
                 class Not {
                     + Not(Expression exp1, Expression exp2, int n)
                     + String toMIPS()
+                    + String outputMips()
                 }
                 Not -up-|> Unary
             }
