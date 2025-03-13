@@ -72,11 +72,13 @@ non terminal Instruction COND;
 /* -------------------Declaration of Precedency Section------------------- */
 
 // (*, /) >> (+, -)
-precedence left OR, AND, NOT;
-precedence left PLUS, MINUS;
-precedence left LESS, MORE, LESSEQUAL, MOREEQUAL;
+precedence left OR;
+precedence left AND;
 precedence left EQUAL, DIFFERENT;
+precedence left LESS, MORE, LESSEQUAL, MOREEQUAL;
+precedence left PLUS, MINUS;
 precedence left MULTIPLY, DIVIDE, MODULO;
+precedence left NOT;
 precedence left PARENTHESEOUVRANTE;
 
 /* ----------------------------Grammar Section-------------------- */

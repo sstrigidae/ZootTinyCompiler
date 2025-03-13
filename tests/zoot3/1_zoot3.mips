@@ -3,16 +3,68 @@ div_by_zero_msg: .asciiz "Erreur: Division par zéro"
 inf_loop:        .asciiz "Erreur sémantique : condition toujours vraie, boucle infinie"
 booleenVrai : .asciiz "vrai"
 booleenFaux : .asciiz "faux"
-etiquetteUnique0: .asciiz "Vrai"
-etiquetteUnique1: .asciiz "Faux"
 .text
 main : 
-        # Appel à maFonction
-        jal maFonction
-        move $t0, $v0
-        # Affichage de l'entier
-        move $a0, $v0
+        # Constante Booléenne vrai
         li $v0, 1
+        # Or
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne faux
+        li $v0, 0
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        or $v0, $t1, $v0
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne vrai
+        li $v0, 1
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne faux
+        li $v0, 0
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # Not
+        seq $v0, $v0, $zero
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 1
+        li $v0, 1
+        # Addition
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 2
+        li $v0, 2
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        add $v0, $t1, $v0
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 3
+        li $v0, 3
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        slt $v0, $t1, $v0
+        xori $v0, $v0, 1
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # Affichage de l'expression booleen
+        beqz $v0, faux0
+        la $a0, booleenVrai
+        j finEcritureBooleen0
+faux0:
+        la $a0, booleenFaux
+finEcritureBooleen0:
+        li $v0, 4
         syscall
 
         li $v0, 10
@@ -25,44 +77,4 @@ division_by_zero_error:
         li $v0, 10
         syscall
 fonctions:
-maFonction:
-        addi $sp, $sp, -8
-        sw $ra, 4($sp)
-        sw $zero, 0($sp)
-        # Constante Booléenne vrai
-        li $v0, 1
-beq $v0, $zero, else_1072408673
-        # Constante Chaîne etiquetteUnique0
-        la $v0, etiquetteUnique0
-        # Afficher une constante
-        move $a0, $v0
-        li $v0, 4
-        syscall
-
-	#Retourner
-        # Constante Entière 0
-        li $v0, 0
-	lw $ra, 4($sp)
-	addi $sp, $sp, 8
-	jr $ra
-
-j endif_1072408673
-else_1072408673:
-        # Constante Chaîne etiquetteUnique1
-        la $v0, etiquetteUnique1
-        # Afficher une constante
-        move $a0, $v0
-        li $v0, 4
-        syscall
-
-endif_1072408673:
-
-	#Retourner
-        # Constante Entière 42
-        li $v0, 42
-	lw $ra, 4($sp)
-	addi $sp, $sp, 8
-	jr $ra
-
-
 
