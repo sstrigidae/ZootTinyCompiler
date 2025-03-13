@@ -3,6 +3,8 @@ div_by_zero_msg: .asciiz "Erreur: Division par zéro"
 inf_loop:        .asciiz "Erreur sémantique : condition toujours vraie, boucle infinie"
 booleenVrai : .asciiz "vrai"
 booleenFaux : .asciiz "faux"
+etiquetteUnique0: .asciiz "Vrai"
+etiquetteUnique1: .asciiz "Faux"
 .text
 main : 
         # Appel à maFonction
@@ -27,6 +29,34 @@ maFonction:
         addi $sp, $sp, -8
         sw $ra, 4($sp)
         sw $zero, 0($sp)
+        # Constante Booléenne vrai
+        li $v0, 1
+beq $v0, $zero, else_1072408673
+        # Constante Chaîne etiquetteUnique0
+        la $v0, etiquetteUnique0
+        # Afficher une constante
+        move $a0, $v0
+        li $v0, 4
+        syscall
+
+	#Retourner
+        # Constante Entière 0
+        li $v0, 0
+	lw $ra, 4($sp)
+	addi $sp, $sp, 8
+	jr $ra
+
+j endif_1072408673
+else_1072408673:
+        # Constante Chaîne etiquetteUnique1
+        la $v0, etiquetteUnique1
+        # Afficher une constante
+        move $a0, $v0
+        li $v0, 4
+        syscall
+
+endif_1072408673:
+
 	#Retourner
         # Constante Entière 42
         li $v0, 42

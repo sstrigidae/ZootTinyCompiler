@@ -1,6 +1,12 @@
 fonctions
     entier maFonction()
     debut
+        si vrai alors
+            ecrire "Vrai";
+            retourne 0;
+        sinon
+            ecrire "Faux";
+        finsi
         retourne 42;
     fin
 
