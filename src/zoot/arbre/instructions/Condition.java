@@ -68,11 +68,19 @@ public class Condition extends Instruction {
         return "condition";
     }
 
-    public int getReturnInstructionLine() {
+    public int getReturnInstructionLineIf() {
         return ifInst.getReturnInstructionLine();
     }
 
-    public int getReturnInstructionType() {
+    public int getReturnInstructionLineElse() {
+        return elseInst != null ? elseInst.getReturnInstructionLine() : -2; // -2 means else block is empty
+    }
+
+    public int getReturnInstructionTypeIf() {
         return ifInst.getReturnInstructionType();
+    }
+
+    public int getReturnInstructionTypeElse() {
+        return elseInst != null ? elseInst.getReturnInstructionType() : -2; // -2 means else block is empty
     }
 }
