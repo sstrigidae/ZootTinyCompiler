@@ -74,9 +74,10 @@ non terminal Instruction COND;
 // (*, /) >> (+, -)
 precedence left OR, AND, NOT;
 precedence left PLUS, MINUS;
-precedence left MULTIPLY, DIVIDE, MODULO;
 precedence left LESS, MORE, LESSEQUAL, MOREEQUAL;
 precedence left EQUAL, DIFFERENT;
+precedence left MULTIPLY, DIVIDE, MODULO;
+precedence left PARENTHESEOUVRANTE;
 
 /* ----------------------------Grammar Section-------------------- */
 

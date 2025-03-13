@@ -1,5 +1,6 @@
 package zoot.arbre;
 
+import zoot.arbre.instructions.Condition;
 import zoot.arbre.instructions.Instruction;
 import zoot.arbre.instructions.Loop;
 import zoot.arbre.instructions.Retourner;
@@ -25,6 +26,14 @@ public class BlocDInstructions extends ArbreAbstrait {
                     return loop.getReturnInstructionLine();
                 }
             }
+
+            if (instructions.get(i).getTypeInstruction().equals("condition")) {
+                Condition condition = (Condition) instructions.get(i);
+                if (condition.getReturnInstructionLine() > -1) {
+                    return condition.getReturnInstructionLine();
+                }
+            }
+
             if (instructions.get(i).getTypeInstruction().equals("retourner")) {
                 return instructions.get(i).getNoLigne();
             }
@@ -40,6 +49,14 @@ public class BlocDInstructions extends ArbreAbstrait {
                     return loop.getReturnInstructionType();
                 }
             }
+
+            if (instructions.get(i).getTypeInstruction().equals("condition")) {
+                Condition condition = (Condition) instructions.get(i);
+                if (condition.getReturnInstructionType() > -1) {
+                    return condition.getReturnInstructionType();
+                }
+            }
+
             if (instructions.get(i).getTypeInstruction().equals("retourner")) {
                 return ((Retourner)instructions.get(i)).getTypeExpression();
             }

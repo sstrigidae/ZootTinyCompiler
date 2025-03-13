@@ -67,4 +67,12 @@ public class Condition extends Instruction {
     public String getTypeInstruction() {
         return "condition";
     }
+
+    public int getReturnInstructionLine() {
+        return ifInst.getReturnInstructionLine();
+    }
+
+    public int getReturnInstructionType() {
+        return ifInst.getReturnInstructionType();
+    }
 }
