@@ -4,7 +4,6 @@ import zoot.arbre.instructions.Condition;
 import zoot.arbre.instructions.Instruction;
 import zoot.arbre.instructions.Loop;
 import zoot.arbre.instructions.Retourner;
-import zoot.exceptions.AnalyseSemantiqueException;
 
 import java.util.ArrayList;
 
@@ -59,10 +58,11 @@ public class BlocDInstructions extends ArbreAbstrait {
                 int returnTypeIf = condition.getReturnInstructionTypeIf();
                 int returnTypeElse = condition.getReturnInstructionTypeElse();
 
-                if (returnTypeElse != -2 && returnTypeIf != returnTypeElse) {
-                    throw new AnalyseSemantiqueException("Le type de retour est different dans si et sinon", noLigne);
-                } else {
+                if (condition.getReturnInstructionLineIf() > -1) {
                     retours.add(returnTypeIf);
+                }
+                if (condition.getReturnInstructionLineElse() > -1) {
+                    retours.add(returnTypeElse);
                 }
             }
 

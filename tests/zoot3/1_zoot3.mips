@@ -5,12 +5,66 @@ booleenVrai : .asciiz "vrai"
 booleenFaux : .asciiz "faux"
 .text
 main : 
-        # Appel à maFonction
-        jal maFonction
-        move $t0, $v0
-        # Affichage de l'entier
-        move $a0, $v0
+        # Constante Booléenne vrai
         li $v0, 1
+        # Or
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne faux
+        li $v0, 0
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        or $v0, $t1, $v0
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne vrai
+        li $v0, 1
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Booléenne faux
+        li $v0, 0
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # Not
+        seq $v0, $v0, $zero
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # And
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 1
+        li $v0, 1
+        # Addition
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 2
+        li $v0, 2
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        add $v0, $t1, $v0
+        sw $v0, ($sp)
+        add $sp, $sp, -4
+        # Constante Entière 3
+        li $v0, 3
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        slt $v0, $t1, $v0
+        xori $v0, $v0, 1
+        lw $t1, 4($sp)
+        add $sp, $sp, 4
+        and $v0, $t1, $v0
+        # Affichage de l'expression booleen
+        beqz $v0, faux0
+        la $a0, booleenVrai
+        j finEcritureBooleen0
+faux0:
+        la $a0, booleenFaux
+finEcritureBooleen0:
+        li $v0, 4
         syscall
 
         li $v0, 10
@@ -23,16 +77,4 @@ division_by_zero_error:
         li $v0, 10
         syscall
 fonctions:
-maFonction:
-        addi $sp, $sp, -8
-        sw $ra, 4($sp)
-        sw $zero, 0($sp)
-	#Retourner
-        # Constante Entière 42
-        li $v0, 42
-	lw $ra, 4($sp)
-	addi $sp, $sp, 8
-	jr $ra
-
-
 

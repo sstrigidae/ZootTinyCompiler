@@ -1,9 +1,3 @@
-fonctions
-    entier maFonction()
-    debut
-        retourne 42;
-    fin
-
 debut
-    ecrire maFonction();
+    ecrire (vrai ou faux) et non (vrai et faux) et 1 + 2 >= 3;
 fin
