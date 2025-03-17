@@ -246,9 +246,9 @@ EXP     ::=     CSTENTIERE:c
                 {: RESULT = new Not(e1, e1left + 1); :}
                 ;
 
-COND    ::=     IF PARENTHESEOUVRANTE EXP:e1 PARENTHESEFERMANTE THEN LINSTv:instructions ENDIF
+COND    ::=     IF EXP:e1 THEN LINSTv:instructions ENDIF
                 {: RESULT = new Condition(e1, instructions, e1left + 1); :}
-        |       IF PARENTHESEOUVRANTE EXP:e1 PARENTHESEFERMANTE THEN LINSTv:instructions ELSE LINSTv:else_instructions ENDIF
+        |       IF EXP:e1 THEN LINSTv:instructions ELSE LINSTv:else_instructions ENDIF
                 {: RESULT = new Condition(e1, instructions, else_instructions, e1left + 1); :}
         |
                 REPEAT LINSTv:instructions TO EXP:e1
