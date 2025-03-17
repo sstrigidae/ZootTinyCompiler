@@ -7,4 +7,6 @@ zoot1: 20/20
 4 succès sur 30 tests,
 zoot2: 3/20
 
+23 succèsses sur 24 tests
+zoot3: 19/20
 
