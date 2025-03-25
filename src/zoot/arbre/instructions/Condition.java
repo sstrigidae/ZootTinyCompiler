@@ -44,7 +44,7 @@ public class Condition extends Instruction {
         String labelEnd = "endif_" + this.hashCode();
         StringBuilder mips = new StringBuilder();
         mips.append(expression.toMIPS());
-        mips.append("beq $v0, $zero, ");
+        mips.append("        beq $v0, $zero, ");
         if (elseInst != null) {
             mips.append(labelElse).append("\n");
         } else {
