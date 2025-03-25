@@ -10,10 +10,10 @@ public abstract class Unary extends Expression {
         this.exp = expression;
     }
 
+
     @Override
-    public int getType() {
-        return CodesLexicaux.BOOLEEN;
-    }
+    public abstract int getType();
+
 
     @Override
     public void verifier() {

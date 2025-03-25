@@ -20,6 +20,11 @@ public class UnaryMinus extends Unary {
             throw new AnalyseSemantiqueException("L'opérande n'est pas un entier", getNoLigne());
         }
     }
+    @Override
+    public int getType() {
+        return CodesLexicaux.ENTIER;
+    }
+
 
     @Override
     public String outputMips() {

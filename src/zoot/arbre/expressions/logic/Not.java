@@ -22,6 +22,11 @@ public class Not extends Unary {
     }
 
     @Override
+    public int getType() {
+        return CodesLexicaux.BOOLEEN;
+    }
+
+    @Override
     public String outputMips() {
         int etiquette = FabriqueDEtiquettes.nouvelleEtiquetteAppelBooleen();
         return String.format("""
