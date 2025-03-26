@@ -73,4 +73,9 @@ public class AppelFonction extends Expression {
         }
         return type;
     }
+
+    @Override
+    public int getNombreDePlaces() {
+        return 1;
+    }
 }

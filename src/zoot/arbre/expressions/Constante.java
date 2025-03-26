@@ -28,4 +28,9 @@ public abstract class Constante extends Expression {
                             syscall
                     """, getCodeAffichageMips());
     }
+
+    @Override
+    public int getNombreDePlaces() {
+        return 0;
+    }
 }

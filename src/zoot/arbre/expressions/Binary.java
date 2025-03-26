@@ -19,4 +19,14 @@ public abstract class Binary extends Expression {
 
     @Override
     public abstract String toMIPS();
+
+    @Override
+    public int getNombreDePlaces() {
+        int exp1Ersh = exp1.getNombreDePlaces();
+        int exp2Ersh = exp2.getNombreDePlaces();
+        if (exp1Ersh == exp2Ersh) {
+            return exp1Ersh + 1;
+        }
+        return Math.max(exp1Ersh, exp2Ersh);
+    }
 }

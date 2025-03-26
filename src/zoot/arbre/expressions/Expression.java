@@ -10,4 +10,6 @@ public abstract class Expression extends ArbreAbstrait {
     public abstract String outputMips();
 
     public abstract int getType();
+
+    public abstract int getNombreDePlaces();
 }

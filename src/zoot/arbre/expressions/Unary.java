@@ -22,4 +22,9 @@ public abstract class Unary extends Expression {
 
     @Override
     public abstract String toMIPS();
+
+    @Override
+    public int getNombreDePlaces() {
+        return this.exp.getNombreDePlaces();
+    }
 }

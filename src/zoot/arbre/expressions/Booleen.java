@@ -54,4 +54,9 @@ public class Booleen extends Expression {
     public String toString() {
         return valeur ? "vrai" : "faux";
     }
+
+    @Override
+    public int getNombreDePlaces() {
+        return 0;
+    }
 }
