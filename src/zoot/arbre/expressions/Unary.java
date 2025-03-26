@@ -1,9 +1,7 @@
 package zoot.arbre.expressions;
 
-import zoot.analyse.CodesLexicaux;
-
 public abstract class Unary extends Expression {
-    private Expression exp;
+    private final Expression exp;
 
     public Unary(Expression expression, int n) {
         super(n);

@@ -7,7 +7,7 @@ import zoot.arbre.expressions.Unary;
 import zoot.exceptions.AnalyseSemantiqueException;
 
 public class Not extends Unary {
-    private Expression exp;
+    private final Expression exp;
 
     public Not(Expression expression, int n) {
         super(expression, n);
