@@ -1,0 +1,32 @@
+variables
+    entier n
+fonctions
+    booleen f()
+    variables
+        entier n
+    debut
+        n = 4;
+        retourne (n % 2) == 0;
+    fin
+
+    booleen f(entier z)
+    variables
+        entier n1
+    debut
+        n1 = 4;
+        z = 15;
+        retourne (n1 % 2) == 0;
+    fin
+
+debut
+    si f() alors
+        ecrire "C'est pair!";
+    sinon
+        ecrire "C'est impair!";
+    finsi
+    si f(14) alors
+            ecrire "C'est pair!";
+    sinon
+        ecrire "C'est impair!";
+    finsi
+fin

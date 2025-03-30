@@ -5,13 +5,17 @@ import zoot.analyse.CodesLexicaux;
 import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.TableDeSymboles;
 
+import java.util.ArrayList;
+
 public class AppelFonction extends Expression {
     private final String id;
     private int type = -1;
+    private final ArrayList<Expression> params;
 
-    public AppelFonction(String idf, int n) {
+    public AppelFonction(String idf, ArrayList<Expression> params, int n) {
         super(n);
         id = idf;
+        this.params = params;
     }
 
     public String getId() {
@@ -20,7 +24,7 @@ public class AppelFonction extends Expression {
 
     @Override
     public void verifier() {
-        TableDeSymboles.getInstance().identifierFonction(id, getNoLigne());
+        TableDeSymboles.getInstance().identifierFonction(id, params.size(), getNoLigne());
     }
 
     @Override
@@ -29,7 +33,7 @@ public class AppelFonction extends Expression {
                     # Appel à %s
                     jal %s
                     move $t0, $v0
-            """, this.id, this.id);
+            """, this.id + "_" + params.size(), this.id + "_" + params.size());
     }
 
     @Override
@@ -65,7 +69,7 @@ public class AppelFonction extends Expression {
     public int getType() {
         try {
             if (type == -1) {
-                type = TableDeSymboles.getInstance().identifierFonction(id, getNoLigne()).getTypeSymbole();
+                type = TableDeSymboles.getInstance().identifierFonction(id, params.size(), getNoLigne()).getTypeSymbole();
             }
         } catch (AnalyseSemantiqueException e) {
             System.out.println(e.getMessage());

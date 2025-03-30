@@ -9,11 +9,11 @@ import zoot.arbre.expressions.arithmetics.Plus;
 public class TestErshov {
     @Test
     void testErshov() {
-        Variable a = new Variable("a", 0);
-        Variable b = new Variable("b", 0);
-        Variable e = new Variable("e", 0);
-        Variable z = new Variable("z", 0);
-        Variable u = new Variable("u", 0);
+        Variable a = new Variable("a", 0, 0);
+        Variable b = new Variable("b", 0, 0);
+        Variable e = new Variable("e", 0, 0);
+        Variable z = new Variable("z", 0, 0);
+        Variable u = new Variable("u", 0, 0);
 
         ConstanteEntiere one = new ConstanteEntiere("1", 1);
         Plus plus1 = new Plus(e, one, 0);

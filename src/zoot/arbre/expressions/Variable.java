@@ -8,10 +8,12 @@ import zoot.tds.TableDeSymboles;
 public class Variable extends Expression {
     private final String id;
     private int type = -1;
+    private final int nbBloc;
 
-    public Variable(String idf, int n) {
+    public Variable(String idf, int nbBloc, int n) {
         super(n);
         id = idf;
+        this.nbBloc = nbBloc;
     }
 
     public String getId() {
@@ -20,15 +22,22 @@ public class Variable extends Expression {
 
     @Override
     public void verifier() {
-        TableDeSymboles.getInstance().identifier(id, getNoLigne());
+        TableDeSymboles.getInstance().identifier(id, nbBloc, getNoLigne());
     }
 
     @Override
     public String toMIPS() {
+        int decalage = -1;
+        try {
+            decalage = TableDeSymboles.getInstance().getDecalage(id, nbBloc, getNoLigne());
+        } catch (AnalyseSemantiqueException e) {
+            System.out.println(e.getMessage());
+            System.exit(1);
+        }
         return String.format("""
                     # Variable %s
                     lw $v0, -%d($s7)
-            """, this.id, TableDeSymboles.getInstance().getDecalage(id, getNoLigne()));
+            """, this.id, decalage);
     }
 
     @Override
@@ -64,7 +73,7 @@ public class Variable extends Expression {
     public int getType() {
         try {
             if (type == -1) {
-                type = TableDeSymboles.getInstance().identifier(id, getNoLigne()).getTypeSymbole();
+                type = TableDeSymboles.getInstance().identifier(id, nbBloc, getNoLigne()).getTypeSymbole();
             }
         } catch (AnalyseSemantiqueException e) {
             System.out.println(e.getMessage());

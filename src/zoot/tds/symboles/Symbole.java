@@ -6,8 +6,10 @@ import zoot.exceptions.AnalyseSyntaxiqueException;
 public class Symbole {
     private final String id;
     private final Type type;
+    private int decalage = -1;
+    private final boolean isLocal;
 
-    public Symbole(String id, int type) {
+    public Symbole(String id, int type, boolean local) {
         this.id = id;
         switch (type)
         {
@@ -20,6 +22,7 @@ public class Symbole {
             default:
                 throw new AnalyseSyntaxiqueException("Type de symbole inconnu");
         }
+        this.isLocal = local;
     }
 
     public String getId() {
@@ -36,5 +39,17 @@ public class Symbole {
 
     public int getTypeSymbole() {
         return type.getType();
+    }
+
+    public int getDecalage() {
+        return decalage;
+    }
+
+    public void setDecalage(int decalage) {
+        this.decalage = decalage;
+    }
+
+    public boolean isLocal() {
+        return isLocal;
     }
 }

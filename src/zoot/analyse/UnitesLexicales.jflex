@@ -97,6 +97,7 @@ identifiant = [a-zA-Z_][a-zA-Z0-9_]*
 "ou"                  { return symbole(CodesLexicaux.OR); }
 "("                   { return symbole(CodesLexicaux.PARENTHESEOUVRANTE); }
 ")"                   { return symbole(CodesLexicaux.PARENTHESEFERMANTE); }
+","                   { return symbole(CodesLexicaux.VIRGULE); }
 
 /* Conditions */
 

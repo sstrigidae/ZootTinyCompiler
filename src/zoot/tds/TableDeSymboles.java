@@ -2,19 +2,25 @@ package zoot.tds;
 
 import zoot.arbre.expressions.ConstanteChaine;
 import zoot.exceptions.AnalyseSemantiqueException;
+import zoot.tds.symboles.Signature;
 import zoot.tds.symboles.Symbole;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public class TableDeSymboles {
     static final TableDeSymboles instance = new TableDeSymboles(); // singleton pattern
     protected ArrayList<ConstanteChaine> cstChaine = new ArrayList<>();
-    protected HashMap<String, Symbole> variables = new HashMap<>();
-    protected HashMap<String, Symbole> fonctions = new HashMap<>();
-    private int tailleZoneVariables = 0;
+    protected ArrayList<HashMap<String, Symbole>> variables = new ArrayList<>();
+    protected HashMap<String, Signature> fonctions = new HashMap<>();
+    private final ArrayList<Integer> tailleZoneVariables = new ArrayList<>();
+    private boolean isInFunction;
 
-    private TableDeSymboles() {}
+    private TableDeSymboles() {
+        variables.add(new HashMap<>());
+        tailleZoneVariables.add(0);
+    }
 
     public static TableDeSymboles getInstance() {
         return instance;
@@ -25,43 +31,61 @@ public class TableDeSymboles {
     }
 
     public void ajouter(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
-        if (variables.containsKey(s))
+        if (variables.getLast().containsKey(s)) {
             throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
-        variables.put(s, symbole);
-        tailleZoneVariables += symbole.getTaille();
-    }
-
-    public Symbole identifier(String id, int nbLigne) throws AnalyseSemantiqueException {
-        if (variables.containsKey(id)) {
-            return variables.get(id);
         }
-        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
+        symbole.setDecalage(tailleZoneVariables.getLast());
+        variables.getLast().put(s, symbole);
+
+        // replace the old zone size with an updated one
+        tailleZoneVariables.set(tailleZoneVariables.size()-1, tailleZoneVariables.getLast() + symbole.getTaille());
     }
 
-    public void ajouterFonction(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
-        if (variables.containsKey(s))
-            throw new AnalyseSemantiqueException("Il existe déjà une variable avec le nom " + s, nbLigne);
-        if (fonctions.containsKey(s))
-            throw new AnalyseSemantiqueException("Double déclaration de la fonction " + s, nbLigne);
-        fonctions.put(s, symbole);
+    public Symbole identifier(String id, int nbBloc, int nbLigne) throws AnalyseSemantiqueException {
+        if (variables.get(nbBloc).containsKey(id))
+            return variables.get(nbBloc).get(id);
+        else if (variables.getFirst().containsKey(id))
+            return variables.getFirst().get(id);
+        throw new AnalyseSemantiqueException("Identification impossible: La variable " + id + " n'a pas été declaré", nbLigne);
     }
 
-    public Symbole identifierFonction(String id, int nbLigne) throws AnalyseSemantiqueException {
-        if (fonctions.containsKey(id)) {
-            return fonctions.get(id);
-        }
-        throw new AnalyseSemantiqueException("La fonction " + id + " n'a pas été declaré", nbLigne);
-    }
-
-    public int getDecalage(String id, int nbLigne) throws AnalyseSemantiqueException {
-        int place = 0;
-        for (String s : variables.keySet()) {
-            if (s.equals(id)) {
-                return place;
+    public void ajouterFonction(String s, Signature signature, int nbLigne) throws AnalyseSemantiqueException {
+        for (HashMap<String, Symbole> scope : variables) {
+            if (scope.containsKey(s)) {
+                throw new AnalyseSemantiqueException("Il existe déjà une variable avec le nom " + s, nbLigne);
             }
-            place += variables.get(s).getTaille();
         }
-        throw new AnalyseSemantiqueException("La variable " + id + " n'a pas été declaré", nbLigne);
+        if (fonctions.containsKey(s)) {
+            if (fonctions.get(s).getNbParams() == signature.getNbParams())
+                throw new AnalyseSemantiqueException("Double déclaration de la fonction " + s, nbLigne);
+        }
+        String nom = s + "_" + signature.getNbParams();
+        fonctions.put(nom, signature);
+    }
+
+    public Signature identifierFonction(String id, int nbParams, int nbLigne) throws AnalyseSemantiqueException {
+        String nom = id + "_" + nbParams;
+        for (Map.Entry<String, Signature> fonction : fonctions.entrySet()) {
+            if (fonction.getKey().equals(nom) && fonction.getValue().getNbParams() == nbParams) {
+                return fonction.getValue();
+            }
+        }
+        throw new AnalyseSemantiqueException("La fonction " + nom + " n'a pas été declaré", nbLigne);
+    }
+
+    public int getDecalage(String id, int nbBloc, int nbLigne) throws AnalyseSemantiqueException {
+
+        Symbole var;
+        try {
+            var = identifier(id, nbBloc, nbLigne);
+        } catch (AnalyseSemantiqueException e) {
+            throw new AnalyseSemantiqueException(e.getMessage(), nbLigne);
+        }
+        int decalage = var.getDecalage();
+        if (decalage == -1) {
+            throw new AnalyseSemantiqueException("getDecalage() impossible: variable " + id + " n'a pas été declaré", nbLigne);
+        }
+        return decalage;
     }
 
     public String toMIPSSegmentData() { // appelez cette fonctions pendant la génération du segment .data dans Programme.toMIPS()
@@ -72,7 +96,25 @@ public class TableDeSymboles {
     }
 
     public int getTailleZoneVariables() {
-        return tailleZoneVariables;
+        return tailleZoneVariables.getLast();
+    }
+
+    public void enterBlock() {
+        variables.add(new HashMap<>());
+        tailleZoneVariables.add(0);
+        isInFunction = true;
+    }
+
+    public void exitBlock() {
+        isInFunction = false;
+    }
+
+    public boolean isInFunction() {
+        return isInFunction;
+    }
+
+    public int getNbBloc() {
+        return variables.size()-1;
     }
 }
 

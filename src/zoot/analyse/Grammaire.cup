@@ -40,7 +40,7 @@ parser code {:
 
 /* Terminals (tokens returned by the scanner).  */
 
-terminal Symbol DEBUT, FIN, POINTVIRGULE, PARENTHESEOUVRANTE, PARENTHESEFERMANTE, VARIABLES, FONCTIONS;
+terminal Symbol DEBUT, FIN, VIRGULE, POINTVIRGULE, PARENTHESEOUVRANTE, PARENTHESEFERMANTE, VARIABLES, FONCTIONS;
 terminal Symbol ECRIRE, ASSIGN, RETOURNE;
 terminal Symbol ENTIER, BOOLEEN;
 terminal Symbol VRAI, FAUX;
@@ -56,18 +56,25 @@ terminal String CSTENTIERE, CSTCHAINE, IDENTIFIANT;
 non terminal                VARS;
 non terminal                LVAR;
 non terminal                VAR;
-non terminal                PARAMETRES;
-non terminal Instruction AFFECT;
-non terminal Integer TYPE;
-non terminal ArbreAbstrait PROG;
-non terminal BlocFonctions LFONCv; // peut être vide
-non terminal BlocFonctions LFONC;
-non terminal Fonction FONCTION;
+non terminal                VARS_LOC;
+non terminal                LVAR_LOC;
+non terminal                VAR_LOC;
+non terminal Instruction    AFFECT;
+non terminal Integer        TYPE;
+non terminal ArbreAbstrait  PROG;
+non terminal BlocFonctions  LFONCv; // peut être vide
+non terminal BlocFonctions  LFONC;
+non terminal Fonction       FONCTION;
 non terminal BlocDInstructions LINST;
 non terminal BlocDInstructions LINSTv; // peut être vide
-non terminal Instruction INST;
-non terminal Expression EXP;
-non terminal Instruction COND;
+non terminal Instruction    INST;
+non terminal Expression     EXP;
+non terminal Instruction    COND;
+non terminal ArrayList<Symbole> PARAMETRES;
+non terminal ArrayList<Symbole> LPARAM;
+non terminal Symbole        PARAM;
+non terminal ArrayList<Expression> PAR_EFFv;
+non terminal ArrayList<Expression> PAR_EFF;
 
 /* -------------------Declaration of Precedency Section------------------- */
 
@@ -94,24 +101,46 @@ VARS    ::=     VARIABLES LVAR
                 ;
 
 LVAR    ::=     LVAR VAR
-                | VAR
+        |       VAR
                 ;
 
 VAR     ::=     TYPE:type IDENTIFIANT:idf
-                {:  Symbole symbole = new Symbole(idf, type);
+                {:  Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
                     try {
                         TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
                     } catch (AnalyseSemantiqueException e) {
                             System.out.println(e.getMessage());
                             System.exit(1);
-                        }
+                    }
                    :}
                 ;
 
 TYPE    ::=     ENTIER
                 {: RESULT = CodesLexicaux.ENTIER; :}
-                | BOOLEEN
+        |       BOOLEEN
                 {: RESULT = CodesLexicaux.BOOLEEN; :}
+                ;
+
+VARS_LOC    ::= VARIABLES LVAR_LOC
+        |       /* empty */
+                ;
+
+LVAR_LOC    ::= LVAR_LOC VAR_LOC
+        |       VAR_LOC
+                ;
+
+VAR_LOC     ::=     TYPE:type IDENTIFIANT:idf
+                {:  if (!TableDeSymboles.getInstance().isInFunction()){
+                        TableDeSymboles.getInstance().enterBlock();
+                   }
+                    Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
+                    try {
+                        TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
+                    } catch (AnalyseSemantiqueException e) {
+                            System.out.println(e.getMessage());
+                            System.exit(1);
+                    }
+                   :}
                 ;
 
 LFONCv   ::=    FONCTIONS LFONC:lf {: RESULT = lf; :}
@@ -129,12 +158,38 @@ LFONC   ::=     LFONC:lf  FONCTION:f
                    RESULT = b; :}
                 ;
 
-FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
-                {:  Symbole symbole = new Symbole(idf, type);
+LPARAM  ::=     LPARAM:lp VIRGULE PARAM:p
+                {: lp.add(p);
+                   RESULT = lp; :}
+        |
+                PARAM:p
+                {: ArrayList<Symbole> params = new ArrayList<>();
+                   params.add(p);
+                   RESULT = params; :}
+                ;
+
+PARAM   ::=     TYPE:type IDENTIFIANT:idf
+                {: if (!TableDeSymboles.getInstance().isInFunction()){
+                        TableDeSymboles.getInstance().enterBlock();
+                   }
+                   Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
+                   try {
+                       TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
+                   } catch (AnalyseSemantiqueException e) {
+                           System.out.println(e.getMessage());
+                           System.exit(1);
+                   }
+                   RESULT = symbole;
+                   :}
+                ;
+
+FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES:param VARS_LOC DEBUT LINST:li FIN
+                {:  Signature signature = new Signature(idf, param.size(), type);
                     try {
                         TableDeSymboles tds = TableDeSymboles.getInstance();
-                        tds.ajouterFonction(idf, symbole, idfleft + 1);
-                        RESULT = new Fonction(idf, li, typeleft + 1);
+                        tds.ajouterFonction(idf, signature, idfleft + 1);
+                        RESULT = new Fonction(idf, param, li, typeleft + 1);
+                        tds.exitBlock();
                     } catch (AnalyseSemantiqueException e) {
                         System.out.println(e.getMessage());
                         System.exit(1);
@@ -143,6 +198,10 @@ FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES DEBUT LINST:li FIN
                 ;
 
 PARAMETRES ::=  PARENTHESEOUVRANTE PARENTHESEFERMANTE
+                {: RESULT = new ArrayList<Symbole>(); :}
+        |
+                PARENTHESEOUVRANTE LPARAM:vars  PARENTHESEFERMANTE
+                {: RESULT = vars; :}
                 ;
 
 LINSTv  ::=     LINST:li {: RESULT = li; :}
@@ -179,7 +238,7 @@ INST    ::=     ECRIRE EXP:e POINTVIRGULE
         ;
 
 AFFECT  ::=     IDENTIFIANT:idf ASSIGN EXP:e POINTVIRGULE
-                {: RESULT = new Affectation(idf, e, idfleft + 1); :}
+                {: RESULT = new Affectation(idf, TableDeSymboles.getInstance().getNbBloc(), e, idfleft + 1); :}
                 ;
 
 EXP     ::=     CSTENTIERE:c
@@ -192,10 +251,10 @@ EXP     ::=     CSTENTIERE:c
                 {: RESULT = new Booleen(false, fleft + 1); :}
          |
                 IDENTIFIANT:idf
-                {: RESULT = new Variable(idf, idfleft + 1); :}
+                {: RESULT = new Variable(idf, TableDeSymboles.getInstance().getNbBloc(), idfleft + 1);:}
          |
-                IDENTIFIANT:idf PARENTHESEOUVRANTE PARENTHESEFERMANTE
-                {: RESULT = new AppelFonction(idf, idfleft + 1); :}
+                IDENTIFIANT:idf PARENTHESEOUVRANTE PAR_EFFv:params PARENTHESEFERMANTE
+                {: RESULT = new AppelFonction(idf, params, idfleft + 1); :}
          |
                 PARENTHESEOUVRANTE EXP:e PARENTHESEFERMANTE
                 {: RESULT = e; :}
@@ -257,3 +316,20 @@ COND    ::=     IF EXP:e1 THEN LINSTv:instructions ENDIF
                 REPEAT LINSTv:inner TO EXP:e1 ENDREPEAT
                 {: RESULT = new Loop(inner, e1, e1left + 1); :}
         ;
+
+PAR_EFFv ::=    PAR_EFF:params
+                {: RESULT = params; :}
+
+        |
+                {: RESULT = new ArrayList<Expression>(); :}
+                ;
+
+PAR_EFF  ::=    PAR_EFF:params VIRGULE EXP:param
+                {: params.add(param);
+                   RESULT = params; :}
+        |
+                 EXP:param
+                 {: ArrayList<Expression> params = new ArrayList<>();
+                    params.add(param);
+                    RESULT = params; :}
+                 ;
