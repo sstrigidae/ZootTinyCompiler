@@ -1,0 +1,27 @@
+variables
+	entier n1
+	entier n2
+	entier n3
+
+fonctions
+	
+	entier f1(entier n1 entier n2 entier n3)
+		variables
+			entier tmp1
+			entier tmp2
+			entier tmp3
+		debut
+			tmp1 = 1 ;
+			tmp2 = 2 ;
+			tmp3 = 3 ;
+			retourne n1 + n2 + n3 + tmp1 + tmp2 + tmp3 ;
+		fin
+
+debut
+	n1 = f1(4,5,6) ;
+	ecrire n1 ;
+	n2 = n1 ;
+	ecrire n2 ;
+	n3 = n2 ;
+	ecrire n3 ;
+fin

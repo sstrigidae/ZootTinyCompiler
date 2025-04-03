@@ -1,0 +1,48 @@
+variables
+	entier r
+	booleen b
+
+fonctions
+	
+	entier f1(entier a1 entier a2)
+		variables
+			entier tmp1 entier tmp2
+		debut
+			tmp1 = 0 ;
+			tmp2 = 20 ;
+			si non f1(vrai) alors
+				ecrire "NON" ;
+			sinon
+				ecrire "OUI" ;
+			finsi
+
+			si f1() > 10 alors
+				ecrire "sup. 10" ;
+			sinon
+				ecrire "inf. 10" ;
+			finsi
+
+			retourne tmp1 + tmp2 + f1() ;
+		fin
+
+	entier f1()
+		variables
+			entier tmp1 entier tmp2
+		debut
+			tmp1 = r ;
+			tmp2 = tmp1 + r ;
+			retourne tmp2 ;
+		fin
+
+	booleen f1(booleen b)
+		debut
+			retourne non b ; 
+		fin
+
+debut
+	r = 10 ;
+	ecrire f1() ;
+	ecrire f1(0,0)	;	
+	b = f1(vrai) ;
+	ecrire b ;
+fin

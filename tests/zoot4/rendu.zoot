@@ -1,0 +1,393 @@
+variables
+    // constants
+
+    entier shift // fixed-point shift
+    entier rand  // seed for the random number generator
+
+    entier width // image dimensions
+    entier height
+    entier rays
+
+    entier box1minx entier box1miny entier box1minz // scene
+    entier box1maxx entier box1maxy entier box1maxz
+    entier box1colr entier box1colg entier box1colb
+
+    entier box2minx entier box2miny entier box2minz // scene
+    entier box2maxx entier box2maxy entier box2maxz
+    entier box2colr entier box2colg entier box2colb
+
+
+    entier sph1cx entier sph1cy entier sph1cz entier sph1r
+    entier sph1colr entier sph1colg entier sph1colb
+
+    entier sph2cx entier sph2cy entier sph2cz entier sph2r
+    entier sph2colr entier sph2colg entier sph2colb
+
+    entier sph3cx entier sph3cy entier sph3cz entier sph3r
+    entier sph3colr entier sph3colg entier sph3colb
+
+    // variables
+
+    entier i // basic loop indices
+    entier j
+    entier k
+
+    entier rayorgx entier rayorgy entier rayorgz // current ray to trace
+    entier raydirx entier raydiry entier raydirz
+
+    entier pointx  entier pointy  entier pointz  // intersection point
+    entier normalx entier normaly entier normalz // normal at the point
+
+    entier colorr
+    entier colorg
+    entier colorb
+
+    entier coloraccr
+    entier coloraccg
+    entier coloraccb
+
+    entier tmp1 entier tmp2 entier tmp3 entier tmp4
+
+fonctions
+    entier sqrt(entier n)
+    variables
+        entier x
+        entier xold
+        entier none
+    debut
+        si n > 2147483647/shift alors
+            retourne 2*sqrt(n/4);
+        finsi
+        x = shift; // initial guess = 1.0
+        none = n * shift; // need to compensate for fixp division
+        repeter
+            xold = x;
+            x = (x + none / x) / 2;
+            si abs(x - xold)<=1 alors
+                retourne x;
+            finsi
+        jusqua faux
+        finrepeter
+    fin
+
+    entier abs(entier x)
+    debut
+        si x<0 alors
+            retourne -x;
+        finsi
+        retourne x;
+    fin
+
+    // LCM pseudo-random number generator.
+    // Outputs numbers from 0..65535 inclusive.
+
+    entier rand1()
+    variables
+        entier ret
+    debut
+        rand = (rand*25173 + 13849) % 65536;
+        retourne rand;
+    fin
+
+    entier rndnrm()
+    debut
+        retourne (rand1()*2*shift)/65536 - shift;
+    fin
+
+    booleen pointinsiderectangle(entier x entier y entier xmin entier ymin entier xmax entier ymax)
+    debut
+        retourne (x >= xmin) et (x <= xmax) et (y >= ymin) et (y <= ymax);
+    fin
+
+    booleen rayboxintersect(entier boxminx entier boxminy entier boxminz entier boxmaxx entier boxmaxy entier boxmaxz)
+    variables
+        entier d
+        entier side
+    debut
+        normalx = 0; normaly = 0; normalz = 0;
+        si raydirx!=0 alors
+            si raydirx>0 alors
+                side = boxminx;
+                normalx = -shift;
+            sinon
+                side = boxmaxx;
+                normalx =  shift;
+            finsi
+            d = ((side-rayorgx)*shift)/raydirx;
+          si d>-shift/512 alors
+                pointx = rayorgx + (raydirx*d)/shift;
+                pointy = rayorgy + (raydiry*d)/shift;
+                pointz = rayorgz + (raydirz*d)/shift;
+                si pointinsiderectangle(pointy, pointz, boxminy, boxminz, boxmaxy, boxmaxz) alors
+                    retourne vrai;
+                finsi
+          finsi
+        finsi
+        normalx = 0; normaly = 0; normalz = 0;
+        si raydiry!=0 alors
+            si raydiry>0 alors
+                side = boxminy;
+                normaly = -shift;
+            sinon
+                side = boxmaxy;
+                normaly =  shift;
+            finsi
+            d = ((side-rayorgy)*shift)/raydiry;
+          si d>-shift/512 alors
+                 pointx = rayorgx + (raydirx*d)/shift;
+                 pointy = rayorgy + (raydiry*d)/shift;
+                 pointz = rayorgz + (raydirz*d)/shift;
+                 si pointinsiderectangle(pointx, pointz, boxminx, boxminz, boxmaxx, boxmaxz) alors
+                     retourne vrai;
+                 finsi
+          finsi
+        finsi
+        normalx = 0; normaly = 0; normalz = 0;
+        si raydirz!=0 alors
+            si raydirz>0 alors
+                side = boxminz;
+                normalz = -shift;
+            sinon
+                side = boxmaxz;
+                normalz =  shift;
+            finsi
+            d = ((side-rayorgz)*shift)/raydirz;
+          si d>-shift/512 alors
+                 pointx = rayorgx + (raydirx*d)/shift;
+                 pointy = rayorgy + (raydiry*d)/shift;
+                 pointz = rayorgz + (raydirz*d)/shift;
+                 si pointinsiderectangle(pointx, pointy, boxminx, boxminy, boxmaxx, boxmaxy) alors
+                     retourne vrai;
+                 finsi
+            finsi
+      finsi
+        retourne faux;
+     fin
+
+     booleen raysphereintersect(entier sphcx entier sphcy entier sphcz entier sphr)
+     variables
+         entier displacementx entier displacementy entier displacementz
+         entier proj
+         entier discriminant
+         entier factor
+     debut
+
+         displacementx = sphcx - rayorgx;
+         displacementy = sphcy - rayorgy;
+         displacementz = sphcz - rayorgz;
+         proj = (displacementx) * raydirx/shift + (displacementy) * raydiry/shift + (displacementz) * raydirz/shift;
+         discriminant =  (sphr*sphr)/shift + (proj*proj)/shift - (displacementx*displacementx)/shift - (displacementy*displacementy)/shift - (displacementz*displacementz)/shift;
+         si discriminant<0 alors retourne faux; finsi
+         factor = proj - sqrt(discriminant);
+         si factor<0 alors retourne faux; finsi
+         pointx = rayorgx + (raydirx * factor)/shift;
+         pointy = rayorgy + (raydiry * factor)/shift;
+         pointz = rayorgz + (raydirz * factor)/shift;
+         normalx = ((sphcx - pointx)*shift)/sphr;
+         normaly = ((sphcy - pointy)*shift)/sphr;
+         normalz = ((sphcz - pointz)*shift)/sphr;
+         retourne vrai;
+     fin
+
+    entier trace(entier depth)
+    variables
+        entier tmpdist
+        entier bestdist
+        entier bestpointx  entier bestpointy  entier bestpointz
+        entier bestnormalx entier bestnormaly entier bestnormalz
+        entier bestcolorr  entier bestcolorg  entier bestcolorb
+    debut
+        si depth>4 alors
+            colorr = (colorr *102)/255;
+            colorg = (colorg *102)/255;
+            colorb = (colorb *102)/255;
+            retourne depth;
+        finsi
+
+        bestdist = -shift;
+        si rayboxintersect(box1minx, box1miny, box1minz, box1maxx, box1maxy, box1maxz) alors
+            bestcolorr = box1colr;
+            bestcolorg = box1colg;
+            bestcolorb = box1colb;
+            bestnormalx = normalx;
+            bestnormaly = normaly;
+            bestnormalz = normalz;
+            bestpointx = pointx;
+            bestpointy = pointy;
+            bestpointz = pointz;
+            bestdist = (pointx-rayorgx)/shift*(pointx-rayorgx) + (pointy-rayorgy)/shift*(pointy-rayorgy) + (pointz-rayorgz)/shift*(pointz-rayorgz);
+        finsi
+
+        si rayboxintersect(box2minx, box2miny, box2minz, box2maxx, box2maxy, box2maxz) alors
+            tmpdist = (pointx-rayorgx)/shift*(pointx-rayorgx) + (pointy-rayorgy)/shift*(pointy-rayorgy) + (pointz-rayorgz)/shift*(pointz-rayorgz);
+            si tmpdist<bestdist ou bestdist<0 alors
+                bestdist = tmpdist;
+                bestcolorr = box2colr;
+                bestcolorg = box2colg;
+                bestcolorb = box2colb;
+                bestnormalx = normalx;
+                bestnormaly = normaly;
+                bestnormalz = normalz;
+                bestpointx = pointx;
+                bestpointy = pointy;
+                bestpointz = pointz;
+            finsi
+        finsi
+
+        si raysphereintersect(sph1cx, sph1cy, sph1cz, sph1r) alors
+            tmpdist = (pointx-rayorgx)/shift*(pointx-rayorgx) + (pointy-rayorgy)/shift*(pointy-rayorgy) + (pointz-rayorgz)/shift*(pointz-rayorgz);
+            si tmpdist<bestdist ou bestdist<0 alors
+                bestdist = tmpdist;
+                bestcolorr = sph1colr;
+                bestcolorg = sph1colg;
+                bestcolorb = sph1colb;
+                bestnormalx = normalx;
+                bestnormaly = normaly;
+                bestnormalz = normalz;
+                bestpointx = pointx;
+                bestpointy = pointy;
+                bestpointz = pointz;
+            finsi
+        finsi
+
+        si raysphereintersect(sph2cx, sph2cy, sph2cz, sph2r) alors
+            tmpdist = (pointx-rayorgx)/shift*(pointx-rayorgx) + (pointy-rayorgy)/shift*(pointy-rayorgy) + (pointz-rayorgz)/shift*(pointz-rayorgz);
+            si tmpdist<bestdist ou bestdist<0 alors
+                bestdist = tmpdist;
+                bestcolorr = sph2colr;
+                bestcolorg = sph2colg;
+                bestcolorb = sph2colb;
+                bestnormalx = normalx;
+                bestnormaly = normaly;
+                bestnormalz = normalz;
+                bestpointx = pointx;
+                bestpointy = pointy;
+                bestpointz = pointz;
+            finsi
+        finsi
+
+        si raysphereintersect(sph3cx, sph3cy, sph3cz, sph3r) alors
+            tmpdist = (pointx-rayorgx)/shift*(pointx-rayorgx) + (pointy-rayorgy)/shift*(pointy-rayorgy) + (pointz-rayorgz)/shift*(pointz-rayorgz);
+            si tmpdist<bestdist ou bestdist<0 alors
+                retourne depth; // lamp, retourn white color
+                bestdist = tmpdist;
+                bestcolorr = sph3colr;
+                bestcolorg = sph3colg;
+                bestcolorb = sph3colb;
+                bestnormalx = normalx;
+                bestnormaly = normaly;
+                bestnormalz = normalz;
+                bestpointx = pointx;
+                bestpointy = pointy;
+                bestpointz = pointz;
+            finsi
+        finsi
+
+        si bestdist>=-shift/512 alors
+            rayorgx = bestpointx;
+            rayorgy = bestpointy;
+            rayorgz = bestpointz;
+
+            // reflect
+            tmp1 = 2*(raydirx*bestnormalx/shift + raydiry*bestnormaly/shift + raydirz*bestnormalz/shift);
+            raydirx = raydirx - (bestnormalx*tmp1)/shift + rndnrm()/6;
+            raydiry = raydiry - (bestnormaly*tmp1)/shift + rndnrm()/6;
+            raydirz = raydirz - (bestnormalz*tmp1)/shift + rndnrm()/6;
+
+            colorr = (colorr * bestcolorr)/255;
+            colorg = (colorg * bestcolorg)/255;
+            colorb = (colorb * bestcolorb)/255;
+
+            retourne trace(depth+1);
+        sinon
+            colorr = (colorr *102)/255;
+            colorg = (colorg *102)/255;
+            colorb = (colorb *102)/255;
+            retourne depth;
+        finsi
+    fin
+
+debut
+    shift = 2048;
+    rand = 1337;
+    width = 320;
+    height = 240;
+    rays = 10;
+
+    box1minx = 3*shift; box1miny = -4*shift; box1minz = 11*shift;
+    box1maxx = 7*shift; box1maxy =  2*shift; box1maxz = 13*shift;
+    box1colr = 102; box1colg = 179; box1colb = 255;
+
+    box2minx = 0*shift;  box2miny =  2*shift;     box2minz =  6*shift;
+    box2maxx = 11*shift; box2maxy = 23*shift/10; box2maxz = 16*shift;
+    box2colr = 179; box2colg = 179; box2colb = 102;
+
+    sph1cx = 6*shift; sph1cy = 0*shift; sph1cz = 7*shift; sph1r = 2*shift;
+    sph1colr = 255; sph1colg = 102; sph1colb = 153;
+
+    sph2cx = 28*shift/10; sph2cy = 11*shift/10; sph2cz = 7*shift; sph2r = 9*shift/10;
+    sph2colr = 255; sph2colg = 255; sph2colb = 77;
+
+    sph3cx = 5*shift; sph3cy = -10*shift; sph3cz = -7*shift; sph3r = 8*shift;
+    sph3colr = 255; sph3colg = 255; sph3colb = 255;
+
+    ecrire "P3\n"; ecrire width; ecrire " "; ecrire height; ecrire "\n255\n";
+
+    i = 0;
+    repeter
+        j = 0;
+        repeter
+            coloraccr = 0;
+            coloraccg = 0;
+            coloraccb = 0;
+
+            k = 0;
+            repeter
+                colorr = 255;
+                colorg = 255;
+                colorb = 255;
+
+                rayorgx = 0;
+                rayorgy = 0;
+                rayorgz = 0;
+                raydirx = (j -  width/2)*shift;
+                raydiry = (i - height/2)*shift;
+                raydirz = 250*shift; // focal distance
+
+                tmp1 = raydirx; // 30 degrees rotation around y axis
+                tmp3 = raydirz;
+                raydirx =   (tmp1*866)/1000 + (tmp3*5)/10;
+                raydirz =  -(tmp1*5)/10 + (tmp3*866)/1000;
+
+                raydirx = raydirx/(raydirz/shift);
+                raydiry = raydiry/(raydirz/shift);
+                raydirz = raydirz/(raydirz/shift);
+
+                tmp1 = sqrt((raydirx*raydirx)/shift + (raydiry*raydiry)/shift + (raydirz*raydirz)/shift);
+                raydirx = (raydirx*shift)/tmp1;
+                raydiry = (raydiry*shift)/tmp1;
+                raydirz = (raydirz*shift)/tmp1;
+
+
+                tmp1 = trace(0);
+
+                coloraccr = coloraccr + colorr;
+                coloraccg = coloraccg + colorg;
+                coloraccb = coloraccb + colorb;
+                k = k + 1;
+            jusqua k>=rays
+            finrepeter
+
+            colorr = coloraccr/rays;
+            colorg = coloraccg/rays;
+            colorb = coloraccb/rays;
+
+            ecrire colorr; ecrire " " ; ecrire colorg; ecrire " "; ecrire colorb; ecrire "\n";
+            j = j + 1;
+        jusqua j>=width
+        finrepeter
+       i = i+1;
+    jusqua i>=height
+    finrepeter
+fin
+

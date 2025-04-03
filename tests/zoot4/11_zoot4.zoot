@@ -1,0 +1,42 @@
+variables
+	entier res
+fonctions
+
+
+	entier foo(entier n entier n2 entier n3)
+	variables
+		entier k1 entier k2 entier k3
+	debut
+		k1 = 1 ;
+		k2 = 2 ;
+		k3 = 3 ;
+		ecrire k1 ; 
+		ecrire k2 ;
+		ecrire k3 ;
+		ecrire n ; 
+		ecrire n2 ;
+		ecrire n3 ;
+		retourne 0 ;
+	fin
+
+
+	entier foo2(entier n entier n2 entier n3)
+	variables
+		entier k1 entier k2 entier k3
+	debut
+		k1 = 7 ;
+		k2 = 8 ;
+		k3 = 9 ;
+		ecrire k1 ; 
+		ecrire k2 ;
+		ecrire k3 ;
+		ecrire n ; 
+		ecrire n2 ;
+		ecrire n3 ;
+		retourne 0 ;
+	fin
+
+debut
+	res = foo(4,5,6);
+	res = foo2(10,11,12);
+fin

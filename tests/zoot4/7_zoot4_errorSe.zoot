@@ -1,0 +1,11 @@
+variables
+	entier f1
+
+fonctions
+	entier f1() debut
+		retourne 0 ;
+	fin
+
+debut
+
+fin

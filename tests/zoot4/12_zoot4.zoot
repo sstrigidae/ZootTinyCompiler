@@ -1,0 +1,49 @@
+fonctions
+	entier test()
+		variables
+			entier tmp1 entier tmp2
+		debut
+			tmp1 = f(10,1,1,1,1,1) ;
+			tmp2 = f() ;
+			retourne tmp2 - tmp1 ;
+		fin
+
+	entier f()
+		debut
+			retourne 10 ;
+		fin 
+
+	entier f(entier a entier b)
+		debut
+			retourne a - b ;
+		fin
+
+	entier f(entier a entier b entier d)
+		debut
+			retourne a - b - d;
+		fin
+
+	entier f(entier a entier b entier d entier e)
+		debut
+			retourne a - b - d - e;
+		fin
+
+	entier f(entier a entier b entier d entier e entier f)
+		debut
+			retourne a - b - d - e - f;
+		fin
+
+	entier f(entier a entier b entier d entier e entier f entier g)
+		debut
+			retourne a - b - d - e - f - g;
+		fin
+
+debut
+	ecrire f();
+	ecrire f(10,1);
+	ecrire f(10,1,1);
+	ecrire f(10,1,1,1);
+	ecrire f(10,1,1,1,1);
+	ecrire f(10,1,1,1,1,1);
+	ecrire test() ;
+fin

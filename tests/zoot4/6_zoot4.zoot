@@ -1,0 +1,27 @@
+fonctions
+	entier facto(entier n)
+		variables
+			entier result
+		debut
+		result = 1 ;
+		si n > 1 alors
+			result = n * facto(n-1) ;
+		finsi
+			retourne result; 
+		fin
+
+
+		entier fibo(entier n)
+			variables
+				entier result
+			debut
+				result = 1 ;
+				si n <= 1 alors retourne n;
+				sinon retourne fibo(n-2) + fibo(n-1) ;
+				finsi
+			fin
+
+debut
+	ecrire facto(7);
+	ecrire fibo(15);
+fin

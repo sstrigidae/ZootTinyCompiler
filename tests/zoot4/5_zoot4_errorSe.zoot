@@ -1,0 +1,32 @@
+variables
+	entier n1
+	booleen b1
+fonctions
+	
+	entier f1(booleen arg1 booleen arg2)
+	variables
+		entier k1
+		entier k2
+	debut
+		k1 = 10 ;
+		k2 = 20 ;
+		retourne k1 + k2 + arg1 + arg2 ;
+	fin
+
+
+	entier f2(booleen arg1 booleen arg2)
+	variables
+		entier k1
+		entier k2
+	debut
+		k1 = 100 ;
+		k2 = 200 ;
+		retourne k1 + k2 + arg1 + arg2 ;
+	fin
+
+debut
+	n1 = f1(5,5);
+	ecrire n1 ;
+	n1 = f2(10,10);
+	ecrire n1 ;
+fin

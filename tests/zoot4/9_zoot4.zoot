@@ -1,0 +1,27 @@
+fonctions
+
+	entier f1()
+		variables
+			entier res
+		debut
+			res = toto(13,10,10) + toto2(13);
+			retourne res ;
+		fin
+
+	entier toto(entier tata entier tonton entier toutou)
+	debut
+		retourne tata + tonton + toutou;
+	fin
+
+	entier toto2(entier tata)
+	variables
+		entier kk
+	debut
+		kk = 20 ;
+		retourne tata + kk;
+	fin
+debut
+	ecrire toto(13,10,10);
+	ecrire toto2(13);
+	ecrire f1();
+fin
