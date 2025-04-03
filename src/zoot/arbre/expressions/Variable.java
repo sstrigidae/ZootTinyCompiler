@@ -34,10 +34,12 @@ public class Variable extends Expression {
             System.out.println(e.getMessage());
             System.exit(1);
         }
+        var symbole = TableDeSymboles.getInstance().identifier(id, nbBloc, getNoLigne());
+        String baseRegister = symbole.isLocal() ? "$s7" : "$s3";
         return String.format("""
                     # Variable %s
-                    lw $v0, -%d($s7)
-            """, this.id, decalage);
+                    lw $v0, -%d(%s)
+            """, this.id, decalage, baseRegister);
     }
 
     @Override

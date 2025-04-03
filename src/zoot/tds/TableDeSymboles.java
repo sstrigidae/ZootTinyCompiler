@@ -31,14 +31,15 @@ public class TableDeSymboles {
     }
 
     public void ajouter(String s, Symbole symbole, int nbLigne) throws AnalyseSemantiqueException {
-        if (variables.getLast().containsKey(s)) {
+        int blocIndex = symbole.isLocal() ? variables.size() - 1 : 0;
+        if (variables.get(blocIndex).containsKey(s)) {
             throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         }
-        symbole.setDecalage(tailleZoneVariables.getLast());
-        variables.getLast().put(s, symbole);
+        symbole.setDecalage(tailleZoneVariables.get(blocIndex));
+        variables.get(blocIndex).put(s, symbole);
 
-        // replace the old zone size with an updated one
-        tailleZoneVariables.set(tailleZoneVariables.size()-1, tailleZoneVariables.getLast() + symbole.getTaille());
+        int newSize = tailleZoneVariables.get(blocIndex) + symbole.getTaille();
+        tailleZoneVariables.set(blocIndex, newSize);
     }
 
     public Symbole identifier(String id, int nbBloc, int nbLigne) throws AnalyseSemantiqueException {
@@ -117,4 +118,3 @@ public class TableDeSymboles {
         return variables.size()-1;
     }
 }
-
