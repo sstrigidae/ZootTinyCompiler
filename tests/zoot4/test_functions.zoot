@@ -1,0 +1,19 @@
+variables
+    entier n
+    entier k
+    entier n1
+fonctions
+    entier sum(entier a entier b)
+    variables
+        entier y
+    debut
+        y = a+b;
+        retourne y;
+    fin
+
+debut
+    n = 1;
+    k = 3;
+    n1 = sum(n,k);
+    ecrire n1;
+fin
