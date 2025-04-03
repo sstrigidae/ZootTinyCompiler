@@ -80,4 +80,8 @@ public class Condition extends Instruction {
     public int getReturnInstructionTypeElse() {
         return elseInst != null ? elseInst.getReturnInstructionType() : -2; // -2 means else block is empty
     }
+
+    public BlocDInstructions getInstructions() {
+        return ifInst; // Assuming ifInst is the main block of instructions inside the condition
+    }
 }

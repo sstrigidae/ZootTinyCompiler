@@ -28,17 +28,11 @@ public class Affectation extends Instruction{
 
     @Override
     public String toMIPS() {
-        int decalage = -1;
-        try {
-            decalage = TableDeSymboles.getInstance().getDecalage(id, nbBloc, getNoLigne());
-        } catch (AnalyseSemantiqueException e) {
-            System.out.println(e.getMessage());
-            System.exit(1);
-        }
+        int offset = TableDeSymboles.getInstance().getDecalage(id, nbBloc, getNoLigne());
         return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
                 exp.toMIPS() +
-                "\t#Sauvegerde de la valeur dans la variable\n" +
-                String.format("\tsw $v0, -%d($s7)\n", decalage);
+                "\t# Store value in local variable\n" +
+                String.format("\tsw $v0, -%d($s7)\n", offset);
     }
 
     @Override

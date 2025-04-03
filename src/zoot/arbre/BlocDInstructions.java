@@ -90,14 +90,36 @@ public class BlocDInstructions extends ArbreAbstrait {
         }
     }
 
+    private int calculateLocalVariableSize() {
+        int size = 0;
+        for (Instruction i : instructions) {
+            if (i instanceof Loop) {
+                size += ((Loop) i).getInstructions().calculateLocalVariableSize();
+            } else if (i instanceof Condition) {
+                size += ((Condition) i).getInstructions().calculateLocalVariableSize();
+            }
+        }
+        return size;
+    }
+
     @Override
     public String toMIPS() {
         StringBuilder sb = new StringBuilder();
+        int localVarSize = calculateLocalVariableSize();
+        if (localVarSize > 0) {
+            sb.append("    addi $sp, $sp, -").append(localVarSize).append("   # Allocate space for local variables\n");
+        }
+
         for (Instruction i : instructions) {
             sb.append(i.toMIPS()).append("\n");
         }
+
+        if (localVarSize > 0) {
+            sb.append("    addi $sp, $sp, ").append(localVarSize).append("   # Deallocate local variables\n");
+        }
         return sb.toString();
     }
+
 
     public boolean isEmpty() {
         return instructions == null || instructions.isEmpty();

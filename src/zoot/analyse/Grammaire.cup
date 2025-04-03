@@ -158,7 +158,7 @@ LFONC   ::=     LFONC:lf  FONCTION:f
                    RESULT = b; :}
                 ;
 
-LPARAM  ::=     LPARAM:lp VIRGULE PARAM:p
+LPARAM  ::=     LPARAM:lp PARAM:p
                 {: lp.add(p);
                    RESULT = lp; :}
         |

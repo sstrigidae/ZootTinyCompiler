@@ -36,11 +36,19 @@ public class Fonction extends ArbreAbstrait {
 
     @Override
     public String toMIPS() {
-        return  id+"_"+params.size()+":\n"+ """
-                        addi $sp, $sp, -8
-                        sw $ra, 4($sp)
-                        sw $zero, 0($sp)
-                """ +
-                instructions.toMIPS();
+        int localVarsSize = TableDeSymboles.getInstance().getTailleZoneVariables();
+        return  id + "_" + params.size() + ":\n" +
+                "\t# Prologue\n" +
+                "\taddi $sp, $sp, -" + (localVarsSize + 8) + "\n" +
+                "\tsw $ra, " + localVarsSize + "($sp)\n" +
+                "\tsw $s7, " + (localVarsSize - 4) + "($sp)\n" +
+                "\tmove $s7, $sp\n" +
+                instructions.toMIPS() + "\n" +
+                "\t# Epilogue\n" +
+                "\tmove $sp, $s7\n" +
+                "\tlw $s7, " + (localVarsSize - 4) + "($sp)\n" +
+                "\tlw $ra, " + localVarsSize + "($sp)\n" +
+                "\taddi $sp, $sp, " + (localVarsSize + 8) + "\n" +
+                "\tjr $ra\n";
     }
 }

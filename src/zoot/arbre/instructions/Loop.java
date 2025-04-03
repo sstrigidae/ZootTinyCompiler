@@ -50,4 +50,8 @@ public class Loop extends Instruction {
     public int getReturnInstructionType() {
         return instructions.getReturnInstructionType();
     }
+
+    public BlocDInstructions getInstructions() {
+        return instructions;
+    }
 }
