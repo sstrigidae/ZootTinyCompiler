@@ -7,10 +7,12 @@ public class Signature {
     private final String id;
     private final Type type;
     private final int nbParams;
+    private final int nbBlock;
 
-    public Signature(String id, int nbParams, int type) {
+    public Signature(String id, int nbParams, int nbBlock, int type) {
         this.id = id;
         this.nbParams = nbParams;
+        this.nbBlock = nbBlock;
         switch (type)
         {
             case CodesLexicaux.ENTIER:
@@ -42,5 +44,9 @@ public class Signature {
 
     public int getNbParams() {
         return nbParams;
+    }
+
+    public int getNbBlock() {
+        return nbBlock;
     }
 }

@@ -184,11 +184,11 @@ PARAM   ::=     TYPE:type IDENTIFIANT:idf
                 ;
 
 FONCTION ::=    TYPE:type IDENTIFIANT:idf PARAMETRES:param VARS_LOC DEBUT LINST:li FIN
-                {:  Signature signature = new Signature(idf, param.size(), type);
+                {:  Signature signature = new Signature(idf, param.size(), TableDeSymboles.getInstance().getNbBloc(), type);
                     try {
                         TableDeSymboles tds = TableDeSymboles.getInstance();
                         tds.ajouterFonction(idf, signature, idfleft + 1);
-                        RESULT = new Fonction(idf, param, li, typeleft + 1);
+                        RESULT = new Fonction(idf, param.size(), li, typeleft + 1);
                         tds.exitBlock();
                     } catch (AnalyseSemantiqueException e) {
                         System.out.println(e.getMessage());

@@ -35,10 +35,6 @@ public class AppelFonction extends Expression {
         Collections.reverse(params);
 
         // Evaluate each parameter and store results on the stack
-        mipsCode.append("""
-                        move $s7, $sp
-                    """
-                    );
         for (Expression param : params) {
             mipsCode.append(param.toMIPS());
             mipsCode.append("""
@@ -54,8 +50,6 @@ public class AppelFonction extends Expression {
                     addi $sp, $sp, -4
                     # Call function %s
                     jal %s
-                    # Move result from $v0 to $t0 (if needed elsewhere)
-                    move $t0, $v0
 
                     # Clean up the stack (if parameters were pushed onto the stack)
                     addi $sp, $sp, %d

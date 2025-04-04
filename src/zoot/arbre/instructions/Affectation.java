@@ -33,13 +33,13 @@ public class Affectation extends Instruction{
             return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
                     exp.toMIPS() +
                     "\t# Store value in local variable\n" +
-                    String.format("\tsw $v0, -%d($s7)\n", offset);
+                    String.format("\tsw $v0, %d($s7)\n", -offset);
         }
         else {
             return "\t# Affectation " + id + " = " + exp.toString() + "\n" +
                     exp.toMIPS() +
                     "\t# Store value in local variable\n" +
-                    String.format("\tsw $v0, -%d($s3)\n", offset);
+                    String.format("\tsw $v0, %d($s3)\n", -offset);
         }
     }
 

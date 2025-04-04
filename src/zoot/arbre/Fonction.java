@@ -4,20 +4,18 @@ package zoot.arbre;
 import zoot.exceptions.AnalyseSemantiqueException;
 import zoot.tds.TableDeSymboles;
 import zoot.tds.symboles.Signature;
-import zoot.tds.symboles.Symbole;
-
-import java.util.ArrayList;
 
 public class Fonction extends ArbreAbstrait {
     protected BlocDInstructions instructions;
-    private final ArrayList<Symbole> params;
+    private final int nbParams;
     private final String id;
+    private int nbBloc = 0;
 
-    public Fonction(String idf, ArrayList<Symbole> params, BlocDInstructions li, int n) {
+    public Fonction(String idf, int nbParams, BlocDInstructions li, int n) {
         super(n);
         instructions = li;
         id = idf;
-        this.params = params;
+        this.nbParams = nbParams;
     }
 
     @Override
@@ -26,7 +24,8 @@ public class Fonction extends ArbreAbstrait {
             throw new AnalyseSemantiqueException("La fonction " + id + " n'a pas d'instruction retour", noLigne);
         }
 
-        Signature fonction = TableDeSymboles.getInstance().identifierFonction(id, params.size(), getNoLigne());
+        Signature fonction = TableDeSymboles.getInstance().identifierFonction(id, nbParams, getNoLigne());
+        this.nbBloc = fonction.getNbBlock();
         int typeFonction = fonction.getTypeSymbole();
         if (instructions.getReturnInstructionType() != typeFonction) {
             throw new AnalyseSemantiqueException("Le type de retour declaré (" + fonction.getType().toString() + ") de la fonction " + id + " est différent du type retourné", getNoLigne());
@@ -36,30 +35,28 @@ public class Fonction extends ArbreAbstrait {
 
     @Override
     public String toMIPS() {
-        int localVarSize = TableDeSymboles.getInstance().getTailleZoneVariables();
-        int numParams = params.size();
-        int frameSize = localVarSize + 8;
-        if (frameSize < 32) {
-            frameSize = 32;
-        }
-
         StringBuilder mips = new StringBuilder();
-        mips.append(String.format("%s_%d:\n", id, numParams));
+        mips.append(String.format("%s_%d:\n", id, nbParams));
         mips.append("\t# Prologue\n");
-        mips.append(String.format("\taddi $sp, $sp, -%d\n", frameSize));
-        mips.append(String.format("\tsw $ra, %d($sp)\n", frameSize - 4));
-        mips.append(String.format("\tsw $s7, %d($sp)\n", frameSize - 8));
-
-        if (numParams > 0) {
-            mips.append(String.format("\t# Parameters are expected at offsets %d, %d, ... relative to $s7\n", frameSize, frameSize + 4));
-        }
+        mips.append("\t# Save return address\n");
+        mips.append("\tsw $ra, 0($sp)\n");
+        mips.append("\taddi $sp, $sp, -4");
+        mips.append("\t# Save dynamic linking\n");
+        mips.append("\tsw $s7, 0($sp)\n");
+        mips.append("\taddi $sp, $sp, -4");
+        mips.append("\t# Move $s7 to its new position\n");
+        mips.append("\tmove $s7, $sp\n");
+        mips.append(String.format("addi $sp, $sp, %d", -TableDeSymboles.getInstance().getTailleZoneVariablesBloc(nbBloc)));
 
         mips.append(instructions.toMIPS());
 
         mips.append("\t# Epilogue\n");
-        mips.append(String.format("\tlw $s7, %d($sp)\n", frameSize - 8));
-        mips.append(String.format("\tlw $ra, %d($sp)\n", frameSize - 4));
-        mips.append(String.format("\taddi $sp, $sp, %d\n", frameSize));
+        mips.append("\t# Depiler $s7\n");
+        mips.append("\taddi $sp, $sp, 4\n");
+        mips.append("\tlw $s7, 0($sp)\n");
+        mips.append("\t# Depiler $ra\n");
+        mips.append("\taddi $sp, $sp, 4\n");
+        mips.append("\tlw $ra, 0($sp)\n");
         mips.append("\tjr $ra\n");
 
         return mips.toString();
