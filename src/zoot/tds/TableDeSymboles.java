@@ -130,6 +130,6 @@ public class TableDeSymboles {
     }
 
     public int getNbBloc() {
-        return variables.size()-1;
+        return isInFunction ? variables.size() - 1 : 0;
     }
 }
