@@ -31,8 +31,6 @@ public class AppelFonction extends Expression {
     @Override
     public String toMIPS() {
         StringBuilder mipsCode = new StringBuilder();
-        // Reverse params to push them in the correct order for the stack (if using stack for parameter passing)
-        Collections.reverse(params);
 
         // Evaluate each parameter and store results on the stack
         mipsCode.append("""
