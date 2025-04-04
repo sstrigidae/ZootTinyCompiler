@@ -62,10 +62,8 @@ public class TableDeSymboles {
     }
 
     public void ajouterFonction(String s, Signature signature, int nbLigne) throws AnalyseSemantiqueException {
-        for (HashMap<String, Symbole> scope : variables) {
-            if (scope.containsKey(s)) {
-                throw new AnalyseSemantiqueException("Il existe déjà une variable avec le nom " + s, nbLigne);
-            }
+        if (variables.get(getNbBloc()).containsKey(s) || variables.getFirst().containsKey(s)){
+            throw new AnalyseSemantiqueException("Il existe déjà une variable avec le nom " + s, nbLigne);
         }
         if (fonctions.containsKey(s)) {
             if (fonctions.get(s).getNbParams() == signature.getNbParams())
