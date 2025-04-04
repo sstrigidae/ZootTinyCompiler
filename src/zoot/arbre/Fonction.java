@@ -49,7 +49,6 @@ public class Fonction extends ArbreAbstrait {
         mips.append(String.format("\taddi $sp, $sp, -%d\n", frameSize));
         mips.append(String.format("\tsw $ra, %d($sp)\n", frameSize - 4));
         mips.append(String.format("\tsw $s7, %d($sp)\n", frameSize - 8));
-        mips.append("\tmove $s7, $sp\n");
 
         if (numParams > 0) {
             mips.append(String.format("\t# Parameters are expected at offsets %d, %d, ... relative to $s7\n", frameSize, frameSize + 4));
@@ -58,7 +57,6 @@ public class Fonction extends ArbreAbstrait {
         mips.append(instructions.toMIPS());
 
         mips.append("\t# Epilogue\n");
-        mips.append("\tmove $sp, $s7\n");
         mips.append(String.format("\tlw $s7, %d($sp)\n", frameSize - 8));
         mips.append(String.format("\tlw $ra, %d($sp)\n", frameSize - 4));
         mips.append(String.format("\taddi $sp, $sp, %d\n", frameSize));

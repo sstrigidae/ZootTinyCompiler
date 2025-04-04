@@ -35,23 +35,27 @@ public class AppelFonction extends Expression {
         Collections.reverse(params);
 
         // Evaluate each parameter and store results on the stack
+        mipsCode.append("""
+                        move $s7, $sp
+                    """
+                    );
         for (Expression param : params) {
             mipsCode.append(param.toMIPS());
             mipsCode.append("""
-                # Push parameter onto the stack
-                sw $v0, 0($sp)
-                addi $sp, $sp, -4
+                    # Push parameter onto the stack
+                    sw $v0, 0($sp)
+                    addi $sp, $sp, -4
                 """);
         }
 
         mipsCode.append(String.format("""
-                # Call function %s
-                jal %s
-                # Move result from $v0 to $t0 (if needed elsewhere)
-                move $t0, $v0
+                    # Call function %s
+                    jal %s
+                    # Move result from $v0 to $t0 (if needed elsewhere)
+                    move $t0, $v0
 
-                # Clean up the stack (if parameters were pushed onto the stack)
-                addi $sp, $sp, %d
+                    # Clean up the stack (if parameters were pushed onto the stack)
+                    addi $sp, $sp, %d
                 """, this.id + "_" + params.size(), this.id + "_" + params.size(), params.size() * 4));
 
         // Revert the parameter order back to original after processing
