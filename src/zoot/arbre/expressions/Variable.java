@@ -38,8 +38,8 @@ public class Variable extends Expression {
         String baseRegister = symbole.isLocal() ? "$s7" : "$s3";
         return String.format("""
                     # Variable %s
-                    lw $v0, -%d(%s)
-            """, this.id, decalage, baseRegister);
+                    lw $v0, %d(%s)
+            """, this.id, -decalage, baseRegister);
     }
 
     @Override

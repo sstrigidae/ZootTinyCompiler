@@ -21,7 +21,7 @@ public class TableDeSymboles {
     private TableDeSymboles() {
         variables.add(new HashMap<>());
         tailleZoneVariables.add(0);
-        tailleParametres.add(-4);
+        tailleParametres.add(-12);
     }
 
     public static TableDeSymboles getInstance() {
@@ -117,7 +117,7 @@ public class TableDeSymboles {
     public void enterBlock() {
         variables.add(new HashMap<>());
         tailleZoneVariables.add(0);
-        tailleParametres.add(-4);
+        tailleParametres.add(-12);
         isInFunction = true;
     }
 

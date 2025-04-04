@@ -51,6 +51,8 @@ public class Fonction extends ArbreAbstrait {
         mips.append(instructions.toMIPS());
 
         mips.append("\t# Epilogue\n");
+        mips.append("\t# Depiler une place de la pile\n");
+        mips.append("\taddi $sp, $sp, 4\n");
         mips.append("\t# Depiler $s7\n");
         mips.append("\taddi $sp, $sp, 4\n");
         mips.append("\tlw $s7, 0($sp)\n");
