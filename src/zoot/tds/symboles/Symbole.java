@@ -8,8 +8,9 @@ public class Symbole {
     private final Type type;
     private int decalage = -1;
     private final boolean isLocal;
+    private final boolean isParameter;
 
-    public Symbole(String id, int type, boolean local) {
+    public Symbole(String id, int type, boolean local, boolean isParameter) {
         this.id = id;
         switch (type)
         {
@@ -23,6 +24,7 @@ public class Symbole {
                 throw new AnalyseSyntaxiqueException("Type de symbole inconnu");
         }
         this.isLocal = local;
+        this.isParameter = isParameter;
     }
 
     public String getId() {
@@ -51,5 +53,9 @@ public class Symbole {
 
     public boolean isLocal() {
         return isLocal;
+    }
+
+    public boolean isParameter() {
+        return isParameter;
     }
 }

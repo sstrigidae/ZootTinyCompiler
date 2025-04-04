@@ -15,6 +15,7 @@ public class TableDeSymboles {
     protected ArrayList<HashMap<String, Symbole>> variables = new ArrayList<>();
     protected HashMap<String, Signature> fonctions = new HashMap<>();
     private final ArrayList<Integer> tailleZoneVariables = new ArrayList<>();
+    private final ArrayList<Integer> tailleParametres = new ArrayList<>();
     private boolean isInFunction;
 
     private TableDeSymboles() {
@@ -35,11 +36,20 @@ public class TableDeSymboles {
         if (variables.get(blocIndex).containsKey(s)) {
             throw new AnalyseSemantiqueException("Double déclaration de la variable " + s, nbLigne);
         }
-        symbole.setDecalage(tailleZoneVariables.get(blocIndex));
-        variables.get(blocIndex).put(s, symbole);
 
-        int newSize = tailleZoneVariables.get(blocIndex) + symbole.getTaille();
-        tailleZoneVariables.set(blocIndex, newSize);
+        if (symbole.isParameter()) {
+            symbole.setDecalage(tailleParametres.get(blocIndex));
+            variables.get(blocIndex).put(s, symbole);
+
+            int newSize = tailleParametres.get(blocIndex) - symbole.getTaille();
+            tailleParametres.set(blocIndex, newSize);
+        } else {
+            symbole.setDecalage(tailleZoneVariables.get(blocIndex));
+            variables.get(blocIndex).put(s, symbole);
+
+            int newSize = tailleZoneVariables.get(blocIndex) + symbole.getTaille();
+            tailleZoneVariables.set(blocIndex, newSize);
+        }
     }
 
     public Symbole identifier(String id, int nbBloc, int nbLigne) throws AnalyseSemantiqueException {
@@ -75,7 +85,6 @@ public class TableDeSymboles {
     }
 
     public int getDecalage(String id, int nbBloc, int nbLigne) throws AnalyseSemantiqueException {
-
         Symbole var;
         try {
             var = identifier(id, nbBloc, nbLigne);
@@ -103,6 +112,7 @@ public class TableDeSymboles {
     public void enterBlock() {
         variables.add(new HashMap<>());
         tailleZoneVariables.add(0);
+        tailleParametres.add(-4);
         isInFunction = true;
     }
 

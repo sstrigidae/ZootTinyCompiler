@@ -105,7 +105,7 @@ LVAR    ::=     LVAR VAR
                 ;
 
 VAR     ::=     TYPE:type IDENTIFIANT:idf
-                {:  Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
+                {:  Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction(), false);
                     try {
                         TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
                     } catch (AnalyseSemantiqueException e) {
@@ -133,7 +133,7 @@ VAR_LOC     ::=     TYPE:type IDENTIFIANT:idf
                 {:  if (!TableDeSymboles.getInstance().isInFunction()){
                         TableDeSymboles.getInstance().enterBlock();
                    }
-                    Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
+                    Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction(), false);
                     try {
                         TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
                     } catch (AnalyseSemantiqueException e) {
@@ -172,7 +172,7 @@ PARAM   ::=     TYPE:type IDENTIFIANT:idf
                 {: if (!TableDeSymboles.getInstance().isInFunction()){
                         TableDeSymboles.getInstance().enterBlock();
                    }
-                   Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction());
+                   Symbole symbole = new Symbole(idf, type, TableDeSymboles.getInstance().isInFunction(), true);
                    try {
                        TableDeSymboles.getInstance().ajouter(idf, symbole, idfleft + 1);
                    } catch (AnalyseSemantiqueException e) {
