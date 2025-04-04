@@ -46,13 +46,13 @@ public class Fonction extends ArbreAbstrait {
         mips.append("\taddi $sp, $sp, -4");
         mips.append("\t# Move $s7 to its new position\n");
         mips.append("\tmove $s7, $sp\n");
-        mips.append(String.format("addi $sp, $sp, %d", -TableDeSymboles.getInstance().getTailleZoneVariablesBloc(nbBloc)));
+        mips.append(String.format("addi $sp, $sp, %d\n", -TableDeSymboles.getInstance().getTailleZoneVariablesBloc(nbBloc)));
 
         mips.append(instructions.toMIPS());
 
         mips.append("\t# Epilogue\n");
-        mips.append("\t# Depiler une place de la pile\n");
-        mips.append("\taddi $sp, $sp, 4\n");
+        mips.append("\t# Depiler les variables locales\n");
+        mips.append(String.format("addi $sp, $sp, %d\n", TableDeSymboles.getInstance().getTailleZoneVariablesBloc(nbBloc)));
         mips.append("\t# Depiler $s7\n");
         mips.append("\taddi $sp, $sp, 4\n");
         mips.append("\tlw $s7, 0($sp)\n");
