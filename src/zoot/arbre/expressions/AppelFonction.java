@@ -45,9 +45,6 @@ public class AppelFonction extends Expression {
         }
 
         mipsCode.append(String.format("""
-                    # Save return address
-                    sw $ra, 0($sp)
-                    addi $sp, $sp, -4
                     # Call function %s
                     jal %s
 

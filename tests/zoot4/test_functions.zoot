@@ -7,9 +7,17 @@ fonctions
     variables
         entier y
     debut
-        y = a+b;
+        y = a+sum1(a, b);
         retourne y;
     fin
+
+    entier sum1(entier a entier b)
+        variables
+            entier y
+        debut
+            y = a+b;
+            retourne y;
+        fin
 
 debut
     n = 1;
