@@ -107,7 +107,7 @@ public class TableDeSymboles {
     }
 
     public int getTailleZoneVariables() {
-        return tailleZoneVariables.getLast();
+        return isInFunction ? tailleZoneVariables.getLast() : tailleZoneVariables.getFirst();
     }
 
     public int getTailleZoneVariablesBloc(int bloc) {
