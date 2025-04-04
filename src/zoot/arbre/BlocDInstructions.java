@@ -31,7 +31,7 @@ public class BlocDInstructions extends ArbreAbstrait {
                 Condition condition = (Condition) instructions.get(i);
                 int returnLineIf = condition.getReturnInstructionLineIf();
                 int returnLineElse = condition.getReturnInstructionLineElse();
-                if (returnLineElse > -1 && returnLineIf > -1) {
+                if (returnLineElse > -1 || returnLineIf > -1) {
                     return condition.noLigne;
                 }
             }
