@@ -64,4 +64,4 @@ Set `TARGET` in the `Makefile` to the stage you want (`zoot0` to `zoot4`).
 
 ## Authors
 
-[Denys Shcherba](https://github.com/sstrigidae) and Ivan Osadtsiv, 2025.
+[Denys Shcherba](https://github.com/sstrigidae) and [Ivan Osadtsiv](https://github.com/noyorez), 2025.
